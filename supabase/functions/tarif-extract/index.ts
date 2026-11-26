@@ -1,7 +1,7 @@
-// Supabase Edge Function: tarif-extract (v16, AllTrack 7.5.3 – Schnell = Haiku 5.5 mit Rueckfaellen, Server-Ersatz bei Opus/Sonnet)
+// Supabase Edge Function: tarif-extract (v17, AllTrack 7.9.0 – Betriebsart "dokument": Art + Sparte erkennen und alles fuer den Vorschlag auslesen)
 // Liest Tarif-/Vertragsdokumente, Jahres-/Schlussabrechnungen ODER Zaehler-Fotos
 // (PDF/Bild, base64) per Claude-API aus und gibt die Felder als JSON zurueck.
-// mode='tarif' (Default) | 'abrechnung' | 'zaehler'.
+// mode='tarif' (Default) | 'abrechnung' | 'zaehler' | 'dokument' (beliebiges Vertragsdokument, Sparte optional).
 // level='basic' | 'advanced' | 'max' -> Modell wird HIER fest zugeordnet.
 // Statt fileBase64 kann document_id kommen: dann laedt der Server das gespeicherte
 // Dokument selbst (nur fuer Mitglieder des Haushalts).
@@ -89,6 +89,43 @@ function buildTarifPrompt(category: string): string {
     `- Zahlen als JSON-Zahlen mit Punkt als Dezimaltrennzeichen (z. B. 0.0812), KEINE Tausenderpunkte, keine Einheiten im Wert.`,
     `- Unbekannte Werte: null (bzw. "" bei laufzeit/kuendigungsfrist). Rate nicht.`,
     `- Wenn das Dokument offensichtlich eine andere Sparte ist als ${cat}, trage das trotzdem so gut wie moeglich ein und weise in "hinweise" darauf hin.`,
+  ].join("\n");
+}
+
+// Beliebiges Dokument zu einem Strom-/Gas-/Wasservertrag: erst einordnen, dann alles auslesen,
+// was die App fuer Tarif, Abschlag und Fristen braucht. category ist nur ein Hinweis (kann fehlen).
+function buildDokumentPrompt(category: string | null): string {
+  return [
+    `Du bist ein praeziser Assistent fuer deutsche Strom-, Gas- und Wasser-Vertragsdokumente eines Privathaushalts.`,
+    category ? `Der Nutzer hat das Dokument bei ${catName(category)} hochgeladen - pruefe trotzdem selbst, welche Sparte es ist.` : `Die Sparte ist unbekannt - erkenne sie selbst.`,
+    `Lies das Dokument gruendlich und ordne es ein. Gib AUSSCHLIESSLICH ein JSON-Objekt zurueck (kein Markdown, keine Erklaerung) mit genau diesen Schluesseln:`,
+    `- "dokumentArt": eines von`,
+    `    "tarif" = Vertragsbestaetigung, Auftragsbestaetigung, Begruessungsschreiben, Lieferbeginn, Tarifwechsel oder neuer Vertrag (auch neuer Anbieter),`,
+    `    "preisaenderung" = Preisanpassung/Preiserhoehung/Preissenkung des BISHERIGEN Vertrags beim selben Anbieter,`,
+    `    "abschlag" = Schreiben, das NUR den monatlichen Abschlag aendert (ohne neue Preise),`,
+    `    "abrechnung" = Jahresabrechnung, Verbrauchsabrechnung, Schluss- oder Endabrechnung,`,
+    `    "kuendigung" = Kuendigung, Kuendigungsbestaetigung oder Bestaetigung des Lieferendes,`,
+    `    "sonstiges" = alles andere (z. B. Werbung, Zaehlertausch, Mahnung, SEPA-Mandat).`,
+    `- "kategorie": "strom" | "gas" | "wasser" oder null, wenn nicht erkennbar.`,
+    `- "anbieter": Name des Versorgers (string oder null).`,
+    `- "kundennummer": Kunden- oder Vertragsnummer (string oder null).`,
+    `- "dokumentDatum": Datum des Schreibens, ISO "YYYY-MM-DD" oder null.`,
+    `- "gueltigAb": ab wann die NEUEN Preise bzw. der neue Tarif gelten (bei Neuvertrag der Lieferbeginn), ISO oder null.`,
+    `- "arbeitspreis": NEUER Arbeitspreis brutto in EURO pro kWh (ct/kWh durch 100 teilen, z. B. 31,17 ct => 0.3117). Nur Strom/Gas, sonst null.`,
+    `- "wasserKanal": NEUER Preis fuer Wasser UND Abwasser/Kanal zusammen in EURO pro m3 (getrennte Preise addieren). Nur Wasser, sonst null.`,
+    `- "grundpreisJahr": NEUER Grundpreis brutto in EURO pro JAHR (ct/Tag => *365/100; EUR/Monat => *12). number oder null.`,
+    `- "arbeitspreisAlt", "wasserKanalAlt", "grundpreisJahrAlt": BISHERIGE Preise, falls das Dokument sie nennt (gleiche Einheiten), sonst null.`,
+    `- "abschlag": NEUER monatlicher Abschlag in EURO (number oder null). "abschlagAb": ab wann dieser Abschlag gilt, ISO oder null.`,
+    `- "laufzeit": Mindest-/Erstlaufzeit als Code: "flex" (monatlich kuendbar, keine Mindestlaufzeit), "12", "24" oder "".`,
+    `- "kuendigungsfrist": "keine", "2wochen", "4wochen", "6wochen", "1monat", "3monate" oder "" (wenn nicht angegeben).`,
+    `- "vertragsstart": Vertrags- bzw. Lieferbeginn, ISO oder null.`,
+    `- "vertragsende": Ende der Belieferung bzw. der Erstlaufzeit, wenn genannt (z. B. bei Kuendigungsbestaetigung), ISO oder null.`,
+    `- "sonderkuendigungBis": bis wann laut Dokument ein Sonderkuendigungsrecht wegen der Preisaenderung ausgeuebt werden kann, ISO oder null.`,
+    `- "zusammenfassung": 1-2 kurze deutsche Saetze, was das Dokument fuer den Kunden bedeutet (z. B. "Strompreis steigt ab 1.1.2027 auf 34,50 ct/kWh, Abschlag 89 EUR.").`,
+    `- "hinweise": kurzer deutscher Hinweis zu Annahmen, Umrechnungen oder Unsicherheiten; "" wenn eindeutig.`,
+    ``,
+    `Regeln: Alle Preise BRUTTO (inkl. MwSt.; nur Netto angegeben => mit ausgewiesener MwSt. hochrechnen und in "hinweise" nennen). Zahlen als JSON-Zahlen mit Punkt, ohne Tausenderpunkte und Einheiten. Unbekanntes: null bzw. "". Nicht raten.`,
+    `Bei mehreren Preisstufen im Dokument gilt fuer die NEUEN Werte die zuletzt beginnende Stufe.`,
   ].join("\n");
 }
 
@@ -411,7 +448,7 @@ Deno.serve(async (req: Request) => {
     ? payload.household_id
     : null;
   if (hh && (!sh || !(await isMember(hh, me.id, sh)))) hh = null;
-  const modus = payload.mode === "abrechnung" ? "abrechnung" : payload.mode === "zaehler" ? "zaehler" : "tarif";
+  const modus = payload.mode === "abrechnung" ? "abrechnung" : payload.mode === "zaehler" ? "zaehler" : payload.mode === "dokument" ? "dokument" : "tarif";
   const g = sh ? await grenzen(sh) : null;
 
   // Tageskontingent pro Person (Missbrauchsschutz); gesperrte Konten bekommen keine KI.
@@ -451,6 +488,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const cat = category === "gas" || category === "wasser" ? category : "strom";
+  const catHinweis = category === "strom" || category === "gas" || category === "wasser" ? category : null;
   const mode = modus;
   const level = LEVELS[payload.level || ""] ? (payload.level as string) : "basic";
   let lv = LEVELS[level];
@@ -461,7 +499,9 @@ Deno.serve(async (req: Request) => {
     ? { type: "document", source: { type: "base64", media_type: "application/pdf", data: fileBase64 } }
     : { type: "image", source: { type: "base64", media_type: mt, data: fileBase64 } };
 
-  const prompt = mode === "abrechnung"
+  const prompt = mode === "dokument"
+    ? buildDokumentPrompt(catHinweis)
+    : mode === "abrechnung"
     ? buildAbrechnungPrompt(cat)
     : mode === "zaehler"
     ? buildZaehlerPrompt(cat)
@@ -550,5 +590,6 @@ Deno.serve(async (req: Request) => {
 
   if (mode === "abrechnung") return json({ abrechnung: parsed, usage }, 200);
   if (mode === "zaehler") return json({ zaehler: parsed, usage }, 200);
+  if (mode === "dokument") return json({ dokument: parsed, usage }, 200);
   return json({ tarif: parsed, usage }, 200);
 });

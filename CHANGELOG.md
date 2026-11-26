@@ -3,6 +3,29 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.9.0 – 26.11.2026
+
+**Vertragsdokumente hochladen und auswerten.**
+- Verträge: neuer Knopf „Dokument hochladen“ oben. Der Eintrag „Dokument hochladen“ im Menü einer Sparte wertet jetzt ebenfalls aus.
+  Vor der Auswertung wählst du das Modell (Gründlich = Sonnet 5.5, Maximal = Opus 5.5).
+- Die KI erkennt die Art des Schreibens (neuer Vertrag, Preisänderung, Abschlagsänderung, Jahresabrechnung, Kündigung, Sonstiges)
+  und die Sparte und liest alle Werte aus. Danach siehst du einen Vorschlag. Art und Bereich lassen sich dort ändern.
+  Gespeichert wird erst mit „Übernehmen“:
+  - Neuer Vertrag oder Preisänderung: Das vorausgefüllte Tarif-Formular gilt ab dem Datum aus dem Brief, und der bisherige
+    Tarif bleibt als Verlauf. Bei einer Preisänderung kommen fehlende Werte aus dem bisherigen Tarif. Das Dokument wird
+    erst beim Speichern abgelegt und mit dem Tarif verknüpft.
+  - Abschlagsänderung: neuer Abschlag ab Datum.
+  - Jahresabrechnung: Die Prüfung startet direkt mit dem gewählten Modell.
+  - Sonst: „Ablegen“. „Nur ablegen“ gibt es bei jeder Art.
+- Hinweise im Vorschlag: Mehrkosten pro Jahr, Sonderkündigungsrecht bei einer Preiserhöhung, ob der Abschlag zum Bedarf passt,
+  Kündigungsfrist bzw. Vertragsende und „Lohnt sich ein Wechsel?“ mit dem Weg zurück zum Vorschlag.
+- Startseite: neuer Vorschlag „Preiserhöhung ab …“, wenn beim selben Anbieter in den nächsten 120 Tagen ein Preis mit
+  mindestens 10 € Mehrkosten pro Jahr ansteht. Er nennt die Sonderkündigungsfrist aus dem Brief und bietet „Wechsel prüfen“ an.
+- Künftige Tarife stehen auf der Vertragskarte als „Ab …“ und nicht mehr unter „frühere Tarife“. Ihre Dokumente zeigen „Gilt ab …“.
+- Der Wechsel-Rechner vergleicht mit dem kommenden Preis, wenn einer ansteht.
+- Tarif speichern: Der Knopf sperrt sich während des Speicherns (kein doppelter Tarif durch Doppelklick).
+- KI-Funktion tarif-extract v17 (Plattform 18): neue Betriebsart „dokument“.
+
 ## 7.8.3 – 17.11.2026
 
 - Abrechnungsbericht: Hat der Unterschied nur eine Ursache, steht der Betrag nicht mehr doppelt da
