@@ -562,7 +562,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.9.0";
+var APP_VERSION="7.9.1";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -3323,7 +3323,7 @@ function mehrInfo(){
 
 /* ---- KI-Kosten (nur Admins; Protokoll schreibt die Edge Function) ---- */
 var USD_EUR=0.86; /* grobe Umrechnung – Anthropic rechnet in US-Dollar ab */
-var AI_MODE_LABEL={zaehler:"Zählerfoto",tarif:"Tarif/Vertrag",abrechnung:"Jahresabrechnung"};
+var AI_MODE_LABEL={zaehler:"Zählerfoto",tarif:"Tarif/Vertrag",abrechnung:"Jahresabrechnung",dokument:"Dokument"};
 function eurCost(usd,cents){var e=(Number(usd)||0)*USD_EUR;if(cents||e<1)return "≈ "+(e*100).toLocaleString("de-DE",{maximumFractionDigits:e*100<10?1:0})+" ct";return "≈ "+eur(e);}
 var AI_MODEL_NAMES={"claude-haiku-5-5":"Claude Haiku 5.5","claude-haiku-4-5":"Claude Haiku 4.5","claude-sonnet-5-5":"Claude Sonnet 5.5","claude-opus-5-5":"Claude Opus 5.5","claude-sonnet-4-6":"Claude Sonnet 4.6"};
 function aiModelName(id){var m=String(id||"");for(var k in AI_MODEL_NAMES){if(m.indexOf(k)===0)return AI_MODEL_NAMES[k];}return m||"—";}
@@ -3656,8 +3656,25 @@ function render(){
 }
 
 /* ---- Aktionen (ein zentraler Klick-Verteiler) ---- */
+/* Schreibende Knöpfe: sofort gesperrt, bis die Aktion fertig ist – Doppeltippen legt nichts doppelt an */
+var LAEUFT={};
+function einmal(k,b,fn){
+  if(LAEUFT[k])return;LAEUFT[k]=true;
+  var aus=[];
+  if(b&&b.closest){var fa=b.tagName==="FORM"?b:(b.closest(".factions")||b.closest(".macts"));[].slice.call(fa?fa.querySelectorAll("button"):[b]).forEach(function(x){if(!x.disabled){x.disabled=true;aus.push(x);}});b.setAttribute("aria-busy","true");}
+  var fertig=function(){delete LAEUFT[k];aus.forEach(function(x){x.disabled=false;});if(b&&b.removeAttribute)b.removeAttribute("aria-busy");};
+  try{Promise.resolve(fn()).then(fertig,fertig);}catch(x){fertig();}
+}
+var EINMAL_A={"mem-admin":1,"mem-remove-yes":1,"inv-new":1,"cat-toggle":1,"hh-leave-yes":1,"smart":1,"notif-del-yes":1,"notif-clear-yes":1,"bk-now":1,"bk-restore-yes":1,"imp-json-yes":1,"imp-csv-yes":1,
+  "vt-abdel-yes":1,"doc-del-yes":1,"vt-tdel-yes":1,"abr-save":1,"abr-save-replace":1,"abr-fix":1,"abr-del-yes":1,"vl-del-yes":1,"geteilt-ja":1};
 function onAction(e){
-  var b=e.target.closest("[data-a]");if(!b)return;
+  var b0=e.target.closest("[data-a]");
+  if(b0&&EINMAL_A[b0.getAttribute("data-a")]&&!b0.__einmal){var k0=b0.getAttribute("data-a");if(k0==="abr-save-replace")k0="abr-save";
+    einmal(k0,b0,function(){b0.__einmal=true;try{return onActionRun(e,b0);}finally{b0.__einmal=false;}});return;}
+  return onActionRun(e,b0);
+}
+function onActionRun(e,b){
+  if(!b)return;
   var a=b.getAttribute("data-a");
   if(a==="hero-toggle"){HERO_OPEN=!HERO_OPEN;render();}
   else if(a==="dismiss"){e.preventDefault();dismissSug(b.getAttribute("data-key"),b.getAttribute("data-text"));if(sheetEl)closeSheet();}
@@ -3674,29 +3691,29 @@ function onAction(e){
   else if(a==="ai-level"){aiLevelSheet();}
   else if(a==="ai-set"){var lv=b.getAttribute("data-v");if(!AI_LEVELS[lv])lv="basic";try{localStorage.setItem("vt_ai_level",lv);}catch(x){}saveUserPref({ai_level:lv});closeSheet();render();toast("KI: "+AI_LEVELS[lv].name+" · "+AI_LEVELS[lv].model);}
   else if(a==="install"){if(MH.installEvt){MH.installEvt.prompt();MH.installEvt=null;render();}}
-  else if(a==="mem-admin"){memAdmin(b.getAttribute("data-id"),b.getAttribute("data-v")==="1");}
+  else if(a==="mem-admin"){return memAdmin(b.getAttribute("data-id"),b.getAttribute("data-v")==="1");}
   else if(a==="mem-remove"){MH.memAsk=b.getAttribute("data-id");render();}
-  else if(a==="mem-remove-yes"){memRemove(b.getAttribute("data-id"));}
-  else if(a==="inv-new"){inviteNew();}
+  else if(a==="mem-remove-yes"){return memRemove(b.getAttribute("data-id"));}
+  else if(a==="inv-new"){return inviteNew();}
   else if(a==="inv-copy"){copyText(MH.invite);}
-  else if(a==="cat-toggle"){catToggle(b.getAttribute("data-cat"));}
+  else if(a==="cat-toggle"){return catToggle(b.getAttribute("data-cat"));}
   else if(a==="hh-leave"){MH.leaveAsk=true;render();}
-  else if(a==="hh-leave-yes"){hhLeave();}
-  else if(a==="smart"){smartSet(b.getAttribute("data-g"));}
+  else if(a==="hh-leave-yes"){return hhLeave();}
+  else if(a==="smart"){return smartSet(b.getAttribute("data-g"));}
   else if(a==="notif-del"){MH.notifAsk=b.getAttribute("data-id");render();}
-  else if(a==="notif-del-yes"){notifDel(b.getAttribute("data-id"));}
+  else if(a==="notif-del-yes"){return notifDel(b.getAttribute("data-id"));}
   else if(a==="notif-clear"){MH.clearAsk=true;render();}
-  else if(a==="notif-clear-yes"){notifClear();}
-  else if(a==="bk-now"){backupNow();}
+  else if(a==="notif-clear-yes"){return notifClear();}
+  else if(a==="bk-now"){return backupNow();}
   else if(a==="bk-restore"){MH.restoreAsk=b.getAttribute("data-id");render();}
-  else if(a==="bk-restore-yes"){backupRestore(b.getAttribute("data-id"));}
+  else if(a==="bk-restore-yes"){return backupRestore(b.getAttribute("data-id"));}
   else if(a==="exp-json"){downloadFile("alltrack-sicherung-"+todayISO()+".json","application/json",JSON.stringify(STATE,null,2)).then(function(ok){if(!ok)return;saveUserPref({last_export:new Date().toISOString()});toast(istApp()?"Sicherung gespeichert":"Sicherung heruntergeladen");});}
   else if(a==="exp-csv"){exportCSV(b.getAttribute("data-cat"));}
   else if(a==="exp-pdf"){printReport();}
   else if(a==="imp-json"){pickImport("json");}
   else if(a==="imp-csv"){pickImport("csv",b.getAttribute("data-cat"));}
-  else if(a==="imp-json-yes"){importJsonNow();}
-  else if(a==="imp-csv-yes"){importCsvNow();}
+  else if(a==="imp-json-yes"){return importJsonNow();}
+  else if(a==="imp-csv-yes"){return importCsvNow();}
   else if(a==="upd-check"){updCheck(true);}
   else if(a==="upd-reload"){applyUpdate();}
   /* Android-App */
@@ -3711,7 +3728,7 @@ function onAction(e){
   else if(a==="app-link-teilen"){appLinkTeilen();}
   else if(a==="geteilt-was"){geteiltWaehle(b.getAttribute("data-v"),null);}
   else if(a==="geteilt-cat"){geteiltWaehle(null,b.getAttribute("data-cat"));}
-  else if(a==="geteilt-ja"){geteiltUebernehmen();}
+  else if(a==="geteilt-ja"){return geteiltUebernehmen();}
   else if(a==="geteilt-nein"){geteiltVerwerfen();}
   else if(a==="ansicht-zu"){ansichtZu();}
   else if(a==="ansicht-oeffnen"){if(APP_ANSICHT&&APP_ANSICHT.blob)appWeitergeben(APP_ANSICHT.blob,APP_ANSICHT.name,"oeffnen");}
@@ -3730,11 +3747,11 @@ function onAction(e){
   else if(a==="vt-ai-in-form"){readTariffForm();pickFile(VT.form.cat,"tarif");}
   else if(a==="vt-ab"){VT.abDel=null;abschlagSheet(b.getAttribute("data-cat"));}
   else if(a==="vt-abdel"){VT.abDel=b.getAttribute("data-id");abschlagSheet(b.getAttribute("data-cat"));}
-  else if(a==="vt-abdel-yes"){deleteAbschlag(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
+  else if(a==="vt-abdel-yes"){return deleteAbschlag(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
   else if(a==="vt-docs"){VT.docDel=null;docsSheet(b.getAttribute("data-cat"));}
   else if(a==="doc-open"){docOpen(b.getAttribute("data-id"));}
   else if(a==="doc-del"){VT.docDel=b.getAttribute("data-id");docsSheet(b.getAttribute("data-cat"));}
-  else if(a==="doc-del-yes"){docDelete(b.getAttribute("data-id"));}
+  else if(a==="doc-del-yes"){return docDelete(b.getAttribute("data-id"));}
   else if(a==="vt-beleg"){pickFile(b.getAttribute("data-cat"),"beleg");}
   else if(a==="da-start"){daStart(b.getAttribute("data-cat"));}
   else if(a==="da-level"){if(DA&&!DA.busy){DA.level=b.getAttribute("data-v")==="max"?"max":"advanced";
@@ -3756,14 +3773,14 @@ function onAction(e){
   else if(a==="abr-reset"){ABR.step="beleg";ABR.docId=null;ABR.v=null;ABR.err=null;ABR.done=null;ABR.fixed={};render();window.scrollTo(0,0);}
   else if(a==="abr-art"){ABR.art=b.getAttribute("data-v");[].slice.call(b.parentNode.children).forEach(function(x){x.classList.toggle("on",x===b);});}
   else if(a==="abr-edit-toggle"){ABR.editOpen=!ABR.editOpen;}
-  else if(a==="abr-save"){abrSave();}
-  else if(a==="abr-save-replace"){closeSheet();ABR.replaceOk=true;abrSave();}
-  else if(a==="abr-fix"){abrFix(b.getAttribute("data-k"));}
+  else if(a==="abr-save"){return abrSave();}
+  else if(a==="abr-save-replace"){closeSheet();ABR.replaceOk=true;return abrSave();}
+  else if(a==="abr-fix"){return abrFix(b.getAttribute("data-k"));}
   else if(a==="abr-del"){ABR.delAsk=true;render();}
-  else if(a==="abr-del-yes"){abrDelete();}
+  else if(a==="abr-del-yes"){return abrDelete();}
   else if(a==="vt-tariff"){VT.tDel=null;tariffSheet(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
   else if(a==="vt-tdel"){VT.tDel=b.getAttribute("data-id");tariffSheet(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
-  else if(a==="vt-tdel-yes"){VT.tDel=null;deleteTariff(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
+  else if(a==="vt-tdel-yes"){VT.tDel=null;return deleteTariff(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
   else if(a==="vt-past"){var pc=b.getAttribute("data-cat");VT.open[pc]=!VT.open[pc];render();}
   else if(a==="vl-metric"){VL.metric=b.getAttribute("data-v");render();}
   else if(a==="vl-view"){VL.view=b.getAttribute("data-v");render();}
@@ -3773,7 +3790,7 @@ function onAction(e){
   else if(a==="vl-syn"){go("#/ablesen?cat="+b.getAttribute("data-cat")+"&datum="+b.getAttribute("data-datum"));}
   else if(a==="vl-edit"){editSheet(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
   else if(a==="vl-del"){VL.delAsk=String(b.getAttribute("data-id"));rowDetail(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
-  else if(a==="vl-del-yes"){VL.delAsk=null;deleteReading(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
+  else if(a==="vl-del-yes"){VL.delAsk=null;return deleteReading(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
   else if(a==="flow-close"){FLOW=null;go("#/start");}
   else if(a==="flow-reset"){FLOW=null;}
   else if(a==="flow-skip"){FLOW.skipped.push(FLOW.cats[FLOW.i]);flowAdvance();}
@@ -3821,23 +3838,28 @@ async function doAuth(mode){
   }
 }
 document.addEventListener("click",function(e){if(!sheetEl||!sheetEl.contains(e.target))onAction(e);});
+var EINMAL_F={editForm:1,hhRenameForm:1,hhNewForm:1,hhJoinForm:1,abForm:1,convForm:1,appZeitForm:1};
 document.addEventListener("submit",function(e){
+  if(EINMAL_F[e.target.id]&&!e.__einmal){e.preventDefault();var fm=e.target;e.__einmal=true;einmal(fm.id,fm,function(){return onSubmitRun(e);});return;}
+  return onSubmitRun(e);
+});
+function onSubmitRun(e){
   if(e.target.id==="authForm"){e.preventDefault();var btn=e.target.querySelector("[data-mode]");doAuth(btn?btn.getAttribute("data-mode"):"login");}
-  else if(e.target.id==="editForm"){e.preventDefault();submitEdit();}
-  else if(e.target.id==="hhRenameForm"){e.preventDefault();hhRename(($("#hh_name")||{}).value);}
-  else if(e.target.id==="hhNewForm"){e.preventDefault();hhCreate(($("#hh_new")||{}).value,[].slice.call(document.querySelectorAll("[data-newcat]")).filter(function(x){return x.checked;}).map(function(x){return x.getAttribute("data-newcat");}));}
-  else if(e.target.id==="hhJoinForm"){e.preventDefault();hhJoin(($("#hh_code")||{}).value);}
+  else if(e.target.id==="editForm"){e.preventDefault();return submitEdit();}
+  else if(e.target.id==="hhRenameForm"){e.preventDefault();return hhRename(($("#hh_name")||{}).value);}
+  else if(e.target.id==="hhNewForm"){e.preventDefault();return hhCreate(($("#hh_new")||{}).value,[].slice.call(document.querySelectorAll("[data-newcat]")).filter(function(x){return x.checked;}).map(function(x){return x.getAttribute("data-newcat");}));}
+  else if(e.target.id==="hhJoinForm"){e.preventDefault();return hhJoin(($("#hh_code")||{}).value);}
   else if(e.target.id==="tariffForm"){e.preventDefault();submitTariffForm();}
-  else if(e.target.id==="abForm"){e.preventDefault();(async function(){var cat=VT.abCat;var bt=parseNum(($("#ab_betrag")||{}).value),iso=($("#ab_gueltig")||{}).value;
+  else if(e.target.id==="abForm"){e.preventDefault();return (async function(){var cat=VT.abCat;var bt=parseNum(($("#ab_betrag")||{}).value),iso=($("#ab_gueltig")||{}).value;
     try{await saveAbschlagData(cat,bt,iso);closeSheet();render();toast("Abschlag ab "+deDate(iso)+": "+eur(bt));}catch(x){abschlagSheet(cat,errMsg(x));}})();}
   else if(e.target.id==="abrForm"){e.preventDefault();abrReadForm();ABR.editOpen=true;render();}
   else if(e.target.id==="wxForm"){e.preventDefault();}
-  else if(e.target.id==="appZeitForm"){e.preventDefault();appAblesenZeitSpeichern();}
-  else if(e.target.id==="convForm"){e.preventDefault();(async function(){var wf=parseNum(($("#cv_wf")||{}).value),zz=parseNum(($("#cv_zz")||{}).value),bw=parseNum(($("#cv_bw")||{}).value);
+  else if(e.target.id==="appZeitForm"){e.preventDefault();return appAblesenZeitSpeichern();}
+  else if(e.target.id==="convForm"){e.preventDefault();return (async function(){var wf=parseNum(($("#cv_wf")||{}).value),zz=parseNum(($("#cv_zz")||{}).value),bw=parseNum(($("#cv_bw")||{}).value);
     try{await saveConversion(wf,zz,bw);closeSheet();render();toast("Umrechnung gespeichert");}catch(x){convSheet(errMsg(x));}})();}
   else if(e.target.id==="flowForm"){e.preventDefault();if(FLOW&&!FLOW.busy)flowNext(false);}
   else if(e.target.id==="flowAllForm"){e.preventDefault();if(FLOW&&!FLOW.busy)flowSaveAll(false);}
-});
+}
 document.addEventListener("keydown",function(e){
   if(!sheetEl)return;
   if(e.key==="Escape"){closeSheet();return;}
@@ -4139,7 +4161,7 @@ function appVersionZeile(){return istApp()&&APP&&APP.version?'<p class="appv">Al
 /* ================= Teilen an AllTrack =================
    Jede App kann Dateien an AllTrack schicken – hochgeladen oder von der KI gelesen wird erst,
    wenn man hier sagt, was es ist und zu welchem Zähler es gehört. */
-var GETEILT_WAS=[["abrechnung","Jahresabrechnung","Die KI prüft sie gegen deine Ablesungen"],["tarif","Tarif oder Vertrag","Die KI liest die Preise in einen Tarif"],["foto","Zählerfoto","Die KI liest den Zählerstand"],["ablegen","Nur ablegen","Unter Verträge › Dokumente"]];
+var GETEILT_WAS=[["abrechnung","Jahresabrechnung","Die KI prüft sie gegen deine Ablesungen"],["tarif","Vertrag oder Schreiben","Die KI liest es und schlägt vor, was zu tun ist"],["foto","Zählerfoto","Die KI liest den Zählerstand"],["ablegen","Nur ablegen","Unter Verträge › Dokumente"]];
 function groesseTxt(b){return b>=1048576?(b/1048576).toLocaleString("de-DE",{maximumFractionDigits:1})+" MB":Math.max(1,Math.round((b||0)/1024))+" KB";}
 async function geteiltAbholen(){
   if(!istApp()||APP_GETEILT_LAEUFT||!currentUser||LOADING||LOAD_FAILED||!activeHousehold)return;   /* nach dem Laden ruft appNachLaden erneut */
@@ -4159,7 +4181,7 @@ function geteiltWege(){
   return GETEILT_WAS.filter(function(w){return w[0]==="ablegen"||(eins&&(w[0]!=="foto"||bild));});
 }
 function geteiltZaehler(was){
-  return was==="ablegen"?householdCats():householdCats().filter(function(c){return STATE[c].tariffs.length>0;});
+  return was==="ablegen"||was==="tarif"?householdCats():householdCats().filter(function(c){return STATE[c].tariffs.length>0;});
 }
 function geteiltHtml(){
   var l=APP_GETEILT||[],w=APP_GETEILT_WAHL||{},cats=w.was?geteiltZaehler(w.was):[];
@@ -4203,7 +4225,7 @@ async function geteiltUebernehmen(){
     closeSheet(true);
     var cat=w.cat,f=dateien[0];
     if(w.was==="abrechnung"){ABR=null;abrStart({cat:cat});await geheZu("#/abrechnung?cat="+cat);abrUpload(f);}
-    else if(w.was==="tarif"){VT.form=null;await geheZu("#/vertraege?cat="+cat);tariffFromAI(cat,f);}
+    else if(w.was==="tarif"){VT.form=null;await geheZu("#/vertraege?cat="+cat);daOpen(cat,f);}
     else if(w.was==="foto"){FLOW=null;startFlow({cat:cat});await geheZu("#/ablesen?cat="+cat);onPhoto(cat,f);}
     else{await geheZu("#/vertraege?cat="+cat);for(var k=0;k<dateien.length;k++)await uploadBeleg(cat,dateien[k]);}
   }catch(e){toast(errMsg(e),true);}

@@ -3,6 +3,18 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.9.1 – 27.11.2026
+
+**Gesamtprüfung nach 7.9.0.**
+- Knöpfe, die etwas speichern oder löschen, sperren sich sofort bis zum Ende. Doppeltippen legt nichts mehr doppelt an
+  (Abrechnung übernehmen, Korrektur-Knöpfe im Bericht, Ablesung/Tarif/Abschlag/Dokument löschen, Abschlag, Haushalt anlegen,
+  beitreten und umbenennen, Mitglieder, Sicherung, Import, Vorschläge wieder einblenden).
+- Android-App, Teilen an AllTrack: „Vertrag oder Schreiben“ läuft jetzt durch die neue Dokument-Analyse mit Vorschlag
+  und geht auch für Bereiche ohne Tarif.
+- KI-Kosten: Auswertungen von Dokumenten heißen „Dokument“ statt „dokument“.
+- KI-Funktion tarif-extract v18 (Plattform 19): Gespeicherte Dateien werden nur aus dem Ordner ihres eigenen Haushalts gelesen.
+- Datenbank: Zugriffsregeln rechnen die Anmeldung einmal je Abfrage statt je Zeile, zwei fehlende Indizes ergänzt.
+
 ## 7.9.0 – 26.11.2026
 
 **Vertragsdokumente hochladen und auswerten.**
