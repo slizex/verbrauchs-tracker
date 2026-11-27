@@ -1,4 +1,4 @@
-// Supabase Edge Function: tarif-extract (v17, AllTrack 7.9.0 – Betriebsart "dokument": Art + Sparte erkennen und alles fuer den Vorschlag auslesen)
+// Supabase Edge Function: tarif-extract (v18, AllTrack 7.9.1 – gespeicherte Dateien nur aus dem Ordner ihres Haushalts)
 // Liest Tarif-/Vertragsdokumente, Jahres-/Schlussabrechnungen ODER Zaehler-Fotos
 // (PDF/Bild, base64) per Claude-API aus und gibt die Felder als JSON zurueck.
 // mode='tarif' (Default) | 'abrechnung' | 'zaehler' | 'dokument' (beliebiges Vertragsdokument, Sparte optional).
@@ -371,7 +371,13 @@ async function loadDoc(id: string, sh: Record<string, string>): Promise<{ doc: D
   const rows = await r.json();
   if (!Array.isArray(rows) || !rows.length) return { err: "Dokument nicht gefunden.", status: 404 };
   const doc = rows[0] as Doc;
-  const path = doc.storage_path.split("/").map(encodeURIComponent).join("/");
+  // Der Datensatz ist vom Haushalt beschreibbar, der Download laeuft mit Vollrechten:
+  // nur Dateien im Ordner genau dieses Haushalts, keine Pfad-Tricks.
+  const teile = String(doc.storage_path || "").split("/");
+  if (teile[0] !== doc.household_id || teile.length < 2 || teile.some((t) => !t || t === "." || t === "..")) {
+    return { err: "Dokument nicht lesbar.", status: 403 };
+  }
+  const path = teile.map(encodeURIComponent).join("/");
   const fr = await fetch(`${SB_URL}/storage/v1/object/documents/${path}`, { headers: sh });
   if (!fr.ok) return { err: "Datei nicht im Speicher gefunden.", status: 404 };
   const buf = new Uint8Array(await fr.arrayBuffer());
