@@ -3,6 +3,12 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.10.1 – 05.12.2026
+
+**Gesamtprüfung nach 7.10.0.**
+- Download-Knöpfe (Zeile und App-Ansicht) sperren sich bis zum Ende – Doppeltippen lädt nicht zweimal.
+- Downloads und CSV-Export brechen in Safari nicht mehr ab: Die Datei bleibt länger bereit, bis der Browser sie übernommen hat.
+
 ## 7.10.0 – 05.12.2026
 
 **Dokumente direkt herunterladen.**

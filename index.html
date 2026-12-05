@@ -562,7 +562,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.10.0";
+var APP_VERSION="7.10.1";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -2510,7 +2510,7 @@ async function docLaden(id){
     var name=dateiNameFuer(d,pdf);
     if(istApp()){await appSpeichern(blob,name);return;}
     var url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},40000);
   }catch(e){toast("Herunterladen fehlgeschlagen: "+errMsg(e),true);}
 }
 async function docDelete(id){
@@ -3207,7 +3207,7 @@ window.addEventListener("appinstalled",function(){MH.installEvt=null;toast("App 
 async function downloadFile(filename,mime,text){
   if(istApp())return await appSpeichern(new Blob([text],{type:mime}),filename,true);   /* App: „Speichern unter“ statt Download */
   var blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},40000);
   return true;
 }
 function sw(on,action,label,extra){return '<button class="nssw'+(on?" on":"")+'" role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+esc(label)+'" data-a="'+action+'"'+(extra||"")+'></button>';}
@@ -3682,7 +3682,7 @@ function einmal(k,b,fn){
   try{Promise.resolve(fn()).then(fertig,fertig);}catch(x){fertig();}
 }
 var EINMAL_A={"mem-admin":1,"mem-remove-yes":1,"inv-new":1,"cat-toggle":1,"hh-leave-yes":1,"smart":1,"notif-del-yes":1,"notif-clear-yes":1,"bk-now":1,"bk-restore-yes":1,"imp-json-yes":1,"imp-csv-yes":1,
-  "vt-abdel-yes":1,"doc-del-yes":1,"vt-tdel-yes":1,"abr-save":1,"abr-save-replace":1,"abr-fix":1,"abr-del-yes":1,"vl-del-yes":1,"geteilt-ja":1};
+  "vt-abdel-yes":1,"doc-del-yes":1,"vt-tdel-yes":1,"abr-save":1,"abr-save-replace":1,"abr-fix":1,"abr-del-yes":1,"vl-del-yes":1,"geteilt-ja":1,"doc-laden":1,"ansicht-laden":1};
 function onAction(e){
   var b0=e.target.closest("[data-a]");
   if(b0&&EINMAL_A[b0.getAttribute("data-a")]&&!b0.__einmal){var k0=b0.getAttribute("data-a");if(k0==="abr-save-replace")k0="abr-save";
