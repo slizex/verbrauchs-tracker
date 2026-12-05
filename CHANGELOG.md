@@ -3,6 +3,13 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.10.0 – 05.12.2026
+
+**Dokumente direkt herunterladen.**
+- Verträge › Dokumente: Jede Zeile hat ein Download-Symbol. Die Datei wird ohne Umweg über die Ansicht als lokale Kopie gespeichert
+  (Browser: Download, Android-App: „Speichern unter“).
+- Android-App, Dokument-Ansicht: Download-Symbol im Kopf neben „Öffnen mit“ und „Teilen“.
+
 ## 7.9.1 – 27.11.2026
 
 **Gesamtprüfung nach 7.9.0.**

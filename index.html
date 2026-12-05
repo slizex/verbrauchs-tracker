@@ -562,7 +562,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.9.1";
+var APP_VERSION="7.10.0";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -2498,6 +2498,21 @@ async function docOpen(id){
     if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl;}
   catch(e){if(w)w.close();toast("Konnte Dokument nicht öffnen: "+errMsg(e),true);}
 }
+/* Lokale Kopie ohne Umweg über die Ansicht: Browser-Download bzw. in der App „Speichern unter“ */
+async function docLaden(id){
+  var d=(documentsCache||[]).find(function(x){return String(x.id)===String(id);});if(!d||!d.storage_path)return;
+  try{
+    var dl=await sb.storage.from("documents").download(d.storage_path);
+    if(dl.error||!dl.data)throw new Error("Dokument konnte nicht geladen werden.");
+    var blob=dl.data,pdf=/pdf/i.test(d.mime_type||blob.type||"")||/\.pdf$/i.test(d.filename||"");
+    var mime=pdf?"application/pdf":/^image\//.test(blob.type||"")?blob.type:(d.mime_type||blob.type||"application/octet-stream");
+    if(blob.type!==mime)blob=new Blob([blob],{type:mime});
+    var name=dateiNameFuer(d,pdf);
+    if(istApp()){await appSpeichern(blob,name);return;}
+    var url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }catch(e){toast("Herunterladen fehlgeschlagen: "+errMsg(e),true);}
+}
 async function docDelete(id){
   var d=(documentsCache||[]).find(function(x){return String(x.id)===String(id);});if(!d)return;
   try{
@@ -2742,6 +2757,7 @@ function docsSheet(cat){
     (docs.length?docs.map(function(d){var s=docStatus(d),st=s.t.replace(/^[^\wÄÖÜäöü]+\s*/,""),ask=VT.docDel===String(d.id);
       var dt=(d.created_at||"").slice(0,10).split("-").reverse().join("."),size=d.size_bytes?Math.round(d.size_bytes/1024)+" KB":"";
       return '<div class="drow2"><button class="dopen" data-a="doc-open" data-id="'+esc(d.id)+'">'+ic("doc",20)+'<span><b>'+esc(docName(d))+'</b><small>'+dt+(size?" · "+size:"")+" · "+esc(st)+'</small></span></button>'+
+        '<button class="ibtn" data-a="doc-laden" data-id="'+esc(d.id)+'" aria-label="Herunterladen" title="Herunterladen">'+ic("download",16)+'</button>'+
         (/pdf|image/.test(d.mime_type||"")?'<a class="ibtn" href="#/abrechnung?cat='+cat+'&doc='+esc(d.id)+'" aria-label="Als Abrechnung prüfen" title="Als Abrechnung prüfen">'+ic("sparkles",16)+'</a>':"")+
         (ask?'<button class="lnk neg-t" data-a="doc-del-yes" data-id="'+esc(d.id)+'">löschen?</button>':'<button class="ibtn" data-a="doc-del" data-cat="'+cat+'" data-id="'+esc(d.id)+'" aria-label="Löschen">'+ic("x",16)+'</button>')+'</div>';}).join("")
       :'<p class="mut-t" style="font-weight:700">Noch keine Dokumente.</p>')+
@@ -3731,6 +3747,7 @@ function onActionRun(e,b){
   else if(a==="geteilt-ja"){return geteiltUebernehmen();}
   else if(a==="geteilt-nein"){geteiltVerwerfen();}
   else if(a==="ansicht-zu"){ansichtZu();}
+  else if(a==="ansicht-laden"){if(APP_ANSICHT&&APP_ANSICHT.blob)return appSpeichern(APP_ANSICHT.blob,APP_ANSICHT.name);}
   else if(a==="ansicht-oeffnen"){if(APP_ANSICHT&&APP_ANSICHT.blob)appWeitergeben(APP_ANSICHT.blob,APP_ANSICHT.name,"oeffnen");}
   else if(a==="ansicht-teilen"){if(APP_ANSICHT&&APP_ANSICHT.blob)appWeitergeben(APP_ANSICHT.blob,APP_ANSICHT.name,"teilen");}
   else if(a==="app-q-scan"){var qz=b.getAttribute("data-z");closeSheet(true);appScannen(qz);}
@@ -3750,6 +3767,7 @@ function onActionRun(e,b){
   else if(a==="vt-abdel-yes"){return deleteAbschlag(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
   else if(a==="vt-docs"){VT.docDel=null;docsSheet(b.getAttribute("data-cat"));}
   else if(a==="doc-open"){docOpen(b.getAttribute("data-id"));}
+  else if(a==="doc-laden"){return docLaden(b.getAttribute("data-id"));}
   else if(a==="doc-del"){VT.docDel=b.getAttribute("data-id");docsSheet(b.getAttribute("data-cat"));}
   else if(a==="doc-del-yes"){return docDelete(b.getAttribute("data-id"));}
   else if(a==="vt-beleg"){pickFile(b.getAttribute("data-cat"),"beleg");}
@@ -4288,7 +4306,8 @@ function ansichtZeichnen(){
   document.body.classList.add("ansicht-open");
   var kopf='<div class="aa-kopf"><button class="ibtn" data-a="ansicht-zu" aria-label="Schließen">'+ic("x")+'</button>'+
     '<div class="aa-titel">'+esc(docName(v.d))+'</div>'+
-    (v.blob?'<button class="ibtn" data-a="ansicht-oeffnen" aria-label="Öffnen mit" title="Öffnen mit">'+ic("extern")+'</button>'+
+    (v.blob?'<button class="ibtn" data-a="ansicht-laden" aria-label="Herunterladen" title="Herunterladen">'+ic("download")+'</button>'+
+      '<button class="ibtn" data-a="ansicht-oeffnen" aria-label="Öffnen mit" title="Öffnen mit">'+ic("extern")+'</button>'+
       '<button class="ibtn" data-a="ansicht-teilen" aria-label="Teilen" title="Teilen">'+ic("share")+'</button>':"")+
     '</div>';
   var inhalt;
