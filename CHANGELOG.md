@@ -3,6 +3,34 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.12.0 – 08.12.2026
+
+**Regeln aus All-Home übernommen.**
+- KI: Mehr › Einstellungen › KI heißt jetzt „Genauigkeit“. Die Stufen Schnell · Gründlich · Maximal stehen dort ohne
+  Modellnamen und ohne Preise. Welche Stufe welches Modell nutzt, sehen nur noch Admins unter Mehr › Verwaltung ›
+  KI-Kosten.
+- Dokument hochladen, „Aus Dokument (KI)“ und Jahresabrechnung lesen immer mindestens mit „Gründlich“. Die Zeile
+  „Genauigkeit: …“ klappt die Wahl Gründlich · Maximal auf. Die Wahl gilt nur für dieses Dokument („nur diesmal“).
+  Nach dem Lesen liest „Genauer lesen“ denselben Beleg noch einmal mit Maximal.
+- Die eigens gemerkten Stufen für Dokumente und Abrechnungen entfallen. Wer dort Maximal eingestellt hatte, liest jetzt
+  mit dem eigenen Standard und wählt Maximal bei Bedarf mit einem Tipp.
+- Mehr ist gegliedert wie in All-Home: Haushalt · Einstellungen · App · Daten · Verwaltung · Info · Konto. Auf dem
+  Rechner stehen die Gruppen in zwei Spalten.
+- Erfolgsmeldungen zeigen ein Häkchen. Fehler bleiben 6 Sekunden stehen. „Rückgängig“ ist 44 px hoch.
+  „Beleg wird gespeichert …“ (Jahresabrechnung) und „Scanner wird geöffnet …“ verschwinden, sobald es fertig ist.
+  Bisher standen sie noch einige Sekunden über den Knöpfen.
+- Tippflächen mindestens 44 × 44 px wie in All-Home. Das betrifft kleine Knöpfe, Textknöpfe wie „Überspringen“,
+  die Umschalter und die Zeitraum-Auswahl im Verlauf, das Ausblenden-Kreuz, das Ablesedatum und die Aufklapp-Zeilen
+  wie „Laufzeit, Kündigung, Kundennummer“. Kleine Knöpfe sehen gleich aus, nur die Trefferfläche wächst.
+- Verlauf: Ein Tipp auf die Vorjahres- oder Abschlag-Linie im Diagramm wählt jetzt den Monat darunter. Bisher ging
+  der Tipp verloren.
+- Vertragskarte: Stift (Tarif bearbeiten) und ⋯ (weitere Aktionen) oben rechts, beide 44 × 44 px. Fehlen bei Strom
+  oder Gas Laufzeit und Kündigungsfrist, steht auf der Karte „Laufzeit und Frist fehlen · Ergänzen“. Antippbare
+  Hinweiszeilen auf der Karte sind 44 px hoch.
+- Wörter wie in All-Home: „Öffnen“ statt „Ansehen“, „Von Hand eintragen“ statt „Selbst eingeben“. Keine Emoji mehr
+  im Dokumentstatus und in den Überschriften des PDF-Berichts.
+- Bereiche aus der KI-Antwort zählen nur noch, wenn es sie wirklich gibt („constructor“ und Ähnliches nicht).
+
 ## 7.11.0 – 08.12.2026
 
 **Ein Design mit All-Home, Weg zurück zu All-Home.**
