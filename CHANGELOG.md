@@ -3,6 +3,25 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.11.0 – 08.12.2026
+
+**Ein Design mit All-Home, Weg zurück zu All-Home.**
+- Startseite: kompakte Kopfzeile wie in All-Home. Links steht der Haushalt (bei mehreren Haushalten zum Wechseln),
+  rechts „All-Home“. Der Gruß fällt weg.
+- „Zu All-Home“ (Kopfzeile und Mehr › Info): Im Browser öffnet es die All-Home-Seite. In der Android-App öffnet es
+  die All-Home-App (ab All-Home-App 1.0.6), sonst nach 1,5 s die All-Home-Seite im Browser.
+- Mehr › Darstellung: Automatisch · Hell · Dunkel statt des Schalters „Dunkles Design“. Automatisch folgt dem Gerät
+  und ist Standard. Eine auf dem Gerät gewählte Darstellung bleibt, auch wenn das Konto „Automatisch“ hat.
+  Die Leistenfarbe stimmt jetzt schon beim Laden.
+- Kündigungsfrist: Der späteste Kündigungstag wird vom letzten Tag der Laufzeit aus gerechnet, wie in All-Home.
+  Bisher nannte AllTrack meist einen Tag zu spät (Laufzeit bis 31.12., Frist 3 Monate: jetzt 30.09. statt 01.10.).
+  Eine Frist zum Monatsende endet wieder an einem Monatsende (28.02. − 3 Monate = 30.11.).
+- Gemeinsame Design-Variablen mit All-Home (Farben, Rundungen, Schatten, Schrift, Knopfmaße) in einem Block, der in
+  beiden Apps gleich ist. Schrift in sieben Größen und fünf Stärken wie All-Home. Große Zahlen (Saldo, Ablese-Eingabe)
+  bleiben groß.
+- Sechs Symbole (Schloss, Download, Extern, Schild, Glocke, Teilen) sind jetzt wie in All-Home gezeichnet, „Teilen“
+  zeigt jetzt den Pfeil aus der Box statt der drei Punkte.
+
 ## 7.10.1 – 05.12.2026
 
 **Gesamtprüfung nach 7.10.0.**
