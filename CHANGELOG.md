@@ -3,6 +3,27 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.13.0 – 08.12.2026
+
+**Später für Hinweise, Tarif als eigene Seite, Dokument-Blatt – wie in All-Home.**
+- Hinweise auf der Startseite und unter „Bitte prüfen“ haben „Später“: Morgen oder In einer Woche. Das gilt nur für
+  dich, nicht für den ganzen Haushalt. Hat der Hinweis eine Frist, kommt er spätestens 7 Tage vorher wieder (dann
+  steht dort z. B. „Bis 13.12.2026“). Die Meldung „Kommt am … wieder“ hat „Rückgängig“. Das Kreuz blendet wie bisher
+  dauerhaft aus. Mehr › Einstellungen › Intelligente Vorschläge zeigt verschobene Hinweise unter „Später“ mit dem
+  Datum; das Symbol daneben und danach „Wieder zeigen“ holt sie sofort zurück.
+- Tarif anlegen und bearbeiten ist eine eigene Seite statt eines Fensters. Die Angaben stehen in drei Karten (Vertrag,
+  Preise, Laufzeit und Kündigung). Speichern und Abbrechen kleben unten, die untere Leiste ist ausgeblendet. Eingaben
+  bleiben erhalten, wenn man zurück- und wieder vorblättert oder im Hintergrund neu geladen wird. Abbrechen führt zur
+  Seite davor. „Ergänzen“ auf der Vertragskarte springt zum ersten leeren Laufzeitfeld. Geht man zurück, während die KI
+  ein Dokument liest, holt das Ergebnis einen nicht zurück, sondern bietet „Öffnen“ an.
+- Dokumente öffnen ein Dokument-Blatt: Vorschau (Fotos verkleinert, PDFs in der Android-App als erste Seite) mit
+  Name, Bereich, Art und Datum. „Öffnen“ ist der große Knopf, darunter Laden, Teilen und Prüfen (als Jahresabrechnung).
+  Löschen steht abgesetzt am Ende und fragt nach. In der Dokumentliste öffnet die Zeile das Blatt, das Auge zeigt die
+  Datei gleich an, der Pfeil lädt sie herunter.
+- Teilen gibt die Datei in der Android-App an Androids Teilen-Blatt, im Browser an das Teilen des Browsers. Verfällt
+  die Erlaubnis während des Ladens (Safari), bietet die Meldung „Teilen“ noch einmal an.
+- Eine noch sichtbare Meldung rückt nach oben, sobald ein Fenster aufgeht, und verdeckt dort keine Knöpfe mehr.
+
 ## 7.12.0 – 08.12.2026
 
 **Regeln aus All-Home übernommen.**

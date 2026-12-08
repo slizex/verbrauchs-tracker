@@ -196,6 +196,8 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .sug .sx{color:var(--muted);font-size:var(--fs3);margin-top:1px}
 .sug .sa{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
 .sug .dis{color:var(--muted-2);padding:4px;border-radius:10px;margin:-4px -4px 0 0}
+.splbl{margin:4px 4px 10px;font-size:var(--fs1);font-weight:var(--fw-title);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.spwahl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
 .sug .dis:hover{color:var(--text);background:var(--surface-2)}
 
 /* Knoepfe */
@@ -415,6 +417,29 @@ details.more summary{cursor:pointer;font-weight:var(--fw-label);color:var(--mute
 .drow2{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 .dopen{display:flex;align-items:center;gap:10px;flex:1;text-align:left;padding:6px 2px;min-width:0}
 .dopen span{display:grid;min-width:0}.dopen b{overflow-wrap:anywhere}.dopen small{color:var(--muted);font-weight:var(--fw-meta);font-size:var(--fs2)}
+/* Dokument-Blatt (7.13.0, wie All-Home 1.27.0): Vorschau + Name, „Öffnen“, Symbolleiste, Löschen am Ende */
+.back.dzur{margin:0 0 10px}
+.dkopf{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
+.dvor{position:relative;width:84px;height:112px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-1);overflow:hidden;padding:0}
+.dvor img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dvph{position:absolute;inset:12px 10px;display:grid;gap:6px;align-content:start}
+.dvph i{height:4px;border-radius:3px;background:var(--line)}
+.dvph i:first-child{height:6px;width:60%;background:var(--line-2)}
+.dvph i:nth-child(3){width:80%}
+.dvph i:nth-child(4){margin-top:8px}
+.dvph i:nth-child(5){width:70%}
+.dvtyp{position:absolute;left:9px;bottom:8px;font-size:var(--fs1);font-weight:var(--fw-strong);color:var(--neg);letter-spacing:.04em}
+.dkt{min-width:0;flex:1}
+.sheet .dkt h3{margin:2px 0 4px;overflow-wrap:anywhere}
+.dkm{color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta);overflow-wrap:anywhere}
+.dleiste{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin:16px 0 10px}
+.dlk{flex:1 1 0;max-width:96px;display:grid;justify-items:center;align-content:start;gap:6px;min-height:var(--tap);padding:0;font-size:var(--fs1);font-weight:var(--fw-meta);color:var(--text);text-align:center}
+.dlki{width:48px;height:48px;border-radius:16px;background:var(--surface-2);display:grid;place-items:center}
+.dlk:hover .dlki{background:var(--surface-3)}
+.dfuss{display:flex;justify-content:center;border-top:1px solid var(--line);margin:16px 0 0;padding-top:8px}
+.dfuss .opt{width:auto;justify-content:center}
+.opt.rot{color:var(--neg)}
+.dlk:disabled,.dfuss .opt:disabled{opacity:.55;cursor:default}
 .ytab.abr th{text-align:left}
 select.inp{padding-right:10px}
 
@@ -461,6 +486,16 @@ a.vsep.abr span{color:var(--text)}
 .pth{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}.pth .pt{margin:4px 2px 0}
 .dasum{margin:12px 0 4px;font-weight:var(--fw-meta)}
 .abrbusy{display:grid;justify-items:center;gap:10px;padding:48px 20px;text-align:center}.abrbusy small{color:var(--muted);font-weight:var(--fw-meta)}
+/* Tarif-Formular als Seite (7.13.0, wie All-Home 1.31.0): Abschnitte als Karten, Speichern und Abbrechen kleben unten */
+.main.m-form{padding-bottom:0}
+.tfseite,.tfki,.tfbusy{max-width:760px}
+.fkarte{margin-bottom:12px}
+.fkt{margin:0 0 14px;font-size:var(--fs4);font-weight:var(--fw-title);line-height:1.3}
+.fkarte>.fld:last-child,.fkarte>.two:last-child>.fld{margin-bottom:0}
+.tfseite .ferr{margin:4px 0 0}
+.formfuss{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:14px -16px 0;padding:12px 16px calc(12px + var(--unten));background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+@media (min-width:900px){.formfuss{grid-template-columns:auto auto;justify-content:start;margin:16px -34px 0;padding:14px 34px}}
+@media (min-width:1100px){.formfuss{margin:16px -52px 0;padding:14px 52px}}
 .abrhead .vch{margin-bottom:6px}
 .abrres{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .abrres>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;display:grid;gap:2px;align-content:start}
@@ -599,7 +634,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.12.0";
+var APP_VERSION="7.13.0";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -946,12 +981,32 @@ function tariffsNearDeadline(){
 async function fetchDismissedNotifs(){
   if(!currentUser){DISMISSED_NOTIFS=[];return;}
   try{
-    var r=await sb.from("notification_dismissals").select("id,household_id,notif_key,text,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+    var r=await sb.from("notification_dismissals").select("id,household_id,notif_key,text,created_at,bis").eq("user_id",currentUser.id).order("created_at",{ascending:false});
     DISMISSED_NOTIFS=(r&&!r.error&&Array.isArray(r.data))?r.data:[];
   }catch(e){DISMISSED_NOTIFS=[];}
 }
 function anomalyKey(a){return a.cat+"|"+billKey(a.month)+"|"+a.dir;}
-function isNotifDismissed(k){return DISMISSED_NOTIFS.some(function(n){return n.notif_key===k&&n.household_id===activeHousehold;});}
+/* Später (7.13.0, wie All-Home „Später – nur für dich“): eine Zeile mit „bis“ blendet den Hinweis nur bis zu diesem Tag aus,
+   ohne „bis“ dauerhaft. Hinweise mit Frist kommen spätestens 7 Tage vorher zurück. */
+function notifZeile(k){for(var i=0;i<DISMISSED_NOTIFS.length;i++){var n=DISMISSED_NOTIFS[i];if(n.notif_key===k&&n.household_id===activeHousehold)return n;}return null;}
+function spaeterGrenze(datum){return datum?addDays(datum,-7):null;}
+function spaeterBis(n,datum){
+  if(!n||!n.bis)return null;
+  var b=String(n.bis).slice(0,10),g=spaeterGrenze(datum);
+  if(g&&b>g)b=g;
+  return b>todayISO()?b:null;
+}
+function isNotifDismissed(k,datum){var n=notifZeile(k);return !!n&&(!n.bis||!!spaeterBis(n,datum));}
+/* Wahl im Später-Blatt: Morgen, in einer Woche – bei Fristen höchstens bis 7 Tage vorher */
+function spaeterWahl(datum){
+  var heute=todayISO(),morgen=addDays(heute,1),woche=addDays(heute,7),g=spaeterGrenze(datum),o=[];
+  if(!g||g>=morgen){
+    o.push([morgen,"Morgen"]);
+    if(!g||g>=woche)o.push([woche,"In einer Woche"]);
+    else if(g>morgen)o.push([g,"Bis "+deDate(g)]);
+  }
+  return o;
+}
 function consumptionAnomalies(){
   var t0=todayISO(),curIdx=Number(t0.slice(0,4))*12+Number(t0.slice(5,7))-1; /* laufender Kalendermonat = unfertig */
   return householdCats().map(function(c){
@@ -1356,7 +1411,7 @@ async function freigabePruefen(){
    Ablese-Durchgang würde sonst dort gespeichert, ein Einladungs-Code gälte für den alten Haushalt. */
 function uiZuruecksetzen(){
   FLOW=null;ABR=null;DA=null;SETUP.step=1;
-  VT.open={};VT.form=null;VT.pick=null;VT.docsHH=null;VT.abDel=null;VT.tDel=null;VT.docDel=null;VT.abPrefill=null;
+  VT.open={};VT.form=null;VT.pick=null;VT.docsHH=null;VT.abDel=null;VT.tDel=null;VT.docDel=null;VT.docVon=null;VT.abPrefill=null;
   VL.sel=null;VL.period="12";VL.limit=18;VL.edit=null;VL.delAsk=null;
   MH.invite=null;MH.memAsk=null;MH.leaveAsk=false;MH.restoreAsk=null;MH.notifAsk=null;MH.clearAsk=false;MH.imp=null;MH.impData=null;MH.impCsv=null;MH.bkHH=null;MH.ki=null;
   documentsCache=[];lastAiDoc=null;
@@ -1387,12 +1442,52 @@ async function handleSession(session){
 
 /* Hinweis wegklicken – pro Person und Haushalt gemerkt (dieselbe Tabelle wie im klassischen Design). */
 async function dismissSug(key,text){
-  DISMISSED_NOTIFS.push({notif_key:key,household_id:activeHousehold,text:text});
+  var hh=activeHousehold;
+  notifMerken(key,hh,{notif_key:key,household_id:hh,text:text,bis:null});
   render();
   try{
-    var r=await sb.from("notification_dismissals").upsert([{household_id:activeHousehold,notif_key:key,text:text||null}],{onConflict:"user_id,household_id,notif_key"});
+    /* bis:null macht aus einem verschobenen Hinweis einen dauerhaft ausgeblendeten (7.13.0) */
+    var r=await sb.from("notification_dismissals").upsert([{household_id:hh,notif_key:key,text:text||null,bis:null}],{onConflict:"user_id,household_id,notif_key"}).select();
     if(r.error)throw r.error;
+    notifKennung(key,hh,r.data);
   }catch(e){toast("Konnte nicht gespeichert werden – erscheint beim nächsten Start evtl. wieder.",true);}
+}
+/* Eine Zeile je Hinweis und Haushalt – die neue ersetzt die alte (wie der eindeutige Index in der Datenbank) */
+function notifMerken(key,hh,zeile){
+  DISMISSED_NOTIFS=DISMISSED_NOTIFS.filter(function(n){return !(n.notif_key===key&&n.household_id===hh);}).concat([zeile]);
+}
+/* Kennung aus der Antwort übernehmen – „Wieder zeigen“ unter Mehr löscht über sie */
+function notifKennung(key,hh,data){
+  var z=Array.isArray(data)?data[0]:data;if(!z||!z.id)return;
+  DISMISSED_NOTIFS.forEach(function(n){if(n.notif_key===key&&n.household_id===hh)n.id=z.id;});
+}
+/* Später-Blatt (7.13.0): Morgen oder in einer Woche – gilt nur für mich */
+function spaeterBlatt(key,titel,datum){
+  var o=spaeterWahl(datum);if(!o.length)return;
+  openSheet('<h3>'+esc(titel)+'</h3><div class="splbl">Später zeigen – nur für dich</div><div class="spwahl">'+o.map(function(x){
+    return '<button class="btn line" type="button" data-a="sp-ok" data-key="'+esc(key)+'" data-text="'+esc(titel)+'" data-d="'+esc(x[0])+'">'+esc(x[1])+'</button>';
+  }).join("")+'</div>');
+}
+async function spaeterSetzen(key,text,bis){
+  if(!currentUser||!activeHousehold||!/^\d{4}-\d{2}-\d{2}$/.test(bis||"")||bis<=todayISO())return;
+  var hh=activeHousehold,vorher=DISMISSED_NOTIFS;
+  notifMerken(key,hh,{notif_key:key,household_id:hh,text:text||null,bis:bis,created_at:new Date().toISOString()});
+  closeSheet();render();
+  try{
+    var r=await sb.from("notification_dismissals").upsert([{household_id:hh,notif_key:key,text:text||null,bis:bis}],{onConflict:"user_id,household_id,notif_key"}).select();
+    if(r.error)throw r.error;
+    notifKennung(key,hh,r.data);
+    toast("Kommt am "+deDate(bis)+" wieder",false,function(){spaeterZurueck(key,hh);});
+  }catch(e){DISMISSED_NOTIFS=vorher;render();toast("Konnte nicht gespeichert werden: "+errMsg(e),true);}
+}
+async function spaeterZurueck(key,hh){
+  var vorher=DISMISSED_NOTIFS;
+  DISMISSED_NOTIFS=DISMISSED_NOTIFS.filter(function(n){return !(n.notif_key===key&&n.household_id===hh);});render();
+  try{
+    var r=await sb.from("notification_dismissals").delete().eq("user_id",currentUser.id).eq("household_id",hh).eq("notif_key",key);
+    if(r.error)throw r.error;
+    toastOk("Wird wieder angezeigt");
+  }catch(e){DISMISSED_NOTIFS=vorher;render();toast("Fehlgeschlagen: "+errMsg(e),true);}
 }
 
 
@@ -1712,7 +1807,7 @@ function yearCostWith(t,cat){var v=annualVerbrauchEst(cat);if(v==null||!t)return
 function buildSuggestions(){
   if(LOAD_FAILED||!smartCfg().on)return [];
   var out=[],cats=householdCats(),today=todayISO();
-  function add(s){if(!isNotifDismissed(s.key))out.push(s);}
+  function add(s){if(!isNotifDismissed(s.key,s.datum))out.push(s);}
 
   if(smartOn("geld")){
     cats.forEach(function(cat){
@@ -1750,7 +1845,7 @@ function buildSuggestions(){
       var cur=tariffForDate(cat,today);if(!cur)return;
       var ki=kuendigungInfo(cur),name=CATS[cat].label;
       if(ki&&ki.kind==="fixed"&&!ki.ended&&ki.days>=0&&ki.days<=60)
-        add({key:"s:frist|"+cat+"|"+ki.deadline,group:"vertraege",prio:ki.days<=21?95:60,tone:ki.days<=21?"warn":"info",icon:"clock",cat:cat,
+        add({key:"s:frist|"+cat+"|"+ki.deadline,datum:ki.deadline,group:"vertraege",prio:ki.days<=21?95:60,tone:ki.days<=21?"warn":"info",icon:"clock",cat:cat,
           title:name+"-Vertrag kündbar bis "+deDate(ki.deadline),
           text:(ki.days===0?"Heute ist der letzte Tag.":"Noch "+ki.days+" Tag"+(ki.days===1?"":"e")+".")+" Danach verlängert er sich.",
           action:{label:"Vertrag ansehen",route:"#/vertraege?cat="+cat}});
@@ -1773,7 +1868,7 @@ function buildSuggestions(){
         var brief=(documentsCache||[]).find(function(d){return String(d.tariff_id)===String(t.id)&&d.extracted&&d.extracted.sonderkuendigungBis;}),
             skBis=brief&&daISO(brief.extracted.sonderkuendigungBis)||addDays(t.gueltigAb,-1);
         if(skBis<today)return;
-        add({key:"s:sonderk|"+cat+"|"+t.id,group:"vertraege",prio:85,tone:"warn",icon:"trendUp",cat:cat,
+        add({key:"s:sonderk|"+cat+"|"+t.id,datum:skBis,group:"vertraege",prio:85,tone:"warn",icon:"trendUp",cat:cat,
           title:name+": Preiserhöhung ab "+deDate(t.gueltigAb),
           text:"+"+eur(b-a)+" pro Jahr bei "+(t.anbieter||"deinem Anbieter")+". Sonderkündigung bis "+deDate(skBis)+" möglich.",
           action:{label:"Wechsel prüfen",a:"vt-wechsel",cat:cat}});
@@ -1827,7 +1922,7 @@ function buildSuggestions(){
 function dataChecks(cat){
   if(LOAD_FAILED||!smartOn("pruefen"))return [];
   var out=[],today=todayISO();
-  function add(s){if(!isNotifDismissed(s.key))out.push(Object.assign({group:"pruefen",tone:"warn",icon:"alert"},s));}
+  function add(s){if(!isNotifDismissed(s.key,s.datum))out.push(Object.assign({group:"pruefen",tone:"warn",icon:"alert"},s));}
   /* App: Ablese-Erinnerung ist an, aber Android lässt keine Benachrichtigungen zu */
   if(!cat&&istApp()&&APP_PLAN_INFO&&APP_PLAN_INFO.gewollt&&!APP_PLAN_INFO.recht)
     add({key:"s:pruef|recht",title:"Ablese-Erinnerung blockiert",text:"Die Erinnerung ist an, aber Android lässt für AllTrack keine Benachrichtigungen zu.",
@@ -1900,7 +1995,9 @@ var ICONS={
   download:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
   share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
   extern:'<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-  scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 10h8"/><path d="M8 14h8"/>'
+  scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 10h8"/><path d="M8 14h8"/>',
+  auge:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  trash:'<path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/>'
 };
 function ic(n,s){return '<svg class="ico" width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>';}
 function catBadge(cat,sm){return '<span class="cb '+cat+(sm?" sm":"")+'">'+ic(cat,sm?16:20)+'</span>';}
@@ -1937,7 +2034,8 @@ function toast(msg,err,undo,ok){
   var t=$("#toast");t.innerHTML="";
   if(ok&&!err){var hk=document.createElement("span");hk.className="tok";hk.innerHTML=ic("check",18);t.appendChild(hk);}
   var s=document.createElement("span");s.textContent=msg;t.appendChild(s);
-  if(undo){var b=document.createElement("button");b.type="button";b.textContent="Rückgängig";b.onclick=function(){t.className="";undo();};t.appendChild(b);}
+  /* undo: Funktion („Rückgängig“) oder {label,fn} für eine andere Aktion (7.13.0) */
+  if(undo){var b=document.createElement("button"),fn=typeof undo==="function"?undo:undo.fn;b.type="button";b.textContent=typeof undo==="function"?"Rückgängig":undo.label;b.onclick=function(){t.className="";fn();};t.appendChild(b);}
   t.className="on"+(err?" err":"")+(sheetEl?" top":"");clearTimeout(toastT);toastT=setTimeout(function(){t.className="";},(undo||err)?6000:3200);
 }
 /* Erfolgsmeldung mit Häkchen (7.12.0, wie All-Home 1.30.0); Fehler bleiben 6 s stehen */
@@ -1955,6 +2053,8 @@ function openSheet(html){
   /* Klicks im Fenster nur hier verarbeiten – sonst liefe jede Aktion ein zweites Mal ueber document. */
   sheetEl.addEventListener("click",function(e){onAction(e);e.stopPropagation();});
   document.body.appendChild(scrimEl);document.body.appendChild(sheetEl);
+  /* eine noch sichtbare Meldung weicht nach oben aus – sonst deckt sie Knöpfe im Blatt ab (7.13.0) */
+  var mt=$("#toast");if(mt&&mt.classList.contains("on"))mt.classList.add("top");
   /* an genau dieses Fenster binden – es kann vor dem naechsten Bild schon wieder ersetzt sein */
   var s0=sheetEl,c0=scrimEl;requestAnimationFrame(function(){c0.classList.add("on");s0.classList.add("on");if(sheetEl===s0&&!s0.contains(document.activeElement))try{s0.focus({preventScroll:true});}catch(e){}});
 }
@@ -1966,7 +2066,7 @@ function closeSheet(now){
 }
 
 /* ---- Navigation über die Adresse (#/start, #/verlauf?cat=strom …) ---- */
-var ROUTES=["start","verlauf","ablesen","vertraege","mehr","einrichtung","abrechnung"];
+var ROUTES=["start","verlauf","ablesen","vertraege","mehr","einrichtung","abrechnung","tarif"];
 function route(){
   var h=location.hash||"";
   if(h.indexOf("#/")!==0)return {name:"start",params:{}};
@@ -1980,7 +2080,7 @@ window.addEventListener("hashchange",function(){closeSheet(true);if(ABR&&(ABR.do
 
 /* ---- Rahmen: Seitenleiste (Desktop) + untere Leiste (Handy) ---- */
 var NAV=[["start","home","Start"],["verlauf","chart","Verlauf"],["ablesen","gauge","Ablesen"],["vertraege","doc","Verträge"],["mehr","more","Mehr"]];
-function shell(content,cur,noNav){
+function shell(content,cur,noNav,mainKl){
   var side='<nav class="side" aria-label="Hauptnavigation"><div class="brand"><img class="logo" src="icon.svg" alt="">AllTrack</div>'+
     NAV.map(function(n){
       if(n[0]==="ablesen")return '<a class="sb sb-read" href="#/ablesen"'+(cur==="ablesen"?' aria-current="page"':"")+'>'+ic("gauge")+' Jetzt ablesen</a>';
@@ -1992,7 +2092,7 @@ function shell(content,cur,noNav){
     if(n[0]==="ablesen")return '<a class="nb nb-read" href="#/ablesen"'+on+'><span class="fab">'+ic("gauge",26)+'</span><span class="lbl">Ablesen</span></a>';
     return '<a class="nb" href="#/'+n[0]+'"'+on+'><span class="nbi">'+ic(n[1],22)+'</span>'+n[2]+'</a>';
   }).join("")+'</nav>';
-  return '<div class="shell">'+side+'<main class="main" id="main">'+(UPD.ready?updBarHtml():"")+netBarHtml()+content+'</main></div>'+(noNav?"":bottom);
+  return '<div class="shell">'+side+'<main class="main'+(mainKl?" "+mainKl:"")+'" id="main">'+(UPD.ready?updBarHtml():"")+netBarHtml()+content+'</main></div>'+(noNav?"":bottom);
 }
 
 /* ---- Bausteine ---- */
@@ -2009,8 +2109,11 @@ function sparkSvg(vals,cat){
     '<path d="M'+pts.join(" L")+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
 }
 function sugCard(s){
+  var akt=s.action?(s.action.a?'<button class="btn sm soft" data-a="'+esc(s.action.a)+'" data-cat="'+esc(s.action.cat||"")+'">'+esc(s.action.label)+'</button>':'<a class="btn sm soft" href="'+esc(s.action.route)+'">'+esc(s.action.label)+'</a>'):"";
+  /* Später (7.13.0): nur für mich, Morgen oder in einer Woche – bei Fristen höchstens bis 7 Tage vorher */
+  var sp=spaeterWahl(s.datum).length?'<button class="btn sm line" type="button" data-a="sp-blatt" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'"'+(s.datum?' data-datum="'+esc(s.datum)+'"':"")+'>'+ic("clock",16)+'Später</button>':"";
   return '<div class="sug '+s.tone+'"><span class="si">'+ic(s.icon)+'</span><div class="sb2"><div class="st">'+esc(s.title)+'</div><div class="sx">'+esc(s.text)+'</div>'+
-    (s.action?'<div class="sa">'+(s.action.a?'<button class="btn sm soft" data-a="'+esc(s.action.a)+'" data-cat="'+esc(s.action.cat||"")+'">'+esc(s.action.label)+'</button>':'<a class="btn sm soft" href="'+esc(s.action.route)+'">'+esc(s.action.label)+'</a>')+'</div>':"")+
+    (akt||sp?'<div class="sa">'+akt+sp+'</div>':"")+
     '</div><button class="dis" data-a="dismiss" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'" aria-label="Ausblenden">'+ic("x",18)+'</button></div>';
 }
 function loadFailedNote(){
@@ -2576,37 +2679,167 @@ async function saveConversion(wf,zz,bw){
   STATE.gas.conversion={wandelfaktor:wf,zustandszahl:zz,brennwert:bw};_histMemo=null;_tgMemo=null;
 }
 /* Dokumente */
+function docById(id){return (documentsCache||[]).find(function(x){return String(x.id)===String(id);})||null;}
 async function docOpen(id){
-  var d=(documentsCache||[]).find(function(x){return String(x.id)===String(id);});if(!d)return;
+  var d=docById(id);if(!d)return;
   if(istApp()){appDokAnsicht(d);return;}   /* die App-Hülle kennt keine neuen Fenster */
   var w=window.open("","_blank");try{if(w)w.opener=null;}catch(e){}
   try{var r=await sb.storage.from("documents").createSignedUrl(d.storage_path,120);if(r.error)throw r.error;
     if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl;}
   catch(e){if(w)w.close();toast("Konnte Dokument nicht öffnen: "+errMsg(e),true);}
 }
+/* Datei holen, Typ festlegen (PDF am Namen erkennen), Dateiname wie beim Speichern */
+async function docDatei(d){
+  var dl=await sb.storage.from("documents").download(d.storage_path);
+  if(dl.error||!dl.data)throw new Error("Dokument konnte nicht geladen werden.");
+  var blob=dl.data,pdf=/pdf/i.test(d.mime_type||blob.type||"")||/\.pdf$/i.test(d.filename||"");
+  var mime=pdf?"application/pdf":/^image\//.test(blob.type||"")?blob.type:(d.mime_type||blob.type||"application/octet-stream");
+  if(blob.type!==mime)blob=new Blob([blob],{type:mime});
+  return {blob:blob,name:dateiNameFuer(d,pdf),mime:mime};
+}
+function blobLaden(blob,name){
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},40000);
+}
 /* Lokale Kopie ohne Umweg über die Ansicht: Browser-Download bzw. in der App „Speichern unter“ */
 async function docLaden(id){
-  var d=(documentsCache||[]).find(function(x){return String(x.id)===String(id);});if(!d||!d.storage_path)return;
+  var d=docById(id);if(!d||!d.storage_path)return;
   try{
-    var dl=await sb.storage.from("documents").download(d.storage_path);
-    if(dl.error||!dl.data)throw new Error("Dokument konnte nicht geladen werden.");
-    var blob=dl.data,pdf=/pdf/i.test(d.mime_type||blob.type||"")||/\.pdf$/i.test(d.filename||"");
-    var mime=pdf?"application/pdf":/^image\//.test(blob.type||"")?blob.type:(d.mime_type||blob.type||"application/octet-stream");
-    if(blob.type!==mime)blob=new Blob([blob],{type:mime});
-    var name=dateiNameFuer(d,pdf);
-    if(istApp()){await appSpeichern(blob,name);return;}
-    var url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},40000);
+    var x=await docDatei(d);
+    if(istApp()){await appSpeichern(x.blob,x.name);return;}
+    blobLaden(x.blob,x.name);
   }catch(e){toast("Herunterladen fehlgeschlagen: "+errMsg(e),true);}
 }
+/* Teilen (7.13.0, wie All-Home 1.27.0): in der App über Androids Teilen-Blatt, im Browser über das des Browsers.
+   Verfällt die Erlaubnis des Tipps während des Ladens (Safari), bietet die Meldung „Teilen“ als neuen Tipp an. */
+async function docTeilen(id){
+  var d=docById(id);if(!d||!d.storage_path)return;
+  try{
+    var x=await docDatei(d);
+    if(istApp()){await appWeitergeben(x.blob,x.name,"teilen");return;}
+    var f=new File([x.blob],x.name,{type:x.mime});
+    if(!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))){blobLaden(x.blob,x.name);toast("Teilen geht hier nicht – die Datei wurde heruntergeladen.");return;}
+    var teile=function(){return navigator.share({files:[f],title:docName(d)});};
+    try{await teile();}
+    catch(e){
+      if(e&&e.name==="AbortError")return;
+      if(e&&e.name==="NotAllowedError"){toast("Die Datei ist bereit.",false,{label:"Teilen",fn:function(){teile().catch(function(){});}});return;}
+      throw e;
+    }
+  }catch(e){toast("Teilen fehlgeschlagen: "+errMsg(e),true);}
+}
+/* Teilen gibt es in der App (Androids Teilen-Blatt) und in Browsern, die Dateien teilen können */
+var DATEI_TEILEN_OK=null;
+function dateiTeilenMoeglich(){
+  if(istApp()){var A=appP("AllTrack");return !!(A&&A.dateiWeitergeben);}
+  if(DATEI_TEILEN_OK===null){
+    try{DATEI_TEILEN_OK=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(["x"],"x.pdf",{type:"application/pdf"})]}));}
+    catch(e){DATEI_TEILEN_OK=false;}
+  }
+  return DATEI_TEILEN_OK;
+}
 async function docDelete(id){
-  var d=(documentsCache||[]).find(function(x){return String(x.id)===String(id);});if(!d)return;
+  var d=docById(id);if(!d)return;
   try{
     var rm=await sb.storage.from("documents").remove([d.storage_path]);if(rm&&rm.error)throw rm.error;
     var del=await sb.from("documents").delete().eq("id",d.id);if(del.error)throw del.error;
     documentsCache=documentsCache.filter(function(x){return x.id!==d.id;});VT.docDel=null;
-    docsSheet(d.category);render();toastOk("Dokument gelöscht");
+    if(DVOR[d.id]){try{URL.revokeObjectURL(DVOR[d.id]);}catch(e){}delete DVOR[d.id];DVOR_REIHE=DVOR_REIHE.filter(function(x){return x!==d.id;});}
+    /* aus der Liste geöffnet: zurück zur Liste, sonst Blatt zu */
+    if(VT.docVon&&sheetEl)docsSheet(VT.docVon);else closeSheet();
+    render();toastOk("Dokument gelöscht");
   }catch(e){toast("Löschen fehlgeschlagen: "+errMsg(e),true);}
+}
+
+/* ---- Dokument-Blatt (7.13.0, wie All-Home 1.27.0) ----
+   Oben Vorschau und Name, „Öffnen“ als einziger großer Knopf, darunter eine Symbolleiste, Löschen abgesetzt am Ende. */
+function docBlatt(id,vonListe){
+  var d=docById(id);if(!d){closeSheet();return;}
+  if(vonListe!==undefined)VT.docVon=vonListe?d.category:null;
+  var c=CATS[d.category],dt=String(d.created_at||"").slice(0,10),size=d.size_bytes?Math.max(1,Math.round(d.size_bytes/1024))+" KB":"";
+  var art=d.kind==="abrechnung"?"Abrechnung":d.kind==="tarif"?"Vertrag":d.kind==="beleg"?"Beleg":"Dokument";
+  var tt=d.kind==="tarif"&&d.tariff_id&&STATE[d.category]?STATE[d.category].tariffs.find(function(x){return x.id===d.tariff_id;}):null;
+  var z1=[c?c.label:"",art,dt?deDate(dt):""].filter(Boolean).join(" · ");
+  var z2=[d.kind==="tarif"?docStatus(d).t:"",tt&&tt.anbieter?tt.anbieter:"",size].filter(Boolean).join(" · ");
+  openSheet((VT.docVon?'<button class="back dzur" type="button" data-a="vt-docs" data-cat="'+esc(VT.docVon)+'">'+ic("right",18).replace("<svg","<svg style=\"transform:rotate(180deg)\"")+' Dokumente</button>':"")+
+    '<div class="dkopf">'+docVorschauHtml(d)+
+      '<div class="dkt"><h3>'+esc(docName(d))+'</h3>'+
+        (z1?'<div class="dkm">'+esc(z1)+'</div>':"")+(z2?'<div class="dkm">'+esc(z2)+'</div>':"")+
+      '</div></div>'+
+    '<button class="btn full lg" type="button" data-a="doc-view" data-id="'+esc(d.id)+'">'+ic("auge",20)+' Öffnen</button>'+
+    docLeiste(d)+
+    '<div class="dfuss">'+docLoeschKnopf(d.id,VT.docDel===String(d.id))+'</div>');
+  docVorschauLaden(d);
+}
+function docLoeschKnopf(id,ask){
+  return ask?'<button class="opt rot" type="button" data-a="doc-del-yes" data-id="'+esc(id)+'">'+ic("trash")+' Wirklich löschen</button>'
+    :'<button class="opt rot" type="button" data-a="doc-del" data-id="'+esc(id)+'">'+ic("trash")+' Löschen</button>';
+}
+/* Symbolleiste: Laden, Teilen (wo möglich), als Abrechnung prüfen (PDF und Bild) */
+function docLeiste(d){
+  var k=[["doc-laden","download","Laden","Herunterladen"]];
+  if(d.storage_path&&dateiTeilenMoeglich())k.push(["doc-teilen","share","Teilen",""]);
+  var h=k.map(function(x){
+    return '<button class="dlk" type="button" data-a="'+x[0]+'" data-id="'+esc(d.id)+'"'+(x[3]?' aria-label="'+x[3]+'"':"")+'><span class="dlki">'+ic(x[1],20)+'</span><span class="dlkt">'+x[2]+'</span></button>';
+  }).join("");
+  if(/pdf|image/.test(d.mime_type||"")&&eigen(CATS,d.category))
+    h+='<a class="dlk" href="#/abrechnung?cat='+d.category+'&doc='+encodeURIComponent(d.id)+'" aria-label="Als Abrechnung prüfen"><span class="dlki">'+ic("sparkles",20)+'</span><span class="dlkt">Prüfen</span></a>';
+  return '<div class="dleiste">'+h+'</div>';
+}
+/* ---- Vorschau ----
+   Bilder verkleinert, PDFs in der App über Androids PDF-Renderer (Seite 1), im Browser ein Platzhalter.
+   Je Sitzung zwischengespeichert, höchstens 40 Vorschauen. */
+var DVOR={},DVOR_REIHE=[];
+function istPdfDoc(d){return /pdf/i.test(d.mime_type||"")||/\.pdf$/i.test(d.filename||d.storage_path||"");}
+function docVorschauHtml(d){
+  var v=DVOR[d.id];
+  return '<button class="dvor" type="button" data-a="doc-view" data-id="'+esc(d.id)+'" tabindex="-1" aria-hidden="true">'+
+    (v?'<img src="'+esc(v)+'" alt="">':'<span class="dvph"><i></i><i></i><i></i><i></i><i></i></span>'+(istPdfDoc(d)?'<span class="dvtyp">PDF</span>':""))+
+  '</button>';
+}
+function vorschauOffen(id){
+  return !!sheetEl&&[].some.call(sheetEl.querySelectorAll(".dvor"),function(e){return e.getAttribute("data-id")===String(id);});
+}
+function vorschauSetzen(id,url){
+  if(DVOR[id]&&DVOR[id]!==url){try{URL.revokeObjectURL(DVOR[id]);}catch(e){}}
+  DVOR[id]=url;
+  DVOR_REIHE=DVOR_REIHE.filter(function(x){return x!==id;});DVOR_REIHE.push(id);
+  while(DVOR_REIHE.length>40){var weg=DVOR_REIHE.shift();if(DVOR[weg]){try{URL.revokeObjectURL(DVOR[weg]);}catch(e){}}delete DVOR[weg];}
+  if(sheetEl)[].forEach.call(sheetEl.querySelectorAll(".dvor"),function(e){if(e.getAttribute("data-id")===String(id))e.innerHTML='<img src="'+esc(url)+'" alt="">';});
+}
+async function docVorschauLaden(d){
+  if(!d||!d.storage_path||DVOR[d.id])return;
+  try{
+    if(istPdfDoc(d)){
+      var A=appP("AllTrack");
+      if(!istApp()||!A||!A.pdfOeffnen||!A.pdfSeite||!A.pdfSchliessen||APP_ANSICHT)return;
+      var dl=await sb.storage.from("documents").download(d.storage_path);
+      if(dl.error||!dl.data||!vorschauOffen(d.id))return;
+      var daten=await fileToBase64(dl.data);
+      /* Der Renderer hat nur einen Platz: Hat die Ansicht ihn inzwischen, nichts mehr anfassen */
+      if(APP_ANSICHT||!vorschauOffen(d.id))return;
+      await A.pdfOeffnen({daten:daten});
+      if(APP_ANSICHT)return;
+      var s=await A.pdfSeite({i:0,breite:240});
+      if(APP_ANSICHT)return;
+      try{await A.pdfSchliessen();}catch(e){}
+      if(s&&s.daten)vorschauSetzen(d.id,URL.createObjectURL(base64Blob(s.daten,"image/jpeg")));
+      return;
+    }
+    if(!/^image\/(jpe?g|png|webp)$/i.test(d.mime_type||"")&&!/\.(jpe?g|png|webp)$/i.test(d.storage_path))return;
+    var dl2=await sb.storage.from("documents").download(d.storage_path);
+    if(dl2.error||!dl2.data||!vorschauOffen(d.id))return;
+    var klein=await bildVerkleinern(dl2.data,240);
+    if(klein)vorschauSetzen(d.id,URL.createObjectURL(klein));
+  }catch(e){/* ohne Vorschau bleibt der Platzhalter */}
+}
+async function bildVerkleinern(blob,breite){
+  var bmp=await createImageBitmap(blob);
+  var f=Math.min(1,breite/bmp.width),c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(bmp.width*f));c.height=Math.max(1,Math.round(bmp.height*f));
+  var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+  if(bmp.close)bmp.close();
+  return await new Promise(function(ok){c.toBlob(ok,"image/jpeg",0.85);});
 }
 async function uploadBeleg(cat,file){
   if(file.size>20*1024*1024){toast("Die Datei ist zu groß (max. 20 MB).",true);return;}
@@ -2637,7 +2870,7 @@ async function aiExtract(cat,file,mode){
 function kuendigungLine(cat,t){
   var ki=kuendigungInfo(t);
   /* 7.12.0 wie All-Home „Laufzeit ergänzen“: ohne Laufzeit und Frist kennt auch All-Home keinen Kündigungstag (Wasser hat keine) */
-  if(!ki)return t&&cat!=="wasser"?'<button class="vline info" type="button" data-a="vt-edit" data-cat="'+cat+'" data-id="'+esc(t.id)+'">'+ic("calendar",16)+'<span>Laufzeit und Frist fehlen</span><b>Ergänzen</b></button>':"";
+  if(!ki)return t&&cat!=="wasser"?'<button class="vline info" type="button" data-a="vt-edit" data-fokus="laufzeit" data-cat="'+cat+'" data-id="'+esc(t.id)+'">'+ic("calendar",16)+'<span>Laufzeit und Frist fehlen</span><b>Ergänzen</b></button>':"";
   var cls="info",icon="calendar",txt;
   if(ki.kind==="fixed"){
     if(ki.ended){cls="good";icon="check";txt="Mindestlaufzeit vorbei – monatlich kündbar";}
@@ -2645,7 +2878,7 @@ function kuendigungLine(cat,t){
     else if(ki.days<=60){cls="warn";icon="clock";txt="Kündbar bis "+deDate(ki.deadline)+" – noch "+ki.days+" Tag"+(ki.days===1?"":"e");}
     else txt="Kündbar bis "+deDate(ki.deadline)+" · Vertragsende "+deDate(ki.end);
   }else if(ki.kind==="fixed-nostart"){cls="warn";icon="calendar";txt=ki.months+" Monate Laufzeit – Vertragsbeginn fehlt";
-    return '<button class="vline '+cls+'" data-a="vt-edit" data-cat="'+cat+'" data-id="'+esc(t.id)+'">'+ic(icon,16)+'<span>'+txt+'</span><b>Ergänzen</b></button>';}
+    return '<button class="vline '+cls+'" type="button" data-a="vt-edit" data-fokus="laufzeit" data-cat="'+cat+'" data-id="'+esc(t.id)+'">'+ic(icon,16)+'<span>'+txt+'</span><b>Ergänzen</b></button>';}
   else if(ki.kind==="flex"){cls="good";icon="check";txt="Monatlich kündbar"+(ki.frist&&ki.frist!=="keine"?" · Frist "+kfLabel(ki.frist):"");}
   else txt="Kündigungsfrist "+kfLabel(ki.frist);
   return '<div class="vline '+cls+'">'+ic(icon,16)+'<span>'+esc(txt)+'</span></div>';
@@ -2718,35 +2951,88 @@ function tariffFormFrom(cat,t){
     v.abschlag=String(t.abschlag).replace(".",",");v.gueltig=t.gueltigAb;v.laufzeit=t.laufzeit||"";v.frist=t.kuendigungsfrist||"";v.start=t.vertragsstart||"";v.kdnr=t.kundennummer||"";}
   return v;
 }
-function openTariffForm(cat,editId){
-  var t=editId?STATE[cat].tariffs.find(function(x){return x.id===editId;}):null;
-  VT.form={cat:cat,editId:editId||null,v:tariffFormFrom(cat,t),err:null,busy:false,ai:null,docId:null};
+/* Tarif-Formular als eigene Seite (7.13.0, wie All-Home 1.31.0): #/tarif?cat=…&id=… bearbeitet, #/tarif?cat=… legt neu an.
+   VT.form hält Werte, KI-Ergebnis und Entwurf; nach Neuladen fehlt es und kommt aus der Adresse.
+   neu=true zeichnet die Seite beim nächsten render() vollständig; fokus="laufzeit" springt zum ersten leeren Laufzeitfeld. */
+function openTariffForm(cat,editId,fokus){
+  var t=editId?STATE[cat].tariffs.find(function(x){return String(x.id)===String(editId);}):null;
+  if(editId&&!t){toast("Tarif nicht gefunden",true);return;}
+  VT.form={cat:cat,editId:t?t.id:null,v:tariffFormFrom(cat,t),err:null,busy:false,ai:null,docId:null,fokus:fokus||null};
   drawTariffForm();
 }
+function tarifKey(f){return f.cat+"|"+(f.editId==null?"":String(f.editId));}
+function tarifHash(f){return "#/tarif?cat="+encodeURIComponent(f.cat)+(f.editId!=null?"&id="+encodeURIComponent(f.editId):"");}
+function tarifPasst(p){var f=VT.form;return !!f&&f.cat===p.cat&&String(f.editId==null?"":f.editId)===String(p.id||"");}
+/* Werte nur aus genau diesem Formular übernehmen – nie aus einem anderen in ein neues kopieren */
 function readTariffForm(){
   var f=VT.form;if(!f)return;
+  var fm=document.getElementById("tariffForm");if(!fm||fm.getAttribute("data-k")!==tarifKey(f))return;
   ["anbieter","grund","preis","abschlag","gueltig","laufzeit","frist","start","kdnr"].forEach(function(k){var el=document.getElementById("tf_"+k);if(el)f.v[k]=el.value;});
 }
+/* Seite zeigen bzw. neu zeichnen (Fehler, KI fertig); herkunft = es gibt eine Seite davor, zu der „Abbrechen“ zurückgeht */
 function drawTariffForm(){
+  var f=VT.form;if(!f)return;
+  if(f.herkunft===undefined)f.herkunft=route().name!=="tarif";
+  f.neu=true;closeSheet(true);go(tarifHash(f));
+}
+function tarifVerlassen(){
+  var f=VT.form,cat=f?f.cat:(route().params.cat||"");
+  VT.form=null;
+  if(route().name!=="tarif")return;
+  if(f&&f.herkunft){window.history.back();return;}   /* window. – history() ist hier die Rechenfunktion */
+  location.replace("#/vertraege"+(eigen(CATS,cat)?"?cat="+cat:""));
+}
+function tarifZurueck(){return '<button class="back" type="button" data-a="tf-abbrechen">'+ic("right",18).replace("<svg","<svg style=\"transform:rotate(180deg)\"")+' Verträge</button>';}
+function screenTarif(p){
+  function kopf(t){return tarifZurueck()+'<h1 class="pt" style="margin-top:6px">'+t+'</h1>';}
+  if(LOADING)return kopf("Tarif")+'<div class="sk tfbusy" style="height:300px"></div>';
+  if(LOAD_FAILED)return kopf("Tarif")+loadFailedNote();
+  var cat=p.cat;
+  if(!eigen(CATS,cat)||householdCats().indexOf(cat)<0)return kopf("Tarif")+'<div class="card empty tfbusy"><h3>Bereich nicht gefunden</h3></div>';
+  if(!tarifPasst(p)){
+    var t=p.id?STATE[cat].tariffs.find(function(x){return String(x.id)===String(p.id);}):null;
+    if(p.id&&!t)return kopf("Tarif")+'<div class="card empty tfbusy"><h3>Tarif nicht gefunden</h3><p>Er wurde vielleicht gelöscht.</p></div>';
+    VT.form={cat:cat,editId:t?t.id:null,v:tariffFormFrom(cat,t),err:null,busy:false,ai:null,docId:null,fokus:null,herkunft:false};
+  }
+  VT.form.neu=false;
+  return tarifSeite();
+}
+function tarifSeite(){
   var f=VT.form,cat=f.cat,c=CATS[cat],v=f.v,wasser=cat==="wasser";
-  if(f.busy){openSheet('<h3>Dokument wird gelesen …</h3><div style="display:grid;place-items:center;padding:28px"><span class="spin" style="width:40px;height:40px;border-width:4px"></span></div><p class="mut-t" style="text-align:center;font-weight:var(--fw-meta)">Die KI liest Anbieter, Preise und Laufzeit aus.</p>');return;}
+  var kopf=tarifZurueck()+'<h1 class="pt" style="margin-top:6px">'+(f.editId?"Tarif bearbeiten":"Neuer "+c.label+"-Tarif")+'</h1>';
+  if(f.busy)return kopf+'<div class="card abrbusy tfbusy"><span class="spin" style="width:44px;height:44px;border-width:4px"></span><b>Die KI liest das Dokument</b><small>Anbieter, Preise und Laufzeit · meist 10–40 Sekunden</small></div>';
   function sel(id,cur,opts){return '<select class="inp" id="tf_'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(cur===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select>';}
-  var aiNote=f.ai?'<div class="note" style="background:var(--info-bg);margin-bottom:12px"><span class="ni" style="color:var(--info)">'+ic("sparkles")+'</span><div><b>Von der KI vorausgefüllt – bitte prüfen.</b>'+esc(f.ai.hint||"")+(f.ai.warn?'<div class="neg-t" style="margin-top:4px">'+esc(f.ai.warn)+'</div>':"")+'</div></div>':"";
-  openSheet('<h3>'+(f.editId?"Tarif bearbeiten":"Neuer "+c.label+"-Tarif")+'</h3>'+
-    (!f.editId&&!f.ai?'<button class="btn soft full" data-a="vt-ai-in-form" style="margin-bottom:14px">'+ic("sparkles",18)+' Aus Dokument lesen (KI)</button>':"")+aiNote+
-    '<form id="tariffForm" novalidate>'+
-    '<label class="fld"><span>Anbieter</span><input class="inp" id="tf_anbieter" value="'+esc(v.anbieter)+'" autocomplete="off"></label>'+
-    '<div class="two"><label class="fld"><span>'+(wasser?"Wasser + Kanal (€/m³)":"Arbeitspreis (ct/kWh)")+'</span><input class="inp" id="tf_preis" value="'+esc(v.preis)+'" inputmode="decimal"></label>'+
-    '<label class="fld"><span>Grundpreis (€/Jahr)</span><input class="inp" id="tf_grund" value="'+esc(v.grund)+'" inputmode="decimal"></label></div>'+
-    '<div class="two"><label class="fld"><span>Abschlag (€/Monat)</span><input class="inp" id="tf_abschlag" value="'+esc(v.abschlag)+'" inputmode="decimal"></label>'+
-    '<label class="fld"><span>Gültig ab</span><input class="inp" type="date" id="tf_gueltig" value="'+esc(v.gueltig)+'"></label></div>'+
-    '<details class="more"'+(v.laufzeit||v.frist||v.start||v.kdnr?" open":"")+'><summary>Laufzeit, Kündigung, Kundennummer</summary>'+
+  function karte(t,inhalt){return '<section class="card fkarte"><h2 class="fkt">'+t+'</h2>'+inhalt+'</section>';}
+  var aiNote=f.ai?'<div class="note tfki" style="background:var(--info-bg);margin-bottom:12px"><span class="ni" style="color:var(--info)">'+ic("sparkles")+'</span><div><b>Von der KI vorausgefüllt – bitte prüfen.</b>'+esc(f.ai.hint||"")+(f.ai.warn?'<div class="neg-t" style="margin-top:4px">'+esc(f.ai.warn)+'</div>':"")+'</div></div>':"";
+  return kopf+
+    (!f.editId&&!f.ai?'<button class="btn soft full tfki" type="button" data-a="vt-ai-in-form" style="margin-bottom:14px">'+ic("sparkles",18)+' Aus Dokument lesen (KI)</button>':"")+aiNote+
+    '<form id="tariffForm" class="tfseite" data-k="'+esc(tarifKey(f))+'" novalidate>'+
+    karte("Vertrag",
+      '<label class="fld"><span>Anbieter</span><input class="inp" id="tf_anbieter" value="'+esc(v.anbieter)+'" autocomplete="off"></label>'+
+      '<label class="fld"><span>Kundennummer</span><input class="inp" id="tf_kdnr" value="'+esc(v.kdnr)+'" autocomplete="off"></label>')+
+    karte("Preise",
+      '<div class="two"><label class="fld"><span>'+(wasser?"Wasser + Kanal (€/m³)":"Arbeitspreis (ct/kWh)")+'</span><input class="inp" id="tf_preis" value="'+esc(v.preis)+'" inputmode="decimal"></label>'+
+      '<label class="fld"><span>Grundpreis (€/Jahr)</span><input class="inp" id="tf_grund" value="'+esc(v.grund)+'" inputmode="decimal"></label></div>'+
+      '<div class="two"><label class="fld"><span>Abschlag (€/Monat)</span><input class="inp" id="tf_abschlag" value="'+esc(v.abschlag)+'" inputmode="decimal"></label>'+
+      '<label class="fld"><span>Gültig ab</span><input class="inp" type="date" id="tf_gueltig" value="'+esc(v.gueltig)+'"></label></div>')+
+    karte("Laufzeit und Kündigung",
       '<div class="two"><label class="fld"><span>Laufzeit</span>'+sel("laufzeit",v.laufzeit,[["","–"],["flex","Monatlich kündbar"],["12","12 Monate"],["24","24 Monate"]])+'</label>'+
       '<label class="fld"><span>Kündigungsfrist</span>'+sel("frist",v.frist,[["","–"],["keine","keine / jederzeit"],["2wochen","2 Wochen"],["4wochen","4 Wochen"],["6wochen","6 Wochen"],["1monat","1 Monat"],["3monate","3 Monate"]])+'</label></div>'+
-      '<div class="two"><label class="fld"><span>Vertragsbeginn</span><input class="inp" type="date" id="tf_start" value="'+esc(v.start)+'"></label>'+
-      '<label class="fld"><span>Kundennummer</span><input class="inp" id="tf_kdnr" value="'+esc(v.kdnr)+'" autocomplete="off"></label></div></details>'+
-    (f.err?'<div class="ferr">'+esc(f.err)+'</div>':"")+
-    '<div class="factions"><button class="btn full" type="submit">'+(f.editId?"Änderungen speichern":"Tarif speichern")+'</button><button type="button" class="btn soft full" data-a="sheet-close">Abbrechen</button></div></form>');
+      '<label class="fld"><span>Vertragsbeginn</span><input class="inp" type="date" id="tf_start" value="'+esc(v.start)+'"></label>')+
+    (f.err?'<div class="ferr" id="tfErr" role="alert">'+esc(f.err)+'</div>':"")+
+    '<div class="formfuss"><button class="btn lg" type="submit">'+ic("check",18)+' '+(f.editId?"Speichern":"Tarif speichern")+'</button>'+
+    '<button class="btn soft" type="button" data-a="tf-abbrechen">Abbrechen</button></div></form>';
+}
+/* Nach dem Zeichnen: Fehler in den Blick, bei „Ergänzen“ zum ersten leeren Laufzeitfeld (nach dem Hochscrollen beim Seitenwechsel) */
+function tarifBereit(){
+  var f=VT.form;if(!f||f.busy)return;
+  if(f.err){setTimeout(function(){var er=document.getElementById("tfErr");if(er)try{er.scrollIntoView({block:"center"});}catch(e){}},0);return;}
+  if(f.fokus==="laufzeit"){f.fokus=null;setTimeout(function(){
+    var el=["tf_laufzeit","tf_frist","tf_start"].map(function(k){return document.getElementById(k);}).filter(Boolean);
+    var z=el.filter(function(x){return !String(x.value||"").trim();})[0]||el[0];if(!z)return;
+    try{(z.closest(".fld")||z).scrollIntoView({block:"center"});}catch(e){}
+    try{z.focus({preventScroll:true});}catch(e){}
+  },0);}
 }
 async function submitTariffForm(){
   var f=VT.form;if(!f||f.busy||f.saving)return;readTariffForm();
@@ -2763,21 +3049,24 @@ async function submitTariffForm(){
   var obj={anbieter:v.anbieter.trim(),grundpreisJahr:grund,abschlag:ab,gueltigAb:v.gueltig,laufzeit:v.laufzeit||null,kuendigungsfrist:v.frist||null,vertragsstart:v.start||null,kundennummer:(v.kdnr||"").trim()||null};
   if(wasser)obj.wasserKanal=preis;else obj.arbeitspreis=preis<2?preis:preis/100;
   var had=!!tariffForDate(cat,todayISO());
-  f.saving=true;var sbtn=document.querySelector('#tariffForm button[type="submit"]');if(sbtn){sbtn.disabled=true;sbtn.textContent="Wird gespeichert …";}
+  /* Speichern und Abbrechen sperren, bis es fertig ist */
+  f.saving=true;[].slice.call(document.querySelectorAll('#tariffForm .formfuss button')).forEach(function(x){x.disabled=true;});
+  var sbtn=document.querySelector('#tariffForm button[type="submit"]');if(sbtn){sbtn.setAttribute("aria-busy","true");sbtn.textContent="Wird gespeichert …";}
   if(f.daFile&&!f.docId){
     try{var dpath=await uploadDocFile(cat,f.daFile);var drec=await addDocRecord(cat,f.daFile,dpath,"tarif",f.daExtracted||null,null);f.docId=drec.id;f.daFile=null;}
-    catch(e){f.saving=false;f.err="Dokument konnte nicht gespeichert werden: "+errMsg(e);drawTariffForm();return;}
+    catch(e){f.saving=false;f.err="Dokument konnte nicht gespeichert werden: "+errMsg(e);if(VT.form===f)drawTariffForm();return;}
   }
-  try{await saveTariffData(cat,obj,f.editId);}catch(e){f.saving=false;f.err=errMsg(e);drawTariffForm();return;}
+  try{await saveTariffData(cat,obj,f.editId);}catch(e){f.saving=false;f.err=errMsg(e);if(VT.form===f)drawTariffForm();return;}
   f.saving=false;
-  var edited=!!f.editId;VT.form=null;closeSheet();render();
+  var edited=!!f.editId;
+  if(VT.form===f)tarifVerlassen();
   toastOk(edited?"Tarif gespeichert":(had?"Tarif gespeichert – der vorherige läuft zum "+deDate(addDays(obj.gueltigAb,-1))+" aus":"Tarif gespeichert"));
 }
 async function tariffFromAI(cat,file){
   if(!VT.form||VT.form.cat!==cat)VT.form={cat:cat,editId:null,v:tariffFormFrom(cat,null),err:null,ai:null,docId:null};
-  VT.form.busy=true;drawTariffForm();
+  var f0=VT.form;f0.busy=true;f0.err=null;drawTariffForm();
   try{
-    var res=await aiExtract(cat,file,"tarif"),t=res.data,f=VT.form;if(!f||f.cat!==cat)return;
+    var res=await aiExtract(cat,file,"tarif"),t=res.data,f=VT.form;if(f!==f0)return;
     f.docId=res.docId;
     function s(x){return (x==null||x==="")?"":String(x);}
     if(t.anbieter)f.v.anbieter=s(t.anbieter);
@@ -2792,8 +3081,13 @@ async function tariffFromAI(cat,file){
     if(t.kundennummer)f.v.kdnr=s(t.kundennummer);
     var kk=s(t.kategorie).toLowerCase();
     f.ai={hint:t.hinweise?" "+t.hinweise:"",warn:(kk&&CATS[kk]&&kk!==cat)?"Das Dokument sieht nach "+CATS[kk].label+" aus, du bist bei "+CATS[cat].label+".":""};
-  }catch(e){if(VT.form)VT.form.err="KI konnte das Dokument nicht lesen: "+errMsg(e);}
-  if(VT.form){VT.form.busy=false;drawTariffForm();}
+  }catch(e){if(VT.form===f0)f0.err="KI konnte das Dokument nicht lesen: "+errMsg(e);}
+  if(VT.form!==f0)return;   /* abgebrochen */
+  f0.busy=false;
+  /* Seite inzwischen verlassen (Zurück): nicht zurückreißen, sondern anbieten */
+  if(route().name==="tarif"&&tarifPasst(route().params))drawTariffForm();
+  else if(f0.err)toast(f0.err,true);
+  else toastOk("Dokument gelesen",{label:"Öffnen",fn:drawTariffForm});
 }
 
 /* ---- Fenster: Menü, früherer Tarif, Abschlag, Dokumente, Gas-Umrechnung, Abrechnung ---- */
@@ -2844,12 +3138,12 @@ function abschlagSheet(cat,err){
 function docsSheet(cat){
   var docs=docsFor(cat);
   openSheet('<h3>Dokumente '+CATS[cat].label+'</h3>'+
-    (docs.length?docs.map(function(d){var s=docStatus(d),st=s.t,ask=VT.docDel===String(d.id);
-      var dt=(d.created_at||"").slice(0,10).split("-").reverse().join("."),size=d.size_bytes?Math.round(d.size_bytes/1024)+" KB":"";
-      return '<div class="drow2"><button class="dopen" data-a="doc-open" data-id="'+esc(d.id)+'">'+ic("doc",20)+'<span><b>'+esc(docName(d))+'</b><small>'+dt+(size?" · "+size:"")+" · "+esc(st)+'</small></span></button>'+
-        '<button class="ibtn" data-a="doc-laden" data-id="'+esc(d.id)+'" aria-label="Herunterladen" title="Herunterladen">'+ic("download",16)+'</button>'+
-        (/pdf|image/.test(d.mime_type||"")?'<a class="ibtn" href="#/abrechnung?cat='+cat+'&doc='+esc(d.id)+'" aria-label="Als Abrechnung prüfen" title="Als Abrechnung prüfen">'+ic("sparkles",16)+'</a>':"")+
-        (ask?'<button class="lnk neg-t" data-a="doc-del-yes" data-id="'+esc(d.id)+'">löschen?</button>':'<button class="ibtn" data-a="doc-del" data-cat="'+cat+'" data-id="'+esc(d.id)+'" aria-label="Löschen">'+ic("x",16)+'</button>')+'</div>';}).join("")
+    (docs.length?docs.map(function(d){var st=docStatus(d).t;
+      var dt=(d.created_at||"").slice(0,10).split("-").reverse().join("."),size=d.size_bytes?Math.max(1,Math.round(d.size_bytes/1024))+" KB":"";
+      /* Zeile öffnet das Dokument-Blatt (7.13.0); Auge zeigt die Datei gleich an, Pfeil lädt sie */
+      return '<div class="drow2"><button class="dopen" data-a="doc-open" data-von="liste" data-id="'+esc(d.id)+'">'+ic("doc",20)+'<span><b>'+esc(docName(d))+'</b><small>'+dt+(size?" · "+size:"")+" · "+esc(st)+'</small></span></button>'+
+        '<button class="ibtn" data-a="doc-view" data-id="'+esc(d.id)+'" aria-label="Öffnen" title="Öffnen">'+ic("auge",18)+'</button>'+
+        '<button class="ibtn" data-a="doc-laden" data-id="'+esc(d.id)+'" aria-label="Herunterladen" title="Herunterladen">'+ic("download",16)+'</button></div>';}).join("")
       :'<p class="mut-t" style="font-weight:var(--fw-meta)">Noch keine Dokumente.</p>')+
     '<div class="factions"><button class="btn full" data-a="vt-beleg" data-cat="'+cat+'">'+ic("doc",18)+' Dokument hochladen</button></div>');
 }
@@ -3383,15 +3677,22 @@ function mehrHaushalt(){
 }
 function mehrVorschlaege(){
   var sc=smartCfg(),G=[["ablesen","Beim Ablesen","Erwarteter Stand und Ampel beim Tippen"],["geld","Geld","Abschlag-Empfehlung und Prognose"],["vertraege","Verträge","Kündigungsfristen und Preisänderungen"],["auffaellig","Auffälligkeiten","Ungewöhnlicher Verbrauch, fehlende Monate"],["pruefen","Bitte prüfen","Abschlag oder Abrechnung passen nicht zu den Daten"],["sicherung","Datensicherung","Erinnerung an eine Kopie auf deinem Gerät"]];
-  var hidden=DISMISSED_NOTIFS.filter(function(n){return n.household_id===activeHousehold;});
+  /* 7.13.0: verschobene Hinweise (Später) getrennt von dauerhaft ausgeblendeten; abgelaufene zählen nicht mehr */
+  var heute=todayISO(),eigene=DISMISSED_NOTIFS.filter(function(n){return n.household_id===activeHousehold;});
+  var hidden=eigene.filter(function(n){return !n.bis;});
+  var spaeter=eigene.filter(function(n){return n.bis&&String(n.bis).slice(0,10)>heute;}).sort(function(a,b){return String(a.bis)<String(b.bis)?-1:1;});
   return subHead("Intelligente Vorschläge")+
     '<div class="mlist"><div class="mrow2"><span class="mi">'+ic("sparkles")+'</span><span class="mt2"><b>Vorschläge anzeigen</b><small>Gilt für dich auf allen Geräten</small></span>'+sw(sc.on,"smart",'Vorschläge anzeigen',' data-g="on"')+'</div>'+
     G.map(function(g){return '<div class="mrow2'+(sc.on?"":" off")+'"><span class="mi"></span><span class="mt2"><b>'+g[1]+'</b><small>'+g[2]+'</small></span>'+sw(sc[g[0]],"smart",g[1],' data-g="'+g[0]+'"'+(sc.on?"":" disabled"))+'</div>';}).join("")+'</div>'+
+    (spaeter.length?'<div class="mgrp">Später ('+spaeter.length+')</div><div class="mlist">'+spaeter.map(function(n){var ask=MH.notifAsk===String(n.id);
+      /* wie „Ausgeblendet“: erst das Symbol, dann „Wieder zeigen“; der Titel bricht um statt abgeschnitten zu werden */
+      return '<div class="mrow2"><span class="mi">'+ic("clock")+'</span><span class="mt2"><b style="overflow-wrap:anywhere">'+esc(String(n.text||n.notif_key||"").replace(/<\/?b>/gi,""))+'</b><small>kommt am '+deDate(String(n.bis).slice(0,10))+' wieder</small></span>'+
+        (!n.id?"":ask?'<button class="btn sm soft" data-a="notif-del-yes" data-id="'+esc(n.id)+'">Wieder zeigen</button>':'<button class="ibtn" data-a="notif-del" data-id="'+esc(n.id)+'" aria-label="Wieder zeigen">'+ic("refresh",18)+'</button>')+'</div>';}).join("")+'</div>':"")+
     '<div class="mgrp">Ausgeblendet ('+hidden.length+')</div>'+
     (hidden.length?'<div class="mlist">'+hidden.map(function(n){var ask=MH.notifAsk===String(n.id);
       return '<div class="mrow2"><span class="mt2"><b class="ell">'+esc(String(n.text||n.notif_key||"").replace(/<\/?b>/gi,""))+'</b><small>'+(n.created_at?"ausgeblendet am "+deDateTime(n.created_at):"")+'</small></span>'+
         (ask?'<button class="btn sm soft" data-a="notif-del-yes" data-id="'+esc(n.id)+'">Wieder zeigen</button>':'<button class="ibtn" data-a="notif-del" data-id="'+esc(n.id)+'" aria-label="Wieder einblenden">'+ic("refresh",18)+'</button>')+'</div>';}).join("")+'</div>'+
-      (MH.clearAsk?'<button class="btn soft full" style="margin-top:10px" data-a="notif-clear-yes">Alle '+hidden.length+' wieder einblenden</button>':'<button class="linkbtn" style="margin:10px 4px" data-a="notif-clear">Alle wieder einblenden</button>')
+      (MH.clearAsk?'<button class="btn soft full" style="margin-top:10px" data-a="notif-clear-yes">Alle '+(hidden.length+spaeter.length)+' wieder einblenden</button>':'<button class="linkbtn" style="margin:10px 4px" data-a="notif-clear">Alle wieder einblenden</button>')
     :'<p class="mut-t" style="font-weight:var(--fw-meta)">Nichts ausgeblendet.</p>');
 }
 function mehrDaten(){
@@ -3750,14 +4051,21 @@ function render(){
   if(!currentUser||AUTH_MODE==="reset"){root.innerHTML=screenAuth();return;}
   if(FREIGABE==="offen"||FREIGABE==="gesperrt"){root.innerHTML=screenWarten();return;}
   var r=route(),c;
+  /* Tarif-Seite (7.13.0, wie All-Home 1.31.0): ein render() aus dem Hintergrund zeichnet sie nicht neu –
+     Eingaben, Fokus und Cursor bleiben. Der Entwurf wird vorher gelesen, falls doch neu gezeichnet wird. */
+  var tf=$("#tariffForm");
+  if(tf&&VT.form)readTariffForm();
+  if(r.name==="tarif"&&tf&&VT.form&&!VT.form.neu&&tarifPasst(r.params)&&tf.getAttribute("data-k")===tarifKey(VT.form))return;
   if(r.name==="start")c=screenStart();
   else if(r.name==="verlauf")c=screenVerlauf(r.params);
   else if(r.name==="ablesen")c=screenAblesen(r.params);
   else if(r.name==="vertraege")c=screenVertraege(r.params);
   else if(r.name==="einrichtung")c=screenEinrichtung();
   else if(r.name==="abrechnung")c=screenAbrechnung(r.params);
+  else if(r.name==="tarif")c=screenTarif(r.params);
   else c=screenMehr(r.params);
-  root.innerHTML=shell(c,r.name==="abrechnung"?"vertraege":r.name,r.name==="ablesen"&&FLOW&&!FLOW.done&&FLOW.cats.length>0);
+  root.innerHTML=shell(c,(r.name==="abrechnung"||r.name==="tarif")?"vertraege":r.name,(r.name==="ablesen"&&FLOW&&!FLOW.done&&FLOW.cats.length>0)||r.name==="tarif",r.name==="tarif"?"m-form":"");
+  if(r.name==="tarif")tarifBereit();
 }
 
 /* ---- Aktionen (ein zentraler Klick-Verteiler) ---- */
@@ -3771,7 +4079,8 @@ function einmal(k,b,fn){
   try{Promise.resolve(fn()).then(fertig,fertig);}catch(x){fertig();}
 }
 var EINMAL_A={"mem-admin":1,"mem-remove-yes":1,"inv-new":1,"cat-toggle":1,"hh-leave-yes":1,"smart":1,"notif-del-yes":1,"notif-clear-yes":1,"bk-now":1,"bk-restore-yes":1,"imp-json-yes":1,"imp-csv-yes":1,
-  "vt-abdel-yes":1,"doc-del-yes":1,"vt-tdel-yes":1,"abr-save":1,"abr-save-replace":1,"abr-fix":1,"abr-del-yes":1,"vl-del-yes":1,"geteilt-ja":1,"doc-laden":1,"ansicht-laden":1};
+  "vt-abdel-yes":1,"doc-del-yes":1,"vt-tdel-yes":1,"abr-save":1,"abr-save-replace":1,"abr-fix":1,"abr-del-yes":1,"vl-del-yes":1,"geteilt-ja":1,"doc-laden":1,"ansicht-laden":1,
+  "sp-ok":1,"doc-teilen":1,"doc-view":1};
 function onAction(e){
   var b0=e.target.closest("[data-a]");
   if(b0&&EINMAL_A[b0.getAttribute("data-a")]&&!b0.__einmal){var k0=b0.getAttribute("data-a");if(k0==="abr-save-replace")k0="abr-save";
@@ -3783,6 +4092,8 @@ function onActionRun(e,b){
   var a=b.getAttribute("data-a");
   if(a==="hero-toggle"){HERO_OPEN=!HERO_OPEN;render();}
   else if(a==="dismiss"){e.preventDefault();dismissSug(b.getAttribute("data-key"),b.getAttribute("data-text"));if(sheetEl)closeSheet();}
+  else if(a==="sp-blatt"){spaeterBlatt(b.getAttribute("data-key"),b.getAttribute("data-text"),b.getAttribute("data-datum")||null);}
+  else if(a==="sp-ok"){return spaeterSetzen(b.getAttribute("data-key"),b.getAttribute("data-text"),b.getAttribute("data-d"));}
   else if(a==="sugs-all"){openSheet('<h3>Für dich</h3><div class="sugs">'+buildSuggestions().map(sugCard).join("")+'</div>');}
   else if(a==="chk-all"){openSheet('<h3>Bitte prüfen</h3><div class="sugs pruef">'+dataChecks().map(sugCard).join("")+'</div>');}
   else if(a==="hh-pick"){
@@ -3850,16 +4161,19 @@ function onActionRun(e,b){
   else if(a==="setup-done"){SETUP.step=1;FLOW=null;}
   else if(a==="vt-menu"){vtMenu(b.getAttribute("data-cat"));}
   else if(a==="vt-new-choice"||a==="vt-new"){openTariffForm(b.getAttribute("data-cat"));}
-  else if(a==="vt-edit"){openTariffForm(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
+  else if(a==="vt-edit"){openTariffForm(b.getAttribute("data-cat"),b.getAttribute("data-id"),b.getAttribute("data-fokus"));}
   else if(a==="vt-ai"){VT.form=null;pickFile(b.getAttribute("data-cat"),"tarif");}
-  else if(a==="vt-ai-in-form"){readTariffForm();pickFile(VT.form.cat,"tarif");}
+  else if(a==="vt-ai-in-form"){if(VT.form){readTariffForm();pickFile(VT.form.cat,"tarif");}}
+  else if(a==="tf-abbrechen"){if(!(VT.form&&VT.form.saving))tarifVerlassen();}
   else if(a==="vt-ab"){VT.abDel=null;abschlagSheet(b.getAttribute("data-cat"));}
   else if(a==="vt-abdel"){VT.abDel=b.getAttribute("data-id");abschlagSheet(b.getAttribute("data-cat"));}
   else if(a==="vt-abdel-yes"){return deleteAbschlag(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
   else if(a==="vt-docs"){VT.docDel=null;docsSheet(b.getAttribute("data-cat"));}
-  else if(a==="doc-open"){docOpen(b.getAttribute("data-id"));}
+  else if(a==="doc-open"){VT.docDel=null;docBlatt(b.getAttribute("data-id"),b.getAttribute("data-von")==="liste");}
+  else if(a==="doc-view"){return docOpen(b.getAttribute("data-id"));}
   else if(a==="doc-laden"){return docLaden(b.getAttribute("data-id"));}
-  else if(a==="doc-del"){VT.docDel=b.getAttribute("data-id");docsSheet(b.getAttribute("data-cat"));}
+  else if(a==="doc-teilen"){return docTeilen(b.getAttribute("data-id"));}
+  else if(a==="doc-del"){VT.docDel=b.getAttribute("data-id");var fu=b.closest(".dfuss");if(fu){fu.innerHTML=docLoeschKnopf(VT.docDel,true);var nk=fu.querySelector("button");if(nk)try{nk.focus();}catch(x){}}else docBlatt(VT.docDel);}
   else if(a==="doc-del-yes"){return docDelete(b.getAttribute("data-id"));}
   else if(a==="vt-beleg"){pickFile(b.getAttribute("data-cat"),"beleg");}
   else if(a==="da-start"){daStart(b.getAttribute("data-cat"));}
