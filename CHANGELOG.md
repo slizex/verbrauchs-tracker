@@ -3,6 +3,11 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.13.1 – 10.12.2026
+
+- Mehr › Einstellungen › Intelligente Vorschläge: Die Schalter haben eigene Symbole (Ablesen, Geld, Verträge,
+  Auffälligkeiten, Bitte prüfen, Datensicherung) statt leerer grauer Kästchen.
+
 ## 7.13.0 – 08.12.2026
 
 **Später für Hinweise, Tarif als eigene Seite, Dokument-Blatt – wie in All-Home.**
