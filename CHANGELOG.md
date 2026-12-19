@@ -3,6 +3,15 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.14.0 – 19.12.2026
+
+**Sicherheit: Browser-Schutz und angemeldete Geräte.**
+- Die Seite bringt eine Content-Security-Policy mit: Es laufen nur die eigenen Skripte (feste Prüfsummen), Daten gehen
+  nur an die eigene Supabase-Datenbank. Eingeschleuster Code kann so weder starten noch Daten nach außen schicken.
+- AllTrack läuft nicht mehr in fremden Rahmen (Schutz vor Klickfallen) und verschickt keine Herkunftsadresse mehr.
+- Mehr › Konto › **Angemeldete Geräte**: jede Anmeldung (auch aus All-Home) mit Gerät und letzter Nutzung; einzeln
+  oder alle anderen auf einmal abmelden. Anmeldungen, die 90 Tage nicht benutzt wurden, beendet die Datenbank nachts selbst.
+
 ## 7.13.1 – 10.12.2026
 
 - Mehr › Einstellungen › Intelligente Vorschläge: Die Schalter haben eigene Symbole (Ablesen, Geld, Verträge,

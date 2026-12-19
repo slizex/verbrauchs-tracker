@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-hi6I+sm1lx/yjGUXu2UjZz3B6wvQNHfsB1krVqwU5Ok='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
 <meta name="robots" content="noindex">
@@ -16,6 +18,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
+/* 7.14.0: Nie in einem fremden Rahmen laufen (Klickfallen) – GitHub Pages kann frame-ancestors nicht senden */
+if(window.top!==window.self){try{window.top.location.replace(window.location.href);}catch(e){document.documentElement.style.display="none";}}
 /* Das klassische Design ist seit 7.2.0 archiviert – alte Umschalt-Merker aufräumen. */
 (function(){try{localStorage.removeItem("vt_design");sessionStorage.removeItem("vt_hops");}catch(e){}})();
 /* Hell/Dunkel sofort setzen, bevor etwas gezeichnet wird (kein Aufblitzen) – mit der Leistenfarbe, die sonst bei
@@ -634,7 +638,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.13.1";
+var APP_VERSION="7.14.0";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -1413,7 +1417,7 @@ function uiZuruecksetzen(){
   FLOW=null;ABR=null;DA=null;SETUP.step=1;
   VT.open={};VT.form=null;VT.pick=null;VT.docsHH=null;VT.abDel=null;VT.tDel=null;VT.docDel=null;VT.docVon=null;VT.abPrefill=null;
   VL.sel=null;VL.period="12";VL.limit=18;VL.edit=null;VL.delAsk=null;
-  MH.invite=null;MH.memAsk=null;MH.leaveAsk=false;MH.restoreAsk=null;MH.notifAsk=null;MH.clearAsk=false;MH.imp=null;MH.impData=null;MH.impCsv=null;MH.bkHH=null;MH.ki=null;
+  MH.invite=null;MH.memAsk=null;MH.leaveAsk=false;MH.restoreAsk=null;MH.notifAsk=null;MH.clearAsk=false;MH.imp=null;MH.impData=null;MH.impCsv=null;MH.bkHH=null;MH.ki=null;MH.ger=null;MH.gerAsk=null;MH.gerAlleAsk=false;
   documentsCache=[];lastAiDoc=null;
   closeSheet(true);
 }
@@ -1989,6 +1993,7 @@ var ICONS={
   sparkles:'<path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.4l-1.8-4.9L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   /* Android-App */
   phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   shield:'<path d="M12 3l7.5 3v6c0 4.4-3.1 7.9-7.5 9-4.4-1.1-7.5-4.6-7.5-9V6z"/>',
   bell:'<path d="M18 15V10a6 6 0 1 0-12 0v5l-1.5 2.5h15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
@@ -3599,6 +3604,7 @@ function mehrPage(page){
   if(page==="info")return mehrInfo();
   if(page==="ki")return mehrKI();
   if(page==="app")return mehrApp();
+  if(page==="geraete")return mehrGeraete();
   return subHead("Mehr")+'<div class="card empty"><h3>Seite nicht gefunden</h3></div>';
 }
 function screenMehr(p){
@@ -3626,6 +3632,7 @@ function screenMehr(p){
       mrow("extern","Zu All-Home","Verträge, Dokumente und Fristen des Haushalts",null,'href="'+ALLHOME_URL+'" data-a="zu-allhome"')+
       mrow("info","Rechenweg und Version","Version "+APP_VERSION,null,'href="#/mehr?p=info"')+'</div></section>';
   var konto='<section class="mg mg-konto"><div class="mgrp">Konto</div><div class="mlist">'+
+      mrow("phone","Angemeldete Geräte",MH.ger&&MH.ger.rows?MH.ger.rows.length+" Gerät"+(MH.ger.rows.length===1?"":"e"):"",null,'href="#/mehr?p=geraete"')+
       mrow("logout","Abmelden",esc(currentUser&&currentUser.email||""),'<span></span>','data-a="logout"')+'</div></section>';
   /* Handy: Reihenfolge über order. Rechner: zwei ausgewogene Spalten. */
   return '<h1 class="pt">Mehr</h1><div class="mcols"><div>'+hh+daten+verw+'</div><div>'+pers+app+info+konto+'</div></div>';
@@ -3761,6 +3768,63 @@ function mehrKI(){
       :'<div class="card empty" style="margin-top:14px"><div class="ei">'+ic("wallet",28)+'</div><h3>Noch keine KI-Auswertungen</h3></div>')+
     '<p class="mut-t" style="font-weight:var(--fw-meta);font-size:var(--fs2);margin:12px 4px 0">Genauigkeit: '+Object.keys(AI_LEVELS).map(function(k){return AI_LEVELS[k].name+" = "+AI_LEVELS[k].model.replace("Claude ","");}).join(" · ")+'</p>'+
     '<p class="mut-t" style="font-weight:var(--fw-meta);font-size:var(--fs2);margin:12px 4px">Umgerechnet aus US-Dollar (1 $ ≈ '+String(USD_EUR).replace(".",",")+' €). Erfasst seit Version 7.0.0.</p>';
+}
+
+/* ---- Angemeldete Geräte (7.14.0, wie All-Home 1.33.0) ----
+   Anmeldungen laufen bei Supabase Free nie ab: hier jede eigene sehen (auch aus All-Home) und einzeln
+   oder alle anderen beenden. Nach 90 Tagen ohne Nutzung räumt die Datenbank selbst auf. */
+async function loadGeraete(){
+  if(!MH.ger)MH.ger={rows:null,err:null};
+  var g=MH.ger;g.laedt=true;
+  try{var r=await sbPub.rpc("meine_sitzungen");if(r.error)throw r.error;g.rows=r.data||[];g.err=null;}
+  catch(e){g.err=errMsg(e);if(!g.rows)g.rows=[];}
+  g.am=Date.now();g.laedt=false;
+  if(route().name==="mehr")render();
+}
+window.addEventListener("hashchange",function(){if(MH.ger)MH.ger.am=0;MH.gerAsk=null;MH.gerAlleAsk=false;});
+/* Aus der Browser-Kennung nur, was man zum Wiedererkennen braucht: Programm · System */
+function geraetName(ua){
+  ua=String(ua||"");
+  if(!ua)return "Unbekanntes Gerät";
+  var sys=/iPhone/.test(ua)?"iPhone":/iPad/.test(ua)?"iPad":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":
+    /Mac OS X|Macintosh/.test(ua)?"Mac":/CrOS/.test(ua)?"ChromeOS":/Linux/.test(ua)?"Linux":"";
+  var prog=/; wv\)/.test(ua)?"App":/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/SamsungBrowser/.test(ua)?"Samsung Internet":
+    /Firefox\//.test(ua)?"Firefox":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"";
+  return [prog,sys].filter(Boolean).join(" · ")||"Unbekanntes Gerät";
+}
+function mehrGeraete(){
+  var kopf=subHead("Angemeldete Geräte");
+  if(!MH.ger||(!MH.ger.laedt&&Date.now()-(MH.ger.am||0)>10000))loadGeraete();
+  if(!MH.ger.rows)return kopf+'<div class="sk" style="height:220px"></div>';
+  var rows=MH.ger.rows,andere=rows.filter(function(s){return !s.dieses;}).length;
+  var list=rows.map(function(s){
+    var ask=MH.gerAsk===s.id;
+    return '<div class="memcard"><span class="mi">'+ic(/iPhone|Android|iPad/.test(String(s.geraet||""))?"phone":"globe")+'</span><div style="min-width:0;flex:1">'+
+      '<b class="ell">'+esc(geraetName(s.geraet))+(s.dieses?' <span class="pill mut">Dieses Gerät</span>':"")+'</b>'+
+      '<small>Zuletzt '+esc(deDateTime(s.zuletzt))+' · seit '+esc(deDate(String(s.angelegt||"").slice(0,10)))+'</small>'+
+      (s.dieses?"":'<div class="macts">'+(ask
+        ?'<button class="btn sm" style="background:var(--neg);color:#fff" data-a="ger-weg-yes" data-id="'+esc(s.id)+'">Wirklich abmelden</button>'
+        :'<button class="btn sm soft" data-a="ger-weg" data-id="'+esc(s.id)+'">Abmelden</button>')+'</div>')+
+    '</div></div>';
+  }).join("");
+  return kopf+(MH.ger.err?'<div class="note" style="margin-bottom:12px"><span class="ni">'+ic("alert")+'</span><div>Konnte nicht geladen werden: '+esc(MH.ger.err)+'</div></div>':"")+
+    '<div class="mlist">'+list+'</div>'+
+    (andere>1?(MH.gerAlleAsk
+      ?'<button class="btn full" style="margin-top:12px;background:var(--neg);color:#fff" data-a="ger-alle-yes">Wirklich '+andere+' Geräte abmelden</button>'
+      :'<button class="btn soft full" style="margin-top:12px" data-a="ger-alle">'+ic("logout",18)+' Alle anderen abmelden</button>'):"");
+}
+async function geraetAbmelden(id){
+  try{var r=await sbPub.rpc("sitzung_beenden",{p_id:id});if(r.error)throw r.error;}
+  catch(e){toast("Abmelden fehlgeschlagen: "+errMsg(e),true);return;}
+  MH.gerAsk=null;if(MH.ger&&MH.ger.rows)MH.ger.rows=MH.ger.rows.filter(function(s){return s.id!==id;});
+  render();toastOk("Gerät abgemeldet");loadGeraete();
+}
+async function andereGeraeteAbmelden(){
+  var n=0;
+  try{var r=await sbPub.rpc("andere_sitzungen_beenden");if(r.error)throw r.error;n=Number(r.data)||0;}
+  catch(e){toast("Abmelden fehlgeschlagen: "+errMsg(e),true);return;}
+  MH.gerAlleAsk=false;if(MH.ger&&MH.ger.rows)MH.ger.rows=MH.ger.rows.filter(function(s){return s.dieses;});
+  render();toastOk(n+" Gerät"+(n===1?"":"e")+" abgemeldet");loadGeraete();
 }
 
 /* ---- Aktionen hinter „Mehr“ ---- */
@@ -4081,7 +4145,7 @@ function einmal(k,b,fn){
 }
 var EINMAL_A={"mem-admin":1,"mem-remove-yes":1,"inv-new":1,"cat-toggle":1,"hh-leave-yes":1,"smart":1,"notif-del-yes":1,"notif-clear-yes":1,"bk-now":1,"bk-restore-yes":1,"imp-json-yes":1,"imp-csv-yes":1,
   "vt-abdel-yes":1,"doc-del-yes":1,"vt-tdel-yes":1,"abr-save":1,"abr-save-replace":1,"abr-fix":1,"abr-del-yes":1,"vl-del-yes":1,"geteilt-ja":1,"doc-laden":1,"ansicht-laden":1,
-  "sp-ok":1,"doc-teilen":1,"doc-view":1};
+  "sp-ok":1,"doc-teilen":1,"doc-view":1,"ger-weg-yes":1,"ger-alle-yes":1};
 function onAction(e){
   var b0=e.target.closest("[data-a]");
   if(b0&&EINMAL_A[b0.getAttribute("data-a")]&&!b0.__einmal){var k0=b0.getAttribute("data-a");if(k0==="abr-save-replace")k0="abr-save";
@@ -4122,6 +4186,10 @@ function onActionRun(e,b){
   else if(a==="notif-del"){MH.notifAsk=b.getAttribute("data-id");render();}
   else if(a==="notif-del-yes"){return notifDel(b.getAttribute("data-id"));}
   else if(a==="notif-clear"){MH.clearAsk=true;render();}
+  else if(a==="ger-weg"){MH.gerAsk=b.getAttribute("data-id");MH.gerAlleAsk=false;render();}
+  else if(a==="ger-weg-yes"){return geraetAbmelden(b.getAttribute("data-id"));}
+  else if(a==="ger-alle"){MH.gerAlleAsk=true;MH.gerAsk=null;render();}
+  else if(a==="ger-alle-yes"){return andereGeraeteAbmelden();}
   else if(a==="notif-clear-yes"){return notifClear();}
   else if(a==="bk-now"){return backupNow();}
   else if(a==="bk-restore"){MH.restoreAsk=b.getAttribute("data-id");render();}
@@ -5013,6 +5081,7 @@ if(window.matchMedia){try{matchMedia("(prefers-color-scheme: dark)").addEventLis
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"){
   navigator.serviceWorker.register(APP_PATH+"sw.js",{scope:APP_PATH}).catch(function(){});
 }
+if(window.top!==window.self)throw new Error("AllTrack startet nicht in einem fremden Rahmen.");
 render();
 appStart();
 sb.auth.onAuthStateChange(function(evt,session){
