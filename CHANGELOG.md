@@ -3,6 +3,15 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.14.3 – 21.12.2026
+
+**Rundungen auf Stufen gebündelt, wie in All-Home 1.35.0.**
+- Alle Eckenrundungen nutzen jetzt die Stufen des gemeinsamen Design-Blocks: 8, 12, 16, 22 und 28 px, dazu Pille und
+  Kreis. Vorher gab es 62 feste Werte in 19 Größen, gemessen 17 verschiedene Rundungen auf dem Bildschirm, jetzt 7.
+- Neu im gemeinsamen Block: `--r-xs` (8 px) und `--r-pill` (999px), zeichengleich mit All-Home.
+- Dünne Balken und Kleinstflächen (Ziehgriff der Fenster, Schrittpunkte, Legendenfelder, Platzhalterbalken, Schalter)
+  sind jetzt Pillen. Optisch ändert sich kaum etwas: einzelne Ecken werden 1 bis 4 px runder oder eckiger.
+
 ## 7.14.2 – 21.12.2026
 
 **Befunde aus dem gemeinsamen Systemcheck mit All-Home.**
