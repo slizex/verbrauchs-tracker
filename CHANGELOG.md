@@ -3,6 +3,30 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.14.1 – 21.12.2026
+
+**Korrekturen aus der Gesamtprüfung.**
+- Abschlag: Pro Datum gibt es nur noch eine Änderung. Wer für dasselbe „Gültig ab“ noch einmal einen Betrag speichert
+  (im Abschlag-Fenster, aus einem ausgewerteten Dokument oder aus der Abrechnung), passt den vorhandenen Eintrag an, statt einen
+  zweiten anzulegen. Stehen schon zwei an einem Tag, bekommen beide den neuen Betrag.
+- Ändert jemand auf einem anderen Gerät einen Tarif oder einen Abschlag, erscheint das jetzt sofort. Vorher hielt die
+  App solche Änderungen für ihr eigenes Echo und zeigte sie erst nach dem nächsten Neuladen.
+- War AllTrack länger als eine Minute im Hintergrund, holt die App beim Zurückkommen frische Daten. Wartende
+  Ablesungen werden vorher übertragen. Steht auf der Seite schon eine angefangene Eingabe, bleibt sie stehen: Die Daten
+  kommen trotzdem, die Seite zeigt sie beim nächsten Schritt. Das gilt jetzt auch für Änderungen von anderen Geräten.
+- Mehr › Haushalt › Verlassen sagt vorher, was passiert: Als einziges Mitglied wird der Haushalt mit allen Ablesungen,
+  Tarifen, Abrechnungen und Dokumenten gelöscht (Knopf „Verlassen und löschen“). Als letzter Admin führt der Weg erst zu
+  „Mitglieder & Rechte“. Beim einzigen Haushalt steht ein Hinweis statt eines Knopfs, der nur einen Fehler brächte.
+- Halb bestätigte Rückfragen („Wirklich …“) verfallen, sobald man die Seite wechselt.
+- Formulare: Springt man mit der Tastatur oder „Weiter“ ins nächste Feld, rückt es über die Speichern-Leiste bzw. die
+  untere Leiste. Laufzeit und Kündigungsfrist blieben vorher dahinter versteckt.
+- Darstellung:
+  - Häkchen in der App-Farbe statt Browser-Blau.
+  - Im Dunkelmodus sind Kalender-Symbol und Auswahlpfeile hell.
+  - Bisherige Abschläge stehen mit Betrag und ✕ auf einer Höhe.
+  - Bricht „Anbieter · seit …“ (Vertragskarte) oder „Zuletzt … · seit …“ (Geräte) um, hängt kein Punkt mehr am Zeilenende.
+  - Bei 320 px Breite rutscht „Dieses Gerät“ unter den Gerätenamen, statt über den Kartenrand zu ragen.
+
 ## 7.14.0 – 19.12.2026
 
 **Sicherheit: Browser-Schutz und angemeldete Geräte.**

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-hi6I+sm1lx/yjGUXu2UjZz3B6wvQNHfsB1krVqwU5Ok='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-Jc8nq6VJRreIQ4rjkDNJJSR9vSmO2yNIsCx6FJi5iTE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -70,6 +70,13 @@ html.dark{
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
+/* 7.14.1: dem Browser das Farbschema sagen – sonst zeichnet er Kalender-Symbol, Auswahl-Pfeil, Bildlaufleisten und
+   Datumswähler im Dunkeln hell (Kalender schwarz auf fast schwarz). Bewusst außerhalb des gemeinsamen Blocks. */
+html{color-scheme:light}
+html.dark{color-scheme:dark}
+/* 7.14.1: Springt der Fokus (Tab, „Weiter“ auf der Handy-Tastatur) in ein Feld, schiebt der Browser es über die feste
+   Speichern-Leiste bzw. die untere Leiste samt rundem Knopf – vorher blieben Laufzeit/Kündigungsfrist dahinter versteckt */
+html{scroll-padding-bottom:calc(var(--nav-h) + 24px + var(--unten))}
 html{scrollbar-gutter:stable}
 body{background:var(--bg);color:var(--text);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs4);font-weight:var(--fw-text);line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -359,6 +366,9 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .tag{display:inline-block;padding:0 7px;border-radius:7px;background:var(--surface-2);color:var(--muted);font-weight:var(--fw-label);font-size:var(--fs1)}
 .dl{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
 .dl span{color:var(--muted);font-weight:var(--fw-meta)}
+/* Zeile mit Knopf am Ende (Bisherige Abschläge): Betrag rechtsbündig wie darüber, alles mittig zur Tippfläche (7.14.1) */
+.dl.dlx{align-items:center;padding-top:2px;padding-bottom:2px}
+.dl.dlx b{margin-left:auto}
 .ytab{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs2)}
 .ytab th,.ytab td{padding:8px;text-align:right;white-space:nowrap}
 .ytab thead th{color:var(--muted);font-weight:var(--fw-label)}
@@ -367,7 +377,8 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .ytab td.na{color:var(--muted)}.ytab td.avg{color:var(--muted)}
 .ytab tr.sum th,.ytab tr.sum td{border-top:1px solid var(--line);font-weight:var(--fw-title)}
 .chk{display:flex;align-items:center;gap:10px;font-weight:var(--fw-label);margin:4px 4px 12px}
-.chk input{width:20px;height:20px}
+.chk input{width:20px;height:20px;accent-color:var(--ink)}
+.cpk input{accent-color:var(--ink)}/* 7.14.1: Häkchen in der App-Farbe statt Browser-Blau, wie All-Home */
 .ferr{margin-top:6px;padding:12px 14px;border-radius:14px;background:var(--neg-bg);color:var(--neg);font-weight:var(--fw-label)}
 
 /* ================= Vertraege ================= */
@@ -376,6 +387,12 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .vcard.focus{border-color:var(--line-2);box-shadow:var(--sh-2)}
 .vch{display:flex;align-items:center;gap:12px}
 .vch .nm{font-weight:var(--fw-title);font-size:var(--fs5)}.vch .mt{color:var(--muted);font-weight:var(--fw-meta);font-size:var(--fs2)}
+/* 7.14.1: „Anbieter · seit …“ (Vertragskopf) und „Zuletzt … · seit …“ (Geräteliste) – bricht die Zeile um, fällt der Punkt am Zeilenanfang weg statt am Ende zu hängen:
+   jedes Stück trägt seinen Punkt links, der Innenteil steht 1em weiter links, außen wird abgeschnitten */
+.vch .mt,.mkette{overflow:hidden}
+.vmt{display:flex;flex-wrap:wrap;margin-left:-1em}
+.vmt>span{position:relative;padding-left:1em}
+.vmt>span::before{content:"·";position:absolute;left:.36em}
 .vch .ibtn{margin-left:auto}
 /* 7.12.0 Angleichung an All-Home 1.24.0–1.30.0 */
 .vch .vkn{margin-left:auto;display:flex;gap:8px;flex:none}
@@ -466,6 +483,8 @@ button.mrow2:hover,a.mrow2:hover{background:var(--surface-2)}
 .memcard{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px}
 .memcard .mi{width:38px;height:38px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;flex:none}
 .memcard small{display:block;color:var(--muted);font-weight:var(--fw-meta)}
+/* 7.14.1: „Dieses Gerät“ rutscht bei wenig Platz unter den Namen statt über den Kartenrand (vorher bei 320 px) */
+.gname{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}.gname .ell{min-width:0}.gname .pill{flex:none}
 .macts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ell{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .invcode{font-size:var(--fs7);font-weight:var(--fw-strong);letter-spacing:.12em;margin:4px 0 8px;font-variant-numeric:tabular-nums}
@@ -638,7 +657,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.14.0";
+var APP_VERSION="7.14.1";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -780,6 +799,9 @@ function rowToAbschlag(r){return {id:r.id,betrag:Number(r.betrag),gueltigAb:r.gu
 function tariffToCols(cat,t){return {category:cat,anbieter:t.anbieter||null,grundpreis_jahr:nOrNull(t.grundpreisJahr),arbeitspreis:nOrNull(t.arbeitspreis),wasser_kanal:nOrNull(t.wasserKanal),abschlag:nOrNull(t.abschlag),laufzeit:t.laufzeit||null,kuendigungsfrist:t.kuendigungsfrist||null,vertragsstart:t.vertragsstart||null,kundennummer:t.kundennummer||null,gueltig_ab:t.gueltigAb,erstellt_am:t.erstelltAm||new Date().toISOString(),household_id:activeHousehold};}
 function readingToCols(cat,r){return {category:cat,datum:r.datum,zaehlerstand:nOrNull(r.zaehlerstand),startwert:(r.startwert!=null?Number(r.startwert):null),zaehlerstand_kwh:(r.zaehlerstandKwh!=null?Number(r.zaehlerstandKwh):null),erfasst_am:r.erfasstAm||new Date().toISOString(),household_id:activeHousehold};}
 function abschlagToCols(cat,a){return {category:cat,betrag:nOrNull(a.betrag),gueltig_ab:a.gueltigAb,erstellt_am:a.erstelltAm||new Date().toISOString(),household_id:activeHousehold};}
+var ECHO_FELDER={readings:["datum","zaehlerstand","startwert","zaehlerstandKwh"],
+  tariffs:["anbieter","grundpreisJahr","arbeitspreis","wasserKanal","abschlag","gueltigAb","laufzeit","kuendigungsfrist","vertragsstart","kundennummer"],
+  abschlag_changes:["betrag","gueltigAb"]};
 function isSelfEcho(p){
   if(!p)return false;
   var ev=p.eventType||p.event,tbl=p.table,row=p.new||p.old||{},cat=row.category,list=null;
@@ -790,6 +812,12 @@ function isSelfEcho(p){
   var found=list.find(function(x){return x.id===row.id;});
   if(ev==="DELETE")return !found;              /* schon lokal entfernt = eigenes Echo */
   if(!found)return false;                       /* von außen neu -> laden */
+  /* 7.14.1: Tarife und Abschläge behalten beim Ändern ihren Zeitstempel – eine Änderung von einem anderen Gerät
+     sah deshalb wie das eigene Echo aus und kam erst nach dem Neuladen an. Darum zuerst die Werte vergleichen. */
+  if(ev==="UPDATE"&&ECHO_FELDER[tbl]){
+    var neu=(tbl==="readings"?rowToReading:tbl==="tariffs"?rowToTariff:rowToAbschlag)(row);
+    if(ECHO_FELDER[tbl].some(function(k){return JSON.stringify(neu[k])!==JSON.stringify(found[k]);}))return false;
+  }
   var stamp=row.erfasst_am||row.erstellt_am,fstamp=found.erfasstAm||found.erstelltAm;
   return (stamp&&fstamp)?String(stamp)===String(fstamp):true;
 }
@@ -1298,10 +1326,21 @@ function onRealtimeChange(payload){
   rtTimer=setTimeout(function(){
     var batch=rtBatch;rtBatch=[];
     if(batch.length&&!batch.some(function(p){return !isSelfEcho(p);}))return;
-    loadFromDB().then(function(){render();}).catch(function(){});
+    loadFromDB().then(function(){if(!eingabeOffen())render();}).catch(function(){});
   },300);
 }
 
+/* 7.14.1: Hat jemand auf der Seite schon etwas eingetragen, das ein Neuzeichnen verwerfen würde? Dann laden Echtzeit und
+   Rückkehr nur die Daten – die Seite zeigt sie beim nächsten Schritt. Blätter liegen außerhalb von #root und bleiben ohnehin. */
+function eingabeOffen(){
+  var root=$("#root");if(!root)return false;
+  return [].some.call(root.querySelectorAll("input,textarea,select"),function(e){
+    if(e.type==="hidden"||e.type==="file")return false;
+    if(e.type==="checkbox"||e.type==="radio")return e.checked!==e.defaultChecked;
+    if(e.tagName==="SELECT"){if(e.multiple)return false;var d=-1;for(var i=0;i<e.options.length;i++)if(e.options[i].defaultSelected){d=i;break;}return e.selectedIndex!==(d<0?0:d);}
+    return e.value!==e.defaultValue;
+  });
+}
 /* Laden mit sauberem Fehlerzustand: nie eine leere Oberfläche statt echter Daten zeigen. */
 async function loadAll(){
   try{await loadHouseholds();await loadFromDB();LOAD_FAILED=false;}
@@ -2659,6 +2698,18 @@ async function saveAbschlagData(cat,betrag,iso){
   if(!isFinite(betrag)||betrag<0)throw new Error("Bitte einen gültigen Betrag eingeben.");
   if(!iso)throw new Error("Bitte ein Datum wählen.");
   if(!tariffForDate(cat,iso))throw new Error("Für dieses Datum gibt es noch keinen Tarif.");
+  /* 7.14.1: ab einem Tag gibt es nur eine Abschlagsänderung. Gibt es den Tag schon (auch doppelt aus früheren Fassungen),
+     wird der Betrag dort angepasst statt eine weitere Zeile anzulegen. */
+  var gleich=(STATE[cat].abschlagChanges||[]).filter(function(a){return a.gueltigAb===iso;});
+  if(gleich.length){
+    for(var i=0;i<gleich.length;i++){
+      if(Math.abs(Number(gleich[i].betrag)-betrag)<0.005)continue;
+      var ru=await sb.from("abschlag_changes").update({betrag:betrag}).eq("id",gleich[i].id).select().single();
+      if(ru.error)throw ru.error;
+      var ix=STATE[cat].abschlagChanges.indexOf(gleich[i]);if(ix>=0)STATE[cat].abschlagChanges[ix]=rowToAbschlag(ru.data);
+    }
+    _histMemo=null;_tgMemo=null;return;
+  }
   var r=await sb.from("abschlag_changes").insert(abschlagToCols(cat,{betrag:betrag,gueltigAb:iso})).select().single();
   if(r.error)throw r.error;
   STATE[cat].abschlagChanges.push(rowToAbschlag(r.data));_histMemo=null;_tgMemo=null;
@@ -2905,7 +2956,7 @@ function screenVertraege(p){
 function contractCard(cat,focus){
   var c=CATS[cat],today=todayISO(),t=tariffForDate(cat,today),past=tariffsAsc(cat).filter(function(x){return (!t||x.id!==t.id)&&x.gueltigAb<=today;}).reverse();
   var fut=tariffsAsc(cat).filter(function(x){return x.gueltigAb>today;});
-  var head='<div class="vch">'+catBadge(cat)+'<div><div class="nm">'+c.label+'</div><div class="mt">'+(t?esc(t.anbieter||"Tarif")+" · seit&nbsp;"+deDate(t.gueltigAb):"Noch kein Tarif")+'</div></div>'+
+  var head='<div class="vch">'+catBadge(cat)+'<div><div class="nm">'+c.label+'</div><div class="mt">'+(t?'<span class="vmt"><span>'+esc(t.anbieter||"Tarif")+'</span><span>seit&nbsp;'+deDate(t.gueltigAb)+'</span></span>':"Noch kein Tarif")+'</div></div>'+
     (t?'<span class="vkn"><button class="ibtn kknopf" type="button" data-a="vt-edit" data-cat="'+cat+'" data-id="'+esc(t.id)+'" aria-label="Tarif bearbeiten" title="Tarif bearbeiten">'+ic("pencil")+'</button>'+
       '<button class="ibtn kknopf" type="button" data-a="vt-menu" data-cat="'+cat+'" aria-label="Weitere Aktionen" title="Weitere Aktionen" aria-haspopup="dialog">'+ic("more")+'</button></span>':"")+'</div>';
   if(!t)return '<section class="card vcard'+(focus?" focus":"")+'" id="vt_'+cat+'">'+head+
@@ -3137,7 +3188,7 @@ function abschlagSheet(cat,err){
     '<button class="btn full" type="submit">Abschlag ändern</button></form>'+
     (list.length?'<div class="sect" style="margin:20px 0 6px"><span>Bisherige Änderungen</span></div>'+list.map(function(a){
       var ask=VT.abDel===String(a.id);
-      return '<div class="dl"><span>ab '+deDate(a.gueltigAb)+'</span><b class="num">'+eur(a.betrag)+'</b>'+
+      return '<div class="dl dlx"><span>ab '+deDate(a.gueltigAb)+'</span><b class="num">'+eur(a.betrag)+'</b>'+
         (ask?'<button class="lnk neg-t" data-a="vt-abdel-yes" data-cat="'+cat+'" data-id="'+esc(a.id)+'">löschen?</button>':'<button class="ibtn" data-a="vt-abdel" data-cat="'+cat+'" data-id="'+esc(a.id)+'" aria-label="Löschen">'+ic("x",16)+'</button>')+'</div>';}).join(""):""));
 }
 function docsSheet(cat){
@@ -3678,9 +3729,22 @@ function mehrHaushalt(){
       '<div class="catpick">'+["strom","wasser","gas"].map(function(c){return '<label class="cpk"><input type="checkbox" data-newcat="'+c+'" checked>'+catBadge(c,true)+CATS[c].label+'</label>';}).join("")+'</div>'+
       '<button class="btn full" type="submit">Anlegen</button></form>'+
     '<form class="card" id="hhJoinForm" novalidate><div class="nm" style="font-weight:var(--fw-title);margin-bottom:10px">Einer Einladung beitreten</div><div class="rowin"><input class="inp" id="hh_code" placeholder="Code" autocomplete="off" autocapitalize="off" aria-label="Einladungscode"><button class="btn" type="submit">Beitreten</button></div></form>'+
-    '<div class="card"><div class="nm" style="font-weight:var(--fw-title);margin-bottom:6px">Haushalt verlassen</div><p class="mut-t" style="font-weight:var(--fw-meta);margin:0 0 12px">Du siehst die Daten von „'+esc(nm)+'“ danach nicht mehr.</p>'+
-      (MH.leaveAsk?'<button class="btn full" style="background:var(--neg);color:#fff" data-a="hh-leave-yes">Wirklich verlassen</button>':'<button class="btn soft full" data-a="hh-leave">Verlassen</button>')+'</div>'+
+    '<div class="card"><div class="nm" style="font-weight:var(--fw-title);margin-bottom:6px">Haushalt verlassen</div>'+hhVerlassenInhalt(nm)+'</div>'+
   '</div>';
+}
+/* 7.14.1: vorher sagen, was passiert. Einziger Haushalt: geht nicht. Einzige Person mit Admin-Rechten neben anderen:
+   erst Rechte weitergeben. Einziges Mitglied: der Haushalt wird mit allen Daten gelöscht (leave_household räumt dann auf). */
+function hhAllein(){return !!currentUser&&MEMBERS.length===1&&MEMBERS[0].user_id===currentUser.id;}
+function hhVerlassenInhalt(nm){
+  function p(t,unten){return '<p class="mut-t" style="font-weight:var(--fw-meta);margin:0'+(unten?" 0 12px":"")+'">'+t+'</p>';}
+  if(HOUSEHOLDS.length<=1)return p("Das ist dein einziger Haushalt. Verlassen geht erst, wenn du einen weiteren angelegt hast oder einem beigetreten bist.");
+  if(IAM_ADMIN&&MEMBERS.length>1&&MEMBERS.filter(function(m){return m.is_admin;}).length<=1)
+    return p("Außer dir hat hier niemand Admin-Rechte. Gib sie zuerst jemand anderem.",true)+'<a class="btn soft full" href="#/mehr?p=mitglieder">'+ic("user",18)+' Mitglieder & Rechte</a>';
+  var allein=hhAllein();
+  return p(allein?"Du bist das einzige Mitglied. Beim Verlassen wird „"+esc(nm)+"“ mit allen Ablesungen, Tarifen, Abrechnungen und Dokumenten endgültig gelöscht."
+      :"Du siehst die Daten von „"+esc(nm)+"“ danach nicht mehr.",true)+
+    (MH.leaveAsk?'<button class="btn full" style="background:var(--neg);color:#fff" data-a="hh-leave-yes">'+(allein?"Wirklich endgültig löschen":"Wirklich verlassen")+'</button>'
+      :'<button class="btn soft full" data-a="hh-leave">'+(allein?"Verlassen und löschen":"Verlassen")+'</button>');
 }
 function mehrVorschlaege(){
   /* 7.13.1: jede Gruppe mit eigenem Symbol (wie Leiste bzw. Hinweiskarten) statt leerer Kästchen */
@@ -3781,7 +3845,10 @@ async function loadGeraete(){
   g.am=Date.now();g.laedt=false;
   if(route().name==="mehr")render();
 }
-window.addEventListener("hashchange",function(){if(MH.ger)MH.ger.am=0;MH.gerAsk=null;MH.gerAlleAsk=false;});
+/* Rückfragen gelten nur auf der Seite, auf der sie gestellt wurden (7.14.1: auch Verlassen, Entfernen, Wiederherstellen,
+   Einblenden – vorher stand beim Wiederkommen schon der rote „Wirklich …“-Knopf da) */
+window.addEventListener("hashchange",function(){if(MH.ger)MH.ger.am=0;MH.gerAsk=null;MH.gerAlleAsk=false;
+  MH.memAsk=null;MH.leaveAsk=false;MH.restoreAsk=null;MH.notifAsk=null;MH.clearAsk=false;});
 /* Aus der Browser-Kennung nur, was man zum Wiedererkennen braucht: Programm · System */
 function geraetName(ua){
   ua=String(ua||"");
@@ -3800,8 +3867,8 @@ function mehrGeraete(){
   var list=rows.map(function(s){
     var ask=MH.gerAsk===s.id;
     return '<div class="memcard"><span class="mi">'+ic(/iPhone|Android|iPad/.test(String(s.geraet||""))?"phone":"globe")+'</span><div style="min-width:0;flex:1">'+
-      '<b class="ell">'+esc(geraetName(s.geraet))+(s.dieses?' <span class="pill mut">Dieses Gerät</span>':"")+'</b>'+
-      '<small>Zuletzt '+esc(deDateTime(s.zuletzt))+' · seit '+esc(deDate(String(s.angelegt||"").slice(0,10)))+'</small>'+
+      '<div class="gname"><b class="ell">'+esc(geraetName(s.geraet))+'</b>'+(s.dieses?'<span class="pill mut">Dieses Gerät</span>':"")+'</div>'+
+      '<small class="mkette"><span class="vmt"><span>Zuletzt '+esc(deDateTime(s.zuletzt))+'</span><span>seit '+esc(deDate(String(s.angelegt||"").slice(0,10)))+'</span></span></small>'+
       (s.dieses?"":'<div class="macts">'+(ask
         ?'<button class="btn sm" style="background:var(--neg);color:#fff" data-a="ger-weg-yes" data-id="'+esc(s.id)+'">Wirklich abmelden</button>'
         :'<button class="btn sm soft" data-a="ger-weg" data-id="'+esc(s.id)+'">Abmelden</button>')+'</div>')+
@@ -3878,11 +3945,14 @@ async function hhJoin(code){
   catch(e){var m=errMsg(e);if(/invalid_or_expired/i.test(m))m="Code ungültig oder abgelaufen.";toast(m,true);}
 }
 async function hhLeave(){
+  var allein=hhAllein();
   try{var r=await sbPub.rpc("leave_household",{p_household_id:activeHousehold});if(r.error)throw r.error;
     uiZuruecksetzen();activeHousehold=null;
     try{await loadHouseholds();await loadFromDB();LOAD_FAILED=false;}catch(e){LOAD_FAILED=true;}
-    go("#/start");toastOk("Haushalt verlassen");}
-  catch(e){var m=errMsg(e);if(/last_household/i.test(m))m="Das ist dein einziger Haushalt – verlassen nicht möglich.";toast(m,true);}
+    go("#/start");toastOk(allein?"Haushalt gelöscht":"Haushalt verlassen");}
+  catch(e){var m=errMsg(e);if(/last_household/i.test(m))m="Das ist dein einziger Haushalt – verlassen nicht möglich.";
+    else if(/last_admin/i.test(m))m="Außer dir hat hier niemand Admin-Rechte – gib sie zuerst jemand anderem.";
+    MH.leaveAsk=false;render();toast(m,true);}
 }
 async function smartSet(g){
   var sc=smartCfg();sc[g]=!sc[g];await saveUserPref({smart:sc});render();
@@ -5070,9 +5140,17 @@ async function appAbmelden(){
 /* ---- Start ---- */
 window.addEventListener("online",function(){netBarSync();if(currentUser&&LOAD_FAILED)retryLoad();else if(currentUser)flushQueue();});
 window.addEventListener("offline",netBarSync);
+var VERSTECKT_SEIT=0;
 document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState!=="visible")return;
+  if(document.visibilityState!=="visible"){VERSTECKT_SEIT=Date.now();return;}
+  var pause=VERSTECKT_SEIT?Date.now()-VERSTECKT_SEIT:0;VERSTECKT_SEIT=0;
   if(currentUser&&LOAD_FAILED)retryLoad();
+  /* 7.14.1: nach mehr als einer Minute im Hintergrund frisch laden – dort schläft die Echtzeit-Verbindung und
+     verpasst Ablesungen anderer; sonst droht ein zweiter Stand für denselben Monat. Offline Gespeichertes zuerst übertragen. */
+  else if(currentUser&&activeHousehold&&pause>60000&&!isOffline()&&!_flushing){
+    if(loadQueue().length)flushQueue();
+    else loadFromDB().then(function(){if(!eingabeOffen())render();}).catch(function(){});
+  }
   if(Date.now()-UPD.last>30*60*1000)updCheck(false);
 });
 if(location.protocol.indexOf("http")===0){setTimeout(function(){updCheck(false);},4000);setInterval(function(){updCheck(false);},6*60*60*1000);}
