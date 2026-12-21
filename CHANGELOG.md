@@ -3,6 +3,24 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.14.2 – 21.12.2026
+
+**Befunde aus dem gemeinsamen Systemcheck mit All-Home.**
+- Haushalt verlassen als einziges Mitglied: Die Dateien des Haushalts werden jetzt mitgelöscht. Vorher entfernte die
+  Datenbank nur die Einträge, die Dateien selbst blieben unsichtbar im Speicher liegen. Gelöscht wird wie in All-Home
+  bei „Haus löschen“: erst die Dateien beider Apps (All-Home-Dokumente samt weiteren Seiten, AllTrack-Dokumente), dann
+  der Haushalt. Scheitert unterwegs etwas, bleibt der Haushalt bestehen und das Formular samt Eingabe stehen.
+- Zum Bestätigen tippt man den Namen des Haushalts ein, wie in All-Home. Der Hinweis nennt jetzt auch, was in All-Home
+  mit verschwindet (Verträge, Dokumente, Gesundheitsdaten).
+- Vor dem Verlassen schaut AllTrack frisch nach, wer noch im Haushalt ist. Ist inzwischen jemand dazugekommen, wird
+  nichts gelöscht. Sind die anderen inzwischen gegangen, verlässt man nicht still, sondern bekommt den Löschweg angezeigt.
+- Darstellung:
+  - Eingabe- und Auswahlfelder sowie das Zählerstand-Feld haben einen kräftigeren Rand (mindestens 3:1 gegen Karte
+    und Seitengrund, hell wie dunkel). Neue gemeinsame Farbe `--line-3`, wie in All-Home.
+  - Platzhaltertexte in den Feldern sind besser lesbar, vor allem im Dunkelmodus.
+  - Rote Knöpfe („Wirklich …“) und Fehlermeldungen: Im Dunkelmodus steht die Schrift jetzt dunkel auf dem hellen Rot
+    (vorher Weiß mit nur 2,5:1, jetzt 7,4:1).
+
 ## 7.14.1 – 21.12.2026
 
 **Korrekturen aus der Gesamtprüfung.**

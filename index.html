@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-Jc8nq6VJRreIQ4rjkDNJJSR9vSmO2yNIsCx6FJi5iTE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-rw8QxjPfzXVWkF70ddkEc/Cy7yVYufTmbN5J6ZOFKZQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -36,7 +36,7 @@ if(window.top!==window.self){try{window.top.location.replace(window.location.hre
    Apps zugleich. Abgleich: DokumentenButler/werkzeug/design-abgleich.js */
 :root{
   --bg:#f7f4ef;--surface:#ffffff;--surface-2:#f2eee7;--surface-3:#e9e3d9;
-  --line:#e7e0d5;--line-2:#d9d0c2;
+  --line:#e7e0d5;--line-2:#d9d0c2;--line-3:#898074;
   --text:#231f1a;--muted:#6a6156;--muted-2:#a39a8d;
   --ink:#231f1a;--ink-fg:#fffaf2;
   --pos:#147a4a;--pos-bg:#e3f5ec;--neg:#b8352b;--neg-bg:#fde8e5;--warn:#965800;--warn-bg:#fff1d6;--info:#2f5cbb;--info-bg:#e6eefc;
@@ -55,7 +55,7 @@ if(window.top!==window.self){try{window.top.location.replace(window.location.hre
 }
 html.dark{
   --bg:#15130f;--surface:#1f1c17;--surface-2:#28241e;--surface-3:#332e27;
-  --line:#353029;--line-2:#453f36;
+  --line:#353029;--line-2:#453f36;--line-3:#7a7267;
   --text:#f4efe7;--muted:#a89e90;--muted-2:#7e7569;
   --ink:#f4efe7;--ink-fg:#15130f;
   --pos:#45d28f;--pos-bg:rgba(69,210,143,.13);--neg:#ff7d70;--neg-bg:rgba(255,125,112,.13);--warn:#ffb547;--warn-bg:rgba(255,181,71,.13);--info:#86a8ff;--info-bg:rgba(134,168,255,.13);
@@ -252,7 +252,9 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 /* Toast */
 #toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 18px + var(--unten));transform:translate(-50%,20px);z-index:90;width:max-content;max-width:calc(100% - 28px);background:var(--ink);color:var(--ink-fg);padding:12px 16px;border-radius:16px;font-weight:var(--fw-label);box-shadow:var(--sh-3);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease);display:flex;align-items:center;gap:12px}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#toast.err{background:var(--neg);color:#fff}
+/* 7.14.2: Schrift auf --neg in --ink-fg (auch bei den roten „Wirklich …“-Knöpfen): im Dunkelmodus ist --neg hell,
+   Weiß erreichte dort nur 2,5:1, --ink-fg erreicht hell 5,6:1 und dunkel 7,4:1 */
+#toast.err{background:var(--neg);color:var(--ink-fg)}
 /* bei offenem Fenster oben, damit keine Knoepfe verdeckt werden */
 #toast.top{bottom:auto;top:calc(14px + var(--oben));transform:translate(-50%,-20px)}
 #toast.top.on{transform:translate(-50%,0)}
@@ -278,8 +280,12 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .authc p{color:var(--muted);margin:0 0 22px}
 .fld{display:block;margin-bottom:12px}
 .fld span{display:block;font-weight:var(--fw-label);font-size:var(--fs2);margin:0 0 6px 4px}
-.inp{width:100%;min-height:52px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--surface);outline:none;transition:border-color .15s,box-shadow .15s}
+/* 7.14.2: Feldrand --line-3 erreicht mindestens 3:1 gegen Karte und Seitengrund (wie All-Home 1.34.0) */
+.inp{width:100%;min-height:52px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line-3);background:var(--surface);outline:none;transition:border-color .15s,box-shadow .15s}
+/* Platzhalter: --muted statt Browser-Vorgabe (die im Dunkelmodus nur etwa 3,7:1 erreicht) */
+::placeholder{color:var(--muted);opacity:1}
 .inp:focus{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 10%,transparent)}
+.inp[aria-invalid="true"]{border-color:var(--neg);box-shadow:0 0 0 3px var(--neg-bg)}
 .amsg{min-height:22px;margin:10px 4px;font-weight:var(--fw-label);font-size:var(--fs3)}
 .amsg.err{color:var(--neg)}.amsg.ok{color:var(--pos)}
 .arow{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
@@ -295,7 +301,7 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .mmeta{color:var(--muted);font-weight:var(--fw-meta);font-size:var(--fs2)}
 .mrow{display:flex;gap:10px;align-items:stretch;margin-top:18px}
 .minp{flex:1;position:relative;display:block;min-width:0}
-.minp input{width:100%;height:78px;border-radius:22px;border:2px solid var(--line-2);background:var(--surface);font-size:2.2rem;font-weight:var(--fw-strong);padding:0 64px 0 20px;font-variant-numeric:tabular-nums;outline:none;transition:border-color .15s,box-shadow .15s}
+.minp input{width:100%;height:78px;border-radius:22px;border:2px solid var(--line-3);background:var(--surface);font-size:2.2rem;font-weight:var(--fw-strong);padding:0 64px 0 20px;font-variant-numeric:tabular-nums;outline:none;transition:border-color .15s,box-shadow .15s}
 .minp input:focus{border-color:var(--ink);box-shadow:0 0 0 5px color-mix(in srgb,var(--ink) 9%,transparent)}
 .minp .u{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-weight:var(--fw-title);color:var(--muted);pointer-events:none}
 .camb{width:78px;flex:none;border-radius:22px;background:var(--surface-2);display:grid;place-items:center;position:relative;color:var(--text)}
@@ -346,7 +352,7 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .seg.wide{display:flex}.seg.wide button{flex:1}
 /* Linien und Zahlen im Diagramm fangen keine Tipps ab – die Spalte darunter wählt den Monat */
 .chart polyline,.chart text,.chart line{pointer-events:none}
-.sel{min-height:var(--tap);border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);padding:0 12px;font-weight:var(--fw-label)}
+.sel{min-height:var(--tap);border-radius:999px;border:1.5px solid var(--line-3);background:var(--surface);padding:0 12px;font-weight:var(--fw-label)}
 .chart{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs2);font-weight:var(--fw-meta);color:var(--muted);margin:4px 2px 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -657,7 +663,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.14.1";
+var APP_VERSION="7.14.2";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -2580,7 +2586,7 @@ function rowDetail(cat,id){
   var ask=VL.delAsk===String(id);
   openSheet('<div class="mhead" style="margin-bottom:14px">'+catBadge(cat)+'<div><h3 style="margin:0">'+title+'</h3><div class="mmeta">'+c.label+'</div></div></div>'+lines.join("")+
     '<div class="factions"><button class="btn full" data-a="vl-edit" data-cat="'+cat+'" data-id="'+esc(id)+'">'+ic("pencil",18)+' Bearbeiten</button>'+
-    (ask?'<button class="btn full" style="background:var(--neg);color:#fff" data-a="vl-del-yes" data-cat="'+cat+'" data-id="'+esc(id)+'">Wirklich löschen</button>'
+    (ask?'<button class="btn full" style="background:var(--neg);color:var(--ink-fg)" data-a="vl-del-yes" data-cat="'+cat+'" data-id="'+esc(id)+'">Wirklich löschen</button>'
         :'<button class="btn soft full" data-a="vl-del" data-cat="'+cat+'" data-id="'+esc(id)+'">'+ic("x",18)+' Löschen</button>')+'</div>');
 }
 function editSheet(cat,id){
@@ -3171,7 +3177,7 @@ function tariffSheet(cat,id){
   var ask=VT.tDel===String(t.id);
   openSheet('<h3>'+esc(t.anbieter||"Tarif")+'</h3>'+L.join("")+
     '<div class="factions"><button class="btn full" data-a="vt-edit" data-cat="'+cat+'" data-id="'+esc(t.id)+'">'+ic("pencil",18)+' Bearbeiten</button>'+
-    (ask?'<button class="btn full" style="background:var(--neg);color:#fff" data-a="vt-tdel-yes" data-cat="'+cat+'" data-id="'+esc(t.id)+'">Wirklich löschen – Monate werden neu berechnet</button>'
+    (ask?'<button class="btn full" style="background:var(--neg);color:var(--ink-fg)" data-a="vt-tdel-yes" data-cat="'+cat+'" data-id="'+esc(t.id)+'">Wirklich löschen – Monate werden neu berechnet</button>'
         :'<button class="btn soft full" data-a="vt-tdel" data-cat="'+cat+'" data-id="'+esc(t.id)+'">'+ic("x",18)+' Tarif löschen</button>')+'</div>');
 }
 function abschlagSheet(cat,err){
@@ -3531,7 +3537,7 @@ function abrReport(cat){
   var hint=v.hinweise?'<details class="more"><summary>Hinweise der KI</summary><p class="abrki">'+esc(v.hinweise)+'</p></details>':"";
   var form=saved?"":abrEditForm(cat,v);
   var acts=saved
-    ?'<div class="factions">'+(ABR.delAsk?'<button class="btn full" style="background:var(--neg);color:#fff" data-a="abr-del-yes">Wirklich löschen – Saldo läuft wieder durch</button>':'<button class="btn soft full" data-a="abr-del">Abrechnung löschen</button>')+'</div>'
+    ?'<div class="factions">'+(ABR.delAsk?'<button class="btn full" style="background:var(--neg);color:var(--ink-fg)" data-a="abr-del-yes">Wirklich löschen – Saldo läuft wieder durch</button>':'<button class="btn soft full" data-a="abr-del">Abrechnung löschen</button>')+'</div>'
     :(ABR.done?'<div class="factions"><a class="btn lg full" href="#/vertraege?cat='+cat+'">Fertig</a></div>'
       :'<div class="factions"><button class="btn lg full" data-a="abr-save"'+(v.bis?"":" disabled")+'>'+ic("check",20)+' Abrechnung übernehmen</button><button class="btn soft full" data-a="abr-reset">Verwerfen</button></div>'+
        (v.bis?"":'<p class="mut-t" style="font-weight:var(--fw-meta);text-align:center">Zum Übernehmen fehlt das Ende des Zeitraums.</p>'));
@@ -3697,7 +3703,7 @@ function mehrMitglieder(){
       acts='<div class="macts">'+(m.is_admin
         ?'<button class="btn sm soft" data-a="mem-admin" data-id="'+esc(m.user_id)+'" data-v="0"'+(admins<=1?" disabled":"")+'>Admin entziehen</button>'
         :'<button class="btn sm soft" data-a="mem-admin" data-id="'+esc(m.user_id)+'" data-v="1">Zum Admin machen</button>')+
-        (ask?'<button class="btn sm" style="background:var(--neg);color:#fff" data-a="mem-remove-yes" data-id="'+esc(m.user_id)+'">Wirklich entfernen</button>'
+        (ask?'<button class="btn sm" style="background:var(--neg);color:var(--ink-fg)" data-a="mem-remove-yes" data-id="'+esc(m.user_id)+'">Wirklich entfernen</button>'
             :'<button class="btn sm soft" data-a="mem-remove" data-id="'+esc(m.user_id)+'">Entfernen</button>')+'</div>';
     }
     return '<div class="memcard"><span class="mi">'+ic(m.is_admin?"sparkles":"user")+'</span><div style="min-width:0;flex:1"><b class="ell">'+esc(m.email||"—")+'</b>'+
@@ -3733,18 +3739,26 @@ function mehrHaushalt(){
   '</div>';
 }
 /* 7.14.1: vorher sagen, was passiert. Einziger Haushalt: geht nicht. Einzige Person mit Admin-Rechten neben anderen:
-   erst Rechte weitergeben. Einziges Mitglied: der Haushalt wird mit allen Daten gelöscht (leave_household räumt dann auf). */
+   erst Rechte weitergeben. Einziges Mitglied: der Haushalt wird mit allen Daten gelöscht (leave_household räumt dann auf).
+   7.14.2: Das trifft auch alles, was All-Home zu diesem Haushalt hat – deshalb wie dort bei „Haus löschen“ den Namen
+   eintippen lassen. */
 function hhAllein(){return !!currentUser&&MEMBERS.length===1&&MEMBERS[0].user_id===currentUser.id;}
 function hhVerlassenInhalt(nm){
   function p(t,unten){return '<p class="mut-t" style="font-weight:var(--fw-meta);margin:0'+(unten?" 0 12px":"")+'">'+t+'</p>';}
   if(HOUSEHOLDS.length<=1)return p("Das ist dein einziger Haushalt. Verlassen geht erst, wenn du einen weiteren angelegt hast oder einem beigetreten bist.");
   if(IAM_ADMIN&&MEMBERS.length>1&&MEMBERS.filter(function(m){return m.is_admin;}).length<=1)
     return p("Außer dir hat hier niemand Admin-Rechte. Gib sie zuerst jemand anderem.",true)+'<a class="btn soft full" href="#/mehr?p=mitglieder">'+ic("user",18)+' Mitglieder & Rechte</a>';
-  var allein=hhAllein();
-  return p(allein?"Du bist das einzige Mitglied. Beim Verlassen wird „"+esc(nm)+"“ mit allen Ablesungen, Tarifen, Abrechnungen und Dokumenten endgültig gelöscht."
-      :"Du siehst die Daten von „"+esc(nm)+"“ danach nicht mehr.",true)+
-    (MH.leaveAsk?'<button class="btn full" style="background:var(--neg);color:#fff" data-a="hh-leave-yes">'+(allein?"Wirklich endgültig löschen":"Wirklich verlassen")+'</button>'
-      :'<button class="btn soft full" data-a="hh-leave">'+(allein?"Verlassen und löschen":"Verlassen")+'</button>');
+  if(hhAllein()){
+    var warn=p("Du bist das einzige Mitglied. Beim Verlassen wird „"+esc(nm)+"“ endgültig gelöscht: in AllTrack alle Ablesungen, Tarife, Abrechnungen und Dokumente, in All-Home alle Verträge, Dokumente und Gesundheitsdaten.",true);
+    if(!MH.leaveAsk)return warn+'<button class="btn soft full" data-a="hh-leave">Verlassen und löschen</button>';
+    return warn+'<form id="hhLeaveForm" novalidate><label class="fld"><span>Zum Bestätigen „'+esc(nm)+'“ eintippen</span>'+
+      '<input class="inp" id="hh_bestaetigen" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'+
+      '<div class="factions"><button class="btn full" style="background:var(--neg);color:var(--ink-fg)" type="submit">Endgültig löschen</button>'+
+      '<button class="btn soft full" type="button" data-a="hh-leave-no">Abbrechen</button></div></form>';
+  }
+  return p("Du siehst die Daten von „"+esc(nm)+"“ danach nicht mehr.",true)+
+    (MH.leaveAsk?'<button class="btn full" style="background:var(--neg);color:var(--ink-fg)" data-a="hh-leave-yes">Wirklich verlassen</button>'
+      :'<button class="btn soft full" data-a="hh-leave">Verlassen</button>');
 }
 function mehrVorschlaege(){
   /* 7.13.1: jede Gruppe mit eigenem Symbol (wie Leiste bzw. Hinweiskarten) statt leerer Kästchen */
@@ -3870,14 +3884,14 @@ function mehrGeraete(){
       '<div class="gname"><b class="ell">'+esc(geraetName(s.geraet))+'</b>'+(s.dieses?'<span class="pill mut">Dieses Gerät</span>':"")+'</div>'+
       '<small class="mkette"><span class="vmt"><span>Zuletzt '+esc(deDateTime(s.zuletzt))+'</span><span>seit '+esc(deDate(String(s.angelegt||"").slice(0,10)))+'</span></span></small>'+
       (s.dieses?"":'<div class="macts">'+(ask
-        ?'<button class="btn sm" style="background:var(--neg);color:#fff" data-a="ger-weg-yes" data-id="'+esc(s.id)+'">Wirklich abmelden</button>'
+        ?'<button class="btn sm" style="background:var(--neg);color:var(--ink-fg)" data-a="ger-weg-yes" data-id="'+esc(s.id)+'">Wirklich abmelden</button>'
         :'<button class="btn sm soft" data-a="ger-weg" data-id="'+esc(s.id)+'">Abmelden</button>')+'</div>')+
     '</div></div>';
   }).join("");
   return kopf+(MH.ger.err?'<div class="note" style="margin-bottom:12px"><span class="ni">'+ic("alert")+'</span><div>Konnte nicht geladen werden: '+esc(MH.ger.err)+'</div></div>':"")+
     '<div class="mlist">'+list+'</div>'+
     (andere>1?(MH.gerAlleAsk
-      ?'<button class="btn full" style="margin-top:12px;background:var(--neg);color:#fff" data-a="ger-alle-yes">Wirklich '+andere+' Geräte abmelden</button>'
+      ?'<button class="btn full" style="margin-top:12px;background:var(--neg);color:var(--ink-fg)" data-a="ger-alle-yes">Wirklich '+andere+' Geräte abmelden</button>'
       :'<button class="btn soft full" style="margin-top:12px" data-a="ger-alle">'+ic("logout",18)+' Alle anderen abmelden</button>'):"");
 }
 async function geraetAbmelden(id){
@@ -3944,14 +3958,51 @@ async function hhJoin(code){
   try{var r=await sbPub.rpc("redeem_invite",{p_code:code});if(r.error)throw r.error;try{await loadHouseholds();}catch(e){}await switchHousehold(r.data);go("#/start");toastOk("Beigetreten – ihr teilt euch jetzt die Daten.");}
   catch(e){var m=errMsg(e);if(/invalid_or_expired/i.test(m))m="Code ungültig oder abgelaufen.";toast(m,true);}
 }
+/* 7.14.2: Geht das letzte Mitglied, löscht leave_household den Haushalt samt den Zeilen beider Apps
+   (_haushalt_daten_loeschen) – die Dateien im Speicher aber nicht. Darum wie All-Home „Haus löschen“: frisch nachsehen,
+   die Dateien beider Apps entfernen (das dürfen nur Mitglieder, also vorher), erst dann verlassen.
+   sbPub ist nur der Datenbank-Teil – Dateien immer über sb.storage. */
+async function hhDateienEntfernen(client,bucket,hid,mitSeiten){
+  var r=await client.from("documents").select(mitSeiten?"storage_path,weitere_seiten":"storage_path").eq("household_id",hid);
+  if(r.error)throw r.error;
+  var pfade=[];(r.data||[]).forEach(function(d){pfade.push(d.storage_path);(d.weitere_seiten||[]).forEach(function(x){pfade.push(x);});});
+  pfade=pfade.filter(Boolean);
+  for(var i=0;i<pfade.length;i+=100){var x=await sb.storage.from(bucket).remove(pfade.slice(i,i+100));if(x&&x.error)throw x.error;}
+  return pfade.length;
+}
 async function hhLeave(){
-  var allein=hhAllein();
-  try{var r=await sbPub.rpc("leave_household",{p_household_id:activeHousehold});if(r.error)throw r.error;
+  var hid=activeHousehold,allein=hhAllein(),knopf=null,knopfText="";
+  if(allein){
+    var f=$("#hh_bestaetigen");
+    if(!f||f.value.trim()!==(activeHouseholdName()||"").trim()){toast("Der Name stimmt nicht überein.",true);if(f){f.setAttribute("aria-invalid","true");f.focus();}return;}
+    f.removeAttribute("aria-invalid");
+    knopf=document.querySelector('#hhLeaveForm button[type="submit"]');if(knopf){knopfText=knopf.textContent;knopf.textContent="Wird gelöscht …";}
+  }
+  try{
+    /* Frisch nachsehen: Auf einem anderen Gerät kann inzwischen jemand beigetreten oder gegangen sein */
+    var mi=await sbPub.rpc("household_members_info",{p_household_id:hid});if(mi.error)throw mi.error;
+    var liste=Array.isArray(mi.data)?mi.data:[];
+    if(!liste.some(function(m){return m.user_id===currentUser.id;}))throw new Error("not a member");
+    var andere=liste.some(function(m){return m.user_id!==currentUser.id;});
+    if(allein&&andere||!allein&&!andere){
+      MEMBERS=liste;IAM_ADMIN=liste.some(function(m){return m.user_id===currentUser.id&&m.is_admin;});MH.leaveAsk=false;render();
+      toast(andere?"Inzwischen ist jemand dazugekommen – es wurde nichts gelöscht.":"Inzwischen bist du das einzige Mitglied – Verlassen löscht jetzt den Haushalt.",true);return;
+    }
+    if(allein){
+      await fetchHouseholds(true);if(HOUSEHOLDS.length<=1)throw new Error("last_household");
+      await hhDateienEntfernen(sb.schema("butler"),"butler-documents",hid,true);   /* All-Home, mit weiteren Seiten */
+      await hhDateienEntfernen(sbPub,"documents",hid);                             /* AllTrack */
+    }
+    var r=await sbPub.rpc("leave_household",{p_household_id:hid});if(r.error)throw r.error;
     uiZuruecksetzen();activeHousehold=null;
     try{await loadHouseholds();await loadFromDB();LOAD_FAILED=false;}catch(e){LOAD_FAILED=true;}
     go("#/start");toastOk(allein?"Haushalt gelöscht":"Haushalt verlassen");}
-  catch(e){var m=errMsg(e);if(/last_household/i.test(m))m="Das ist dein einziger Haushalt – verlassen nicht möglich.";
+  catch(e){var m=errMsg(e),fest=/last_household|last_admin|not.a.member/i.test(m);
+    if(/last_household/i.test(m))m="Das ist dein einziger Haushalt – verlassen nicht möglich.";
     else if(/last_admin/i.test(m))m="Außer dir hat hier niemand Admin-Rechte – gib sie zuerst jemand anderem.";
+    else if(/not.a.member/i.test(m))m="Du bist nicht mehr Mitglied dieses Haushalts.";
+    /* Netz- oder Speicherfehler: Formular samt Eingabe bleibt stehen, noch einmal tippen genügt */
+    if(allein&&!fest){if(knopf)knopf.textContent=knopfText;toast("Löschen fehlgeschlagen: "+m,true);return;}
     MH.leaveAsk=false;render();toast(m,true);}
 }
 async function smartSet(g){
@@ -4250,7 +4301,8 @@ function onActionRun(e,b){
   else if(a==="inv-new"){return inviteNew();}
   else if(a==="inv-copy"){copyText(MH.invite);}
   else if(a==="cat-toggle"){return catToggle(b.getAttribute("data-cat"));}
-  else if(a==="hh-leave"){MH.leaveAsk=true;render();}
+  else if(a==="hh-leave"){MH.leaveAsk=true;render();var hf=$("#hh_bestaetigen");if(hf)hf.focus();}
+  else if(a==="hh-leave-no"){MH.leaveAsk=false;render();}
   else if(a==="hh-leave-yes"){return hhLeave();}
   else if(a==="smart"){return smartSet(b.getAttribute("data-g"));}
   else if(a==="notif-del"){MH.notifAsk=b.getAttribute("data-id");render();}
@@ -4401,7 +4453,7 @@ async function doAuth(mode){
   }
 }
 document.addEventListener("click",function(e){if(!sheetEl||!sheetEl.contains(e.target))onAction(e);});
-var EINMAL_F={editForm:1,hhRenameForm:1,hhNewForm:1,hhJoinForm:1,abForm:1,convForm:1,appZeitForm:1};
+var EINMAL_F={editForm:1,hhRenameForm:1,hhNewForm:1,hhJoinForm:1,hhLeaveForm:1,abForm:1,convForm:1,appZeitForm:1};
 document.addEventListener("submit",function(e){
   if(EINMAL_F[e.target.id]&&!e.__einmal){e.preventDefault();var fm=e.target;e.__einmal=true;einmal(fm.id,fm,function(){return onSubmitRun(e);});return;}
   return onSubmitRun(e);
@@ -4412,6 +4464,7 @@ function onSubmitRun(e){
   else if(e.target.id==="hhRenameForm"){e.preventDefault();return hhRename(($("#hh_name")||{}).value);}
   else if(e.target.id==="hhNewForm"){e.preventDefault();return hhCreate(($("#hh_new")||{}).value,[].slice.call(document.querySelectorAll("[data-newcat]")).filter(function(x){return x.checked;}).map(function(x){return x.getAttribute("data-newcat");}));}
   else if(e.target.id==="hhJoinForm"){e.preventDefault();return hhJoin(($("#hh_code")||{}).value);}
+  else if(e.target.id==="hhLeaveForm"){e.preventDefault();return hhLeave();}
   else if(e.target.id==="tariffForm"){e.preventDefault();submitTariffForm();}
   else if(e.target.id==="abForm"){e.preventDefault();return (async function(){var cat=VT.abCat;var bt=parseNum(($("#ab_betrag")||{}).value),iso=($("#ab_gueltig")||{}).value;
     try{await saveAbschlagData(cat,bt,iso);closeSheet();render();toastOk("Abschlag ab "+deDate(iso)+": "+eur(bt));}catch(x){abschlagSheet(cat,errMsg(x));}})();}
