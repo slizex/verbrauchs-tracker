@@ -3,6 +3,20 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.14.4 – 22.12.2026
+
+**Preis und Abschlag gelten für den Abrechnungsmonat, nicht mehr für den Ablesetag.**
+- Eine Ablesung bis zum 15. zählt zum Vormonat. Den Tarif suchte die App bisher trotzdem nach dem Ablesetag: Der Dezember,
+  am 1. Januar abgelesen, wäre mit dem Preis und dem Abschlag vom Januar gerechnet worden. Jetzt gilt der Tarif des Monats,
+  zu dem der Verbrauch gehört.
+- Das betrifft Verlauf, Saldo, Vorschau beim Ablesen, geschätzte Monate, Prognose, Jahresabrechnung und Export, für Strom,
+  Wasser und Gas. Bei einem Anbieterwechsel zum 1. bleibt der letzte Monat damit beim alten Anbieter.
+- Gibt es für den Vormonat noch keinen Tarif (Tarif und erste Ablesung am selben Tag angelegt), gilt wie bisher der vom
+  Ablesetag.
+- Importierte Tarife hatten als Beginn die erste Ablesung statt des echten Monats. Bei ihnen rückt der Beginn einen Monat
+  vor, damit alle bisherigen Monate gleich bleiben.
+- *Mehr → Rechenweg und Version* nennt die Regel.
+
 ## 7.14.3 – 21.12.2026
 
 **Rundungen auf Stufen gebündelt, wie in All-Home 1.35.0.**

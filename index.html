@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-B1MP6zT8PDx78WqqMx7+6ZIW9zkYuvjtSR7CsreM8Eo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-jy0qX7PsPEl+SosRQKqo6NH1e1Pe0pOKqGCgSmrwAhk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -663,7 +663,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.14.3";
+var APP_VERSION="7.14.4";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -859,13 +859,18 @@ function abschlagForDate(cat,iso){
   ev.sort(function(a,b){if(a.date!==b.date)return a.date<b.date?1:-1;if(a.rank!==b.rank)return a.rank<b.rank?1:-1;return a.ord<b.ord?1:-1;});
   return ev[0].betrag;
 }
+/* 7.14.4: Preis und Abschlag gelten für den Abrechnungsmonat, nicht für den Ablesetag. Ein Stand bis zum 15. gehört zum
+   Vormonat, also gilt auch dessen Tarif – sonst würde der Dezember, am 1. Januar abgelesen, zum Januar-Preis gerechnet.
+   Gab es davor noch keinen Tarif (Tarif und erste Ablesung am selben Tag angelegt), gilt der vom Ablesetag. */
+function tarifFuerMonat(cat,iso){return tariffForDate(cat,billISO(iso))||tariffForDate(cat,iso);}
+function abschlagFuerMonat(cat,iso){var b=abschlagForDate(cat,billISO(iso));return b==null?abschlagForDate(cat,iso):b;}
 function compute(cat,iso,z,sw){
   if(CATS[cat].gas)return computeGas(cat,iso,z,sw);
-  var tariff=tariffForDate(cat,iso),prev=prevReading(cat,iso);
+  var tariff=tarifFuerMonat(cat,iso),prev=prevReading(cat,iso);
   var hasStart=(sw!=null&&isFinite(sw));
   var basis=hasStart?sw:(prev?prev.zaehlerstand:null);
   var r={tariff:tariff,prev:prev,baseline:(basis==null),verbrauch:null,grundkosten:null,verbrauchskosten:null,gesamtkosten:null,abschlag:null,differenz:null};
-  if(tariff){r.grundkosten=tariff.grundpreisJahr/12;r.abschlag=abschlagForDate(cat,iso);}
+  if(tariff){r.grundkosten=tariff.grundpreisJahr/12;r.abschlag=abschlagFuerMonat(cat,iso);}
   if(basis!=null&&isFinite(z)){
     r.verbrauch=z-basis;
     if(tariff){r.verbrauchskosten=CATS[cat].verbrauchskosten(tariff,r.verbrauch);r.gesamtkosten=r.grundkosten+r.verbrauchskosten;r.differenz=r.abschlag-r.gesamtkosten;}
@@ -874,9 +879,9 @@ function compute(cat,iso,z,sw){
 }
 function calcRow(cat,datum,meter,verbrauch,prevRef,opts){
   opts=opts||{};
-  var tariff=tariffForDate(cat,datum);
+  var tariff=tarifFuerMonat(cat,datum);
   var row={reading:opts.reading||{datum:datum,zaehlerstand:meter,_synthetic:true},prev:prevRef,tariff:tariff,baseline:false,meterChange:!!opts.meterChange,estimated:!!opts.estimated,synthetic:!!opts.synthetic,gapMonths:opts.gapMonths||0,verbrauch:verbrauch};
-  if(tariff){row.grundkosten=tariff.grundpreisJahr/12;row.verbrauchskosten=CATS[cat].verbrauchskosten(tariff,verbrauch);row.gesamtkosten=row.grundkosten+row.verbrauchskosten;row.abschlag=abschlagForDate(cat,datum);row.differenz=row.abschlag-row.gesamtkosten;}
+  if(tariff){row.grundkosten=tariff.grundpreisJahr/12;row.verbrauchskosten=CATS[cat].verbrauchskosten(tariff,verbrauch);row.gesamtkosten=row.grundkosten+row.verbrauchskosten;row.abschlag=abschlagFuerMonat(cat,datum);row.differenz=row.abschlag-row.gesamtkosten;}
   return row;
 }
 function history(cat){
@@ -893,7 +898,7 @@ function historyStd(cat,rs){
     var r=rs[i],prev=i>0?rs[i-1]:null;
     var hasStart=(r.startwert!=null&&isFinite(r.startwert));
     var basis=hasStart?r.startwert:(prev?prev.zaehlerstand:null);
-    if(basis==null){out.push({reading:r,prev:prev,tariff:tariffForDate(cat,r.datum),baseline:true,meterChange:hasStart});continue;}
+    if(basis==null){out.push({reading:r,prev:prev,tariff:tarifFuerMonat(cat,r.datum),baseline:true,meterChange:hasStart});continue;}
     var n=prev?(billIndex(r.datum)-billIndex(prev.datum)):1;
     if(n>=2){
       var total=r.zaehlerstand-basis,baseIdx=billIndex(prev.datum),prevRef=prev;
@@ -908,9 +913,9 @@ function historyStd(cat,rs){
 }
 function calcGasRow(datum,z,kwh,verbrauch,opts){
   opts=opts||{};
-  var tariff=tariffForDate("gas",datum);
+  var tariff=tarifFuerMonat("gas",datum);
   var row={reading:opts.reading||{datum:datum,zaehlerstand:z,_synthetic:true},prev:null,tariff:tariff,baseline:false,kwh:kwh,verbrauch:verbrauch,meterChange:!!opts.meterChange,estimated:!!opts.estimated,synthetic:!!opts.synthetic,gapMonths:opts.gapMonths||0};
-  if(tariff){row.grundkosten=tariff.grundpreisJahr/12;row.verbrauchskosten=verbrauch*tariff.arbeitspreis;row.gesamtkosten=row.grundkosten+row.verbrauchskosten;row.abschlag=abschlagForDate("gas",datum);row.differenz=row.abschlag-row.gesamtkosten;}
+  if(tariff){row.grundkosten=tariff.grundpreisJahr/12;row.verbrauchskosten=verbrauch*tariff.arbeitspreis;row.gesamtkosten=row.grundkosten+row.verbrauchskosten;row.abschlag=abschlagFuerMonat("gas",datum);row.differenz=row.abschlag-row.gesamtkosten;}
   return row;
 }
 function historyGas(rs){
@@ -922,7 +927,7 @@ function historyGas(rs){
     if(r.zaehlerstandKwh!=null&&isFinite(r.zaehlerstandKwh))kwh=r.zaehlerstandKwh;
     else if(prev==null)kwh=r.zaehlerstand*F;
     else kwh=prevKwh+(r.zaehlerstand-(hasStart?r.startwert:prevZ))*F;
-    if(prev==null){out.push({reading:r,prev:null,tariff:tariffForDate("gas",r.datum),baseline:true,kwh:kwh,meterChange:hasStart});prevKwh=kwh;prevZ=r.zaehlerstand;continue;}
+    if(prev==null){out.push({reading:r,prev:null,tariff:tarifFuerMonat("gas",r.datum),baseline:true,kwh:kwh,meterChange:hasStart});prevKwh=kwh;prevZ=r.zaehlerstand;continue;}
     var n=billIndex(r.datum)-billIndex(prev.datum);
     if(n>=2){
       var totalK=kwh-prevKwh,totalZ=r.zaehlerstand-prevZ,baseIdx=billIndex(prev.datum),baseKwh=prevKwh,baseZ=prevZ;
@@ -937,10 +942,10 @@ function historyGas(rs){
   return out;
 }
 function computeGas(cat,iso,z,sw){
-  var tariff=tariffForDate(cat,iso),prev=prevReading(cat,iso),F=gasFactor();
+  var tariff=tarifFuerMonat(cat,iso),prev=prevReading(cat,iso),F=gasFactor();
   var hasStart=(sw!=null&&isFinite(sw));
   var r={tariff:tariff,prev:prev,baseline:(prev==null),verbrauch:null,grundkosten:null,verbrauchskosten:null,gesamtkosten:null,abschlag:null,differenz:null,kwh:null};
-  if(tariff){r.grundkosten=tariff.grundpreisJahr/12;r.abschlag=abschlagForDate(cat,iso);}
+  if(tariff){r.grundkosten=tariff.grundpreisJahr/12;r.abschlag=abschlagFuerMonat(cat,iso);}
   if(isFinite(z)){
     if(prev){
       var hist=history("gas"),prevKwh=prev.zaehlerstand*F;
@@ -986,9 +991,9 @@ function forecastRows(cat,count){
     var idx=lastIdx+k,m=((idx%12)+12)%12,datum=billIndexToReadDatum(idx);
     var same=hist.filter(function(r){var bi=billIndex(r.reading.datum);return bi%12===m&&bi>=idx-24;}); /* nur die letzten 2 Jahre: alte Heizung/Haushalt verzerrt sonst */
     var projVerb=same.length?same.reduce(function(s,r){return s+r.verbrauch;},0)/same.length:recentAvg;
-    var tariff=tariffForDate(cat,datum);
+    var tariff=tarifFuerMonat(cat,datum);
     var row={reading:{datum:datum,_forecast:true},tariff:tariff,verbrauch:projVerb,forecast:true,seasonal:same.length>0};
-    if(tariff){row.grundkosten=tariff.grundpreisJahr/12;row.verbrauchskosten=CATS[cat].verbrauchskosten(tariff,projVerb);row.gesamtkosten=row.grundkosten+row.verbrauchskosten;row.abschlag=abschlagForDate(cat,datum);row.differenz=row.abschlag-row.gesamtkosten;}
+    if(tariff){row.grundkosten=tariff.grundpreisJahr/12;row.verbrauchskosten=CATS[cat].verbrauchskosten(tariff,projVerb);row.gesamtkosten=row.grundkosten+row.verbrauchskosten;row.abschlag=abschlagFuerMonat(cat,datum);row.differenz=row.abschlag-row.gesamtkosten;}
     out.push(row);
   }
   return out;
@@ -3807,7 +3812,7 @@ function mehrInfo(){
     '<div class="card"><div class="nm" style="font-weight:var(--fw-title);margin-bottom:8px">So rechnet AllTrack</div><ul class="calc">'+
       '<li><b>Verbrauch</b> = aktueller − letzter Zählerstand</li><li><b>Grundkosten</b> = Grundpreis pro Jahr ÷ 12</li>'+
       '<li><b>Verbrauchskosten</b> = Verbrauch × Arbeitspreis (Wasser: × Wasser+Kanal)</li><li><b>Gas in kWh</b> = m³ × Wandelfaktor × Zustandszahl × Brennwert</li>'+
-      '<li><b>Differenz</b> = Abschlag − Gesamtkosten · Plus = Guthaben</li><li><b>Offener Saldo</b> = Differenzen seit der letzten übernommenen Jahresabrechnung bzw. seit Beginn beim aktuellen Anbieter</li><li>Eine Ablesung bis zum 15. zählt als Stand zum Ende des Vormonats, ab dem 16. zum laufenden Monat.</li><li>Fehlende Monate werden gleichmäßig verteilt (geschätzt).</li><li><b>Prognose</b> = offene Monate + Vorschau mit dem Ø desselben Monats der letzten zwei Jahre</li><li><b>Empfohlener Abschlag</b> = Jahreskosten zum aktuellen Tarif (Verbrauch der letzten 12 Monate) ÷ 12</li></ul></div>'+
+      '<li><b>Differenz</b> = Abschlag − Gesamtkosten · Plus = Guthaben</li><li><b>Offener Saldo</b> = Differenzen seit der letzten übernommenen Jahresabrechnung bzw. seit Beginn beim aktuellen Anbieter</li><li>Eine Ablesung bis zum 15. zählt als Stand zum Ende des Vormonats, ab dem 16. zum laufenden Monat. Preis und Abschlag gelten passend zu diesem Monat.</li><li>Fehlende Monate werden gleichmäßig verteilt (geschätzt).</li><li><b>Prognose</b> = offene Monate + Vorschau mit dem Ø desselben Monats der letzten zwei Jahre</li><li><b>Empfohlener Abschlag</b> = Jahreskosten zum aktuellen Tarif (Verbrauch der letzten 12 Monate) ÷ 12</li></ul></div>'+
     '<div class="card" style="margin-top:12px"><div class="nm" style="font-weight:var(--fw-title);margin-bottom:6px">Version '+APP_VERSION+'</div><p class="mut-t" style="font-weight:var(--fw-meta);margin:0 0 12px">Stand dieser Fassung: '+stand+'</p><button class="btn sm soft" data-a="upd-check">Nach Updates suchen</button></div>';
 }
 
