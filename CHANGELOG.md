@@ -3,6 +3,43 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.16.0 – 23.12.2026
+
+Sammelversion nach der Gesamtprüfung.
+
+**Anbieterwechsel: Der Saldo des alten Anbieters bleibt stehen.**
+- Bisher begann der Saldo am Tag des Wechsels bei 0, und das Guthaben oder die Nachzahlung beim alten Anbieter verschwand.
+  Jetzt steht es als eigene Zeile *Schlussrechnung offen* in der Aufteilung auf der Startseite, im Verlauf, auf der
+  Vertragskarte und im PDF-Bericht und zählt im Gesamtsaldo mit.
+- Die Zeile verschwindet, sobald die Schlussrechnung übernommen ist oder jemand mit Verwaltungsrecht sie als erledigt markiert
+  (mit *Rückgängig*). Gilt für Wechsel ab dem 23.12.2026, ältere Zahlen ändern sich nicht.
+
+**Die Abschlag-Empfehlung kennt schon eingetragene Änderungen.**
+- Steht in den nächsten 120 Tagen ein neuer Preis oder Abschlag an, vergleicht die App Bedarf und Abschlag für die Zeit danach.
+  Bisher riet sie zum Senken, obwohl eine Preiserhöhung schon eingetragen war.
+- Passt der neue Abschlag, erscheint nichts. Reicht er nicht, warnt die App schon vorher, mit Datum und Betrag.
+- Ist der Abschlag schon heute zu niedrig und kommt der passende erst in mehr als 31 Tagen, bleibt die Warnung bis dahin stehen.
+- Gilt für Startseite und Vertragskarte. Das Blatt *Abschlag* zeigt zusätzlich Abschlag und Bedarf ab der Änderung und schlägt
+  den passenden Betrag mit Datum vor. Passt schon alles, bleibt das Feld leer.
+
+**Datensicherheit**
+- *Sicherung laden* nimmt nur noch echte AllTrack-Sicherungen an und zeigt vorher, was in der Datei steht. Bisher galt jede
+  JSON-Datei als Sicherung, und das Ersetzen leerte den Haushalt.
+- Lässt sich vor dem Ersetzen kein Cloud-Backup anlegen, wird nichts ersetzt.
+- Beim Ersetzen einer Jahresabrechnung wird erst die neue gespeichert und dann die alte gelöscht.
+- Lassen sich die Abrechnungen nicht laden, zeigt die App den Hinweis mit *Erneut versuchen* statt eines falschen Saldos.
+
+**Berechnungen**
+- Wer offline denselben Monat zweimal abliest, bekommt beim Übertragen nur noch eine Ablesung. Die letzte gilt.
+- Korrigiert man eine importierte Gas-Ablesung, ändert sich jetzt auch der Verbrauch in kWh.
+- Preis oder Grundpreis aus einer Jahresabrechnung gelten erst ab dem abgerechneten Zeitraum. Die Monate davor bleiben, wie
+  sie waren.
+- „1.200“ in einem Betragsfeld heißt jetzt 1.200 € und nicht 1,20 €.
+
+**Kleinigkeiten**
+- Ein einzelnes „%“ in der Adresse führt nicht mehr zu einer leeren Seite.
+- Auf sehr schmalen Handys verdeckt das Kalendersymbol keine Ziffer mehr.
+
 ## 7.15.0 – 23.12.2026
 
 **Preis im Schreiben wird mit dem eingetragenen Preis verglichen, Hinweis zum Ablesen beim Preiswechsel.**
