@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-CpjF5HvBhq2upXVxsCCkK4c7a4Wx/0vEhMTn5cswv54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-d7iDbUefT+Exft5S+MIXR0Q/cuXw9fi1rv272Sdse44='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -667,7 +667,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.16.0";
+var APP_VERSION="7.16.1";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -2139,7 +2139,7 @@ function dataChecks(cat){
       var k="s:pruef|preis|"+c+"|"+a.vor.id+"|"+a.preis+"|"+a.grund,o=preisPaare(a)[0];if(da[k])return;da[k]=1;
       add({key:k,cat:c,title:name+": anderer Preis im Schreiben",
         text:"Bisheriger "+o[0]+(a.datum?" laut Schreiben vom "+deDate(a.datum):" laut Schreiben")+": "+o[1]+". Eingetragen sind "+o[2]+".",
-        short:"Schreiben nennt "+o[1]+" statt "+o[2],
+        short:"Bisheriger Preis: "+o[1]+" laut Schreiben, "+o[2]+" in der App",
         action:{label:"Preis prüfen",a:"vt-preis",cat:c,id:d.id}});
     });
     if(cur&&cur.gueltigAb&&cur.abschlag!=null&&isFinite(Number(cur.abschlag)))(STATE[c].abschlagChanges||[]).forEach(function(a){
@@ -3401,38 +3401,45 @@ function docsSheet(cat){
       :'<p class="mut-t" style="font-weight:var(--fw-meta)">Noch keine Dokumente.</p>')+
     '<div class="factions"><button class="btn full" data-a="vt-beleg" data-cat="'+cat+'">'+ic("doc",18)+' Dokument hochladen</button></div>');
 }
-/* Blatt „Welcher Preis stimmt?“ (7.15.0): Preis aus dem Schreiben gegen den eingetragenen; gespeichert wird erst mit Datum */
+/* Blatt „Welcher bisherige Preis stimmt?“ (7.15.0): Preis aus dem Schreiben gegen den eingetragenen; gespeichert wird erst mit Datum.
+   7.16.1: Es geht nur um den Preis VOR der Änderung. Der neue steht oben als schon eingetragen, sonst sucht man hier nach ihm. */
 var PR=null;   /* {id: Dokument, cat, iso, err} */
 function preisLage(){var d=PR&&docById(PR.id);return d?preisAbweichung(PR.cat,d.extracted):null;}
+/* neuer Preis ab dem Stichtag, wenn er schon als Tarif eingetragen ist */
+function preisNeu(a){var t=tariffForDate(a.cat,a.bis);return t&&t.gueltigAb===a.bis?priceText(a.cat,t).replace(" ","\u00a0"):"";}
+function preisZuSpaet(a){var n=preisNeu(a);return (n?"Ab "+deDate(a.bis)+" sind schon "+n+" eingetragen.":"Ab "+deDate(a.bis)+" gilt schon der neue Preis.")+" Gefragt ist der Preis davor.";}
 function preisSheet(id,cat){PR={id:id,cat:cat,iso:"",err:null};preisDraw(true);}
 function preisDraw(neu){
   var a=preisLage();if(!a){PR=null;closeSheet();return;}
-  var cat=a.cat,ps=preisPaare(a),wahl=[[a.vor.gueltigAb,"Tarifbeginn"]];
+  var cat=a.cat,ps=preisPaare(a),wahl=[[a.vor.gueltigAb,"Tarifbeginn"]],neuP=preisNeu(a);
   (STATE[cat].abschlagChanges||[]).filter(function(x){return x.gueltigAb>a.vor.gueltigAb&&x.gueltigAb<a.bis;}).sort(function(x,y){return x.gueltigAb<y.gueltigAb?-1:1;})
     .forEach(function(x){if(!wahl.some(function(q){return q[0]===x.gueltigAb;}))wahl.push([x.gueltigAb,"neuer Abschlag "+eur(x.betrag)]);});
-  daSheet('<h3>Welcher Preis stimmt?</h3>'+
-    ps.map(function(o){var vn=ps.length>1?o[0]+" laut Schreiben":"Laut Schreiben"+(a.datum?" vom "+deDate(a.datum):"");
-      return '<div class="dl"><span>'+vn+'</span><b class="num" style="white-space:nowrap">'+o[1]+'</b></div><div class="dl"><span>Eingetragen seit '+deDate(a.vor.gueltigAb)+'</span><b class="num" style="white-space:nowrap">'+o[2]+'</b></div>';}).join("")+
-    '<form id="preisForm" novalidate style="margin-top:14px"><label class="fld"><span>Preis aus dem Schreiben gilt seit</span><input class="inp" type="date" id="pr_ab" min="'+a.vor.gueltigAb+'" max="'+addDays(a.bis,-1)+'" value="'+esc(PR.iso)+'"></label>'+
+  daSheet('<h3>Welcher bisherige Preis stimmt?</h3>'+
+    (neuP?'<div class="vline good" style="margin-bottom:6px">'+ic("check",16)+'<span>Neuer Preis ab '+deDate(a.bis)+': '+neuP+', schon eingetragen</span></div>':"")+
+    ps.map(function(o){var vn=ps.length>1?o[0]+" bisher":"Bisheriger "+(a.dp?"Preis":"Grundpreis");
+      return '<div class="dl"><span>'+vn+' laut Schreiben</span><b class="num" style="white-space:nowrap">'+o[1]+'</b></div><div class="dl"><span>'+vn+' in der App</span><b class="num" style="white-space:nowrap">'+o[2]+'</b></div>';}).join("")+
+    '<form id="preisForm" novalidate style="margin-top:14px"><label class="fld"><span>Seit wann zahlst du '+ps.map(function(o){return o[1];}).join(" und ")+'?</span><input class="inp" type="date" id="pr_ab" min="'+a.vor.gueltigAb+'" value="'+esc(PR.iso)+'"></label>'+
     wahl.map(function(q){return '<button class="opt" type="button" data-a="pr-wahl" data-d="'+q[0]+'">'+ic("calendar")+'<span>'+deDate(q[0])+' · '+esc(q[1])+'</span><span class="ck" hidden>'+ic("check")+'</span></button>';}).join("")+
     '<div id="prWirkung" aria-live="polite"></div>'+
     (PR.err?'<div class="ferr" style="margin-top:12px">'+esc(PR.err)+'</div>':"")+
     '<div class="factions"><button class="btn full" type="submit">'+ic("check",18)+' Preis übernehmen</button>'+
-    '<button class="btn soft full" type="button" data-a="dismiss" data-key="'+esc("s:pruef|preis|"+cat+"|"+a.vor.id+"|"+a.preis+"|"+a.grund)+'" data-text="'+esc(CATS[cat].label+": anderer Preis im Schreiben")+'">Eintrag stimmt</button>'+
+    '<button class="btn soft full" type="button" data-a="dismiss" data-key="'+esc("s:pruef|preis|"+cat+"|"+a.vor.id+"|"+a.preis+"|"+a.grund)+'" data-text="'+esc(CATS[cat].label+": anderer Preis im Schreiben")+'">Preis in der App stimmt</button>'+
     '<button class="btn soft full" type="button" data-a="doc-view" data-id="'+esc(PR.id)+'">'+ic("auge",18)+' Schreiben ansehen</button></div></form>',neu);
   preisWirkung();
 }
 /* Auswahl markieren und zeigen, was das Datum am Saldo ändert */
 function preisWirkung(){
   var a=preisLage(),f=$("#pr_ab"),box=$("#prWirkung");if(!a||!f||!box)return;
+  if(PR.err&&f.value!==PR.iso){var fe=document.querySelector(".sheet .ferr");PR.err=null;if(fe)fe.remove();}
   PR.iso=f.value;
   [].forEach.call(document.querySelectorAll('[data-a="pr-wahl"]'),function(x){var on=x.getAttribute("data-d")===PR.iso;x.querySelector(".ck").hidden=!on;x.setAttribute("aria-pressed",on);});
   var plan=preisPlan(a,PR.iso);
-  box.innerHTML=plan?'<div class="dl"><span>Saldo '+CATS[a.cat].label+'</span><b class="num">'+signed(catSaldo(a.cat))+' → '+signed(saldoMit(a,plan))+'</b></div>':"";
+  box.innerHTML=plan?'<div class="dl"><span>Saldo '+CATS[a.cat].label+'</span><b class="num">'+signed(catSaldo(a.cat))+' → '+signed(saldoMit(a,plan))+'</b></div>':PR.iso>=a.bis?'<div class="ferr">'+preisZuSpaet(a)+'</div>':"";
 }
 async function preisUebernehmen(){
   var a=preisLage();if(!a)return;
   var cat=a.cat,iso=($("#pr_ab")||{}).value||"",plan=preisPlan(a,iso);PR.iso=iso;
+  if(iso>=a.bis){preisWirkung();$("#pr_ab").focus();return;}
   if(!plan){PR.err=iso?"Das Datum muss zwischen "+deDate(a.vor.gueltigAb)+" und "+deDate(addDays(a.bis,-1))+" liegen.":"Bitte wählen, seit wann der Preis gilt.";preisDraw();return;}
   var vorher=Object.assign({},a.vor),neuId=null;
   try{

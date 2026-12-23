@@ -3,6 +3,16 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.16.1 – 23.12.2026
+
+**Das Blatt zum abweichenden Preis fragt jetzt eindeutig nach dem bisherigen Preis.**
+- Oben steht der neue Preis mit Datum als schon eingetragen. Darunter stehen *Bisheriger Preis laut Schreiben* und
+  *Bisheriger Preis in der App*, und die Frage lautet zum Beispiel „Seit wann zahlst du 28,78 ct/kWh?“.
+- Wählt man ein Datum ab der Preisänderung, erklärt die App sofort, dass dieser Preis schon eingetragen ist. Bisher war das
+  Datum ohne Erklärung gesperrt.
+- Die Zeile auf der Vertragskarte sagt ebenfalls „Bisheriger Preis“, der Knopf heißt *Preis in der App stimmt*.
+- Eine Fehlermeldung im Blatt verschwindet, sobald man ein anderes Datum wählt.
+
 ## 7.16.0 – 23.12.2026
 
 Sammelversion nach der Gesamtprüfung.
