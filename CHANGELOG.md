@@ -3,6 +3,21 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.15.0 – 23.12.2026
+
+**Preis im Schreiben wird mit dem eingetragenen Preis verglichen, Hinweis zum Ablesen beim Preiswechsel.**
+- Schreiben zur Preisänderung nennen auch den bisherigen Preis. Weicht er vom eingetragenen Tarif ab, meldet die App das unter
+  „Bitte prüfen“, auf der Vertragskarte und gleich nach dem Hochladen.
+- *Preis prüfen* öffnet ein Blatt mit beiden Preisen. Dort wählt man, seit wann der Preis aus dem Schreiben gilt (Tarifbeginn,
+  Tag einer Abschlagsänderung oder ein anderes Datum), und sieht vorher, wie sich der Saldo ändert. Ab Tarifbeginn wird der
+  Tarif berichtigt, bei einem späteren Tag beginnt ein neuer. Beides lässt sich rückgängig machen.
+- Kein Hinweis bei Rundungsunterschieden, bei nur netto genannten Preisen, bei einem anderen Anbieter und wenn der Zeitraum
+  schon abgerechnet ist.
+- Neu bei einem Preis- oder Anbieterwechsel: Ab 14 Tage vorher erinnert die App daran, zum Stichtag abzulesen. Nach dem Ablesen
+  bietet sie an, den Stand zum Melden zu kopieren, mit Zähler- und Kundennummer, falls eingetragen.
+- Die Startseite lädt jetzt auch die Dokumente. Dadurch stimmt dort auch die Sonderkündigungsfrist aus dem Schreiben, ohne dass
+  man vorher *Verträge* öffnen muss.
+
 ## 7.14.4 – 22.12.2026
 
 **Preis und Abschlag gelten für den Abrechnungsmonat, nicht mehr für den Ablesetag.**

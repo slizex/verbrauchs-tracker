@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-jy0qX7PsPEl+SosRQKqo6NH1e1Pe0pOKqGCgSmrwAhk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-FNTbUY8qVwbzjGpJPZde/v8QbI0NbLZ7V7gkiIt61H8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -663,7 +663,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.14.4";
+var APP_VERSION="7.15.0";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -1464,7 +1464,7 @@ async function freigabePruefen(){
 /* Beim Wechsel von Haushalt oder Konto: nichts Halbfertiges in den neuen Haushalt mitnehmen – ein angefangener
    Ablese-Durchgang würde sonst dort gespeichert, ein Einladungs-Code gälte für den alten Haushalt. */
 function uiZuruecksetzen(){
-  FLOW=null;ABR=null;DA=null;SETUP.step=1;
+  FLOW=null;ABR=null;DA=null;PR=null;SETUP.step=1;
   VT.open={};VT.form=null;VT.pick=null;VT.docsHH=null;VT.abDel=null;VT.tDel=null;VT.docDel=null;VT.docVon=null;VT.abPrefill=null;
   VL.sel=null;VL.period="12";VL.limit=18;VL.edit=null;VL.delAsk=null;
   MH.invite=null;MH.memAsk=null;MH.leaveAsk=false;MH.restoreAsk=null;MH.notifAsk=null;MH.clearAsk=false;MH.imp=null;MH.impData=null;MH.impCsv=null;MH.bkHH=null;MH.ki=null;MH.ger=null;MH.gerAsk=null;MH.gerAlleAsk=false;
@@ -1858,6 +1858,79 @@ function nextBillForecast(cat){
 }
 function yearCostWith(t,cat){var v=annualVerbrauchEst(cat);if(v==null||!t)return null;return t.grundpreisJahr+CATS[cat].verbrauchskosten(t,v);}
 
+/* Preis laut Brief (7.15.0): Ein Schreiben zur Preisänderung nennt auch den bisherigen Preis. Weicht er vom eingetragenen ab,
+   fehlt in der App eine frühere Änderung. Nur netto genannte Preise und schon abgerechnete Zeiträume zählen nicht. */
+function preisAbweichung(cat,x){
+  if(!x||daS(x.dokumentArt)!=="preisaenderung")return null;
+  var w=cat==="wasser",ab=daISO(x.gueltigAb),p=daN(w?x.wasserKanalAlt:x.arbeitspreisAlt),g=daN(x.grundpreisJahrAlt);
+  if(!ab||(p==null&&g==null))return null;
+  var vor=tariffForDate(cat,addDays(ab,-1));if(!vor)return null;
+  if(x.anbieter&&vor.anbieter&&!daSame(x.anbieter,vor.anbieter))return null;
+  var st=settlementsFor(cat)[0];if(st&&st.period_to>=addDays(ab,-1))return null;
+  if(!w&&p!=null&&p>=2)p=p/100;
+  function anders(neu,ist,grenze){return neu!=null&&neu>0&&isFinite(ist)&&Math.abs(neu-ist)>=grenze&&Math.abs(neu*(w?1.07:1.19)-ist)>=grenze;}
+  var ist=tariffPrice(cat,vor),istG=Number(vor.grundpreisJahr),dp=anders(p,ist,w?0.005:0.0005),dg=anders(g,istG,1);
+  if(!dp&&!dg)return null;
+  return {cat:cat,vor:vor,bis:ab,datum:daISO(x.dokumentDatum),dp:dp,dg:dg,preis:dp?p:ist,grund:dg?g:istG};
+}
+/* je Unterschied: Bezeichnung, laut Schreiben, eingetragen */
+function preisPaare(a){
+  var o=[];
+  if(a.dp)o.push([priceLabel(a.cat),priceText(a.cat,{arbeitspreis:a.preis,wasserKanal:a.preis}),priceText(a.cat,a.vor)]);
+  if(a.dg)o.push(["Grundpreis",eur(a.grund)+"/Jahr",eur(a.vor.grundpreisJahr)+"/Jahr"]);
+  return o;
+}
+/* Tarif mit dem Preis aus dem Schreiben ab iso: ab Tarifbeginn wird der Tarif berichtigt, später beginnt ein neuer */
+function preisPlan(a,iso){
+  if(!iso||iso<a.vor.gueltigAb||iso>=a.bis)return null;
+  var t=Object.assign({},a.vor,{grundpreisJahr:a.grund});
+  if(a.cat==="wasser")t.wasserKanal=a.preis;else t.arbeitspreis=a.preis;
+  if(iso===a.vor.gueltigAb)return {t:t,neu:false};
+  t.id="neu";t.gueltigAb=iso;t.abschlag=abschlagForDate(a.cat,iso);
+  /* die Laufzeit zählt weiter ab dem alten Beginn */
+  if(!t.vertragsstart&&(t.laufzeit==="12"||t.laufzeit==="24"))t.vertragsstart=a.vor.gueltigAb;
+  return {t:t,neu:true};
+}
+/* Saldo, wie er mit dieser Berichtigung wäre – rechnet nur, speichert nichts */
+function saldoMit(a,plan){
+  var cat=a.cat,alt=STATE[cat].tariffs;
+  STATE[cat].tariffs=plan.neu?alt.concat([plan.t]):alt.map(function(t){return t.id===a.vor.id?plan.t:t;});_histMemo=null;_tgMemo=null;
+  try{return catSaldo(cat);}finally{STATE[cat].tariffs=alt;_histMemo=null;_tgMemo=null;}
+}
+/* Preiswechsel (7.15.0): Stand zum Stichtag ablesen und melden, sonst darf der Anbieter den Verbrauch schätzen.
+   Von 14 Tage vorher bis 14 Tage danach; ein Stand ab 3 Tage vorher zählt als Stand zum Wechsel. */
+function preisWechsel(cat){
+  var today=todayISO(),out=null;
+  tariffsAsc(cat).forEach(function(t){
+    var d=t.gueltigAb;if(!d||d>addDays(today,14)||d<addDays(today,-14))return;
+    var eff=tariffForDate(cat,d),vor=tariffForDate(cat,addDays(d,-1));if(!eff||eff.id!==t.id||!vor)return;
+    if(!(Math.abs(tariffPrice(cat,t)-tariffPrice(cat,vor))>=(cat==="wasser"?0.005:0.0005)))return;
+    var r=readingsAsc(cat).filter(function(x){return x.datum>=addDays(d,-3)&&x.datum<=addDays(d,14);})
+      .sort(function(x,y){return Math.abs(daysBetween(d,x.datum))-Math.abs(daysBetween(d,y.datum));})[0]||null;
+    out={cat:cat,t:t,vor:vor,tag:d,r:r,phase:r?"melden":today<addDays(d,-1)?"bald":"jetzt",
+      an:(!vor.anbieter||!t.anbieter||daSame(vor.anbieter,t.anbieter))?(t.anbieter||vor.anbieter||"deinen Anbieter"):vor.anbieter+" und "+t.anbieter};
+  });
+  return out;
+}
+function pwStand(w){return fmtVal(w.cat,w.r.zaehlerstand)+" "+CATS[w.cat].unit;}
+function pwText(w){
+  var nr=householdMeter(w.cat),kd=w.t.kundennummer||w.vor.kundennummer;
+  return "Zählerstand "+CATS[w.cat].label+": "+pwStand(w)+", abgelesen am "+deDate(w.r.datum)+(nr?"\nZählernummer: "+nr:"")+(kd?"\nKundennummer: "+kd:"");
+}
+function pwVorschlag(cat){
+  var w=preisWechsel(cat);if(!w)return null;
+  var name=CATS[cat].label,tag=deDate(w.tag),neu=(w.tag>todayISO()?"Ab ":"Seit ")+tag+" gilt ein neuer Preis.";
+  var s={key:"s:pw|"+cat+"|"+w.t.id+"|"+w.phase,datum:w.tag,group:"vertraege",icon:"gauge",cat:cat,tone:"info"};
+  if(w.phase==="bald")return Object.assign(s,{prio:82,title:name+": zum "+tag+" ablesen",
+    text:"Lies am "+deDate(addDays(w.tag,-1))+" oder "+tag+" ab und melde den Stand an "+w.an+". Ab dann gilt ein neuer Preis, ohne Stand darf geschätzt werden."});
+  if(w.phase==="jetzt")return Object.assign(s,{prio:97,tone:"warn",title:name+": jetzt zum Preiswechsel ablesen",
+    text:neu+" Melde den Stand danach an "+w.an+", sonst darf geschätzt werden.",
+    action:{label:"Jetzt ablesen",route:dueOrFresh().indexOf(cat)>=0?"#/ablesen":"#/ablesen?cat="+cat}});
+  var nr=householdMeter(cat);
+  return Object.assign(s,{prio:90,title:name+": Stand an "+w.an+" melden",fertig:"Gemeldet",
+    text:pwStand(w)+" am "+deDate(w.r.datum)+(nr?", Zähler "+nr:"")+". "+neu,
+    action:{label:"Stand kopieren",a:"pw-kopie",cat:cat}});
+}
 function buildSuggestions(){
   if(LOAD_FAILED||!smartCfg().on)return [];
   var out=[],cats=householdCats(),today=todayISO();
@@ -1888,6 +1961,7 @@ function buildSuggestions(){
   }
 
   if(smartOn("vertraege")){
+    cats.forEach(function(cat){var pw=pwVorschlag(cat);if(pw)add(pw);});
     cats.forEach(function(cat){
       var si=saldoInfo(cat);
       if(si&&si.rows.length>=12)add({key:"s:abrfaellig|"+cat+"|"+billKey(si.rows[11].reading.datum),group:"vertraege",prio:45,tone:"info",icon:"doc",cat:cat,
@@ -1972,7 +2046,8 @@ function buildSuggestions(){
 }
 /* Unstimmigkeiten in den Daten → Startseite „Bitte prüfen“ und Vertragskarte.
    A: Abschlag bis 3 Monate nach Tarifbeginn auf einen anderen Betrag geändert (welcher stimmt?).
-   B: offene Punkte der letzten Jahresabrechnung (Warnungen und Korrekturen aus dem Bericht). */
+   B: offene Punkte der letzten Jahresabrechnung (Warnungen und Korrekturen aus dem Bericht).
+   C: Ein Schreiben nennt einen anderen bisherigen Preis als der Tarif (7.15.0). */
 function dataChecks(cat){
   if(LOAD_FAILED||!smartOn("pruefen"))return [];
   var out=[],today=todayISO();
@@ -1983,6 +2058,16 @@ function dataChecks(cat){
       action:{label:"Erlauben",a:"app-ablesen-recht"}});
   (cat?[cat]:householdCats()).forEach(function(c){
     var name=CATS[c].label,cur=tariffForDate(c,today);
+    /* C zuerst: Mit dem richtigen Preis ab dem richtigen Tag erledigt sich A oft von selbst */
+    var da={};
+    docsFor(c).forEach(function(d){
+      var a=d.household_id===activeHousehold?preisAbweichung(c,d.extracted):null;if(!a)return;
+      var k="s:pruef|preis|"+c+"|"+a.vor.id+"|"+a.preis+"|"+a.grund,o=preisPaare(a)[0];if(da[k])return;da[k]=1;
+      add({key:k,cat:c,title:name+": anderer Preis im Schreiben",
+        text:"Bisheriger "+o[0]+(a.datum?" laut Schreiben vom "+deDate(a.datum):" laut Schreiben")+": "+o[1]+". Eingetragen sind "+o[2]+".",
+        short:"Schreiben nennt "+o[1]+" statt "+o[2],
+        action:{label:"Preis prüfen",a:"vt-preis",cat:c,id:d.id}});
+    });
     if(cur&&cur.gueltigAb&&cur.abschlag!=null&&isFinite(Number(cur.abschlag)))(STATE[c].abschlagChanges||[]).forEach(function(a){
       if(a.gueltigAb>cur.gueltigAb&&a.gueltigAb<=addDays(cur.gueltigAb,92)&&Math.abs(Number(a.betrag)-Number(cur.abschlag))>=0.005)
         add({key:"s:pruef|ab|"+c+"|"+a.id+"|"+a.betrag+"|"+cur.abschlag,cat:c,
@@ -2164,9 +2249,9 @@ function sparkSvg(vals,cat){
     '<path d="M'+pts.join(" L")+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
 }
 function sugCard(s){
-  var akt=s.action?(s.action.a?'<button class="btn sm soft" data-a="'+esc(s.action.a)+'" data-cat="'+esc(s.action.cat||"")+'">'+esc(s.action.label)+'</button>':'<a class="btn sm soft" href="'+esc(s.action.route)+'">'+esc(s.action.label)+'</a>'):"";
+  var akt=s.action?(s.action.a?'<button class="btn sm soft" data-a="'+esc(s.action.a)+'" data-cat="'+esc(s.action.cat||"")+'"'+(s.action.id?' data-id="'+esc(s.action.id)+'"':"")+'>'+esc(s.action.label)+'</button>':'<a class="btn sm soft" href="'+esc(s.action.route)+'">'+esc(s.action.label)+'</a>'):"";
   /* Später (7.13.0): nur für mich, Morgen oder in einer Woche – bei Fristen höchstens bis 7 Tage vorher */
-  var sp=spaeterWahl(s.datum).length?'<button class="btn sm line" type="button" data-a="sp-blatt" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'"'+(s.datum?' data-datum="'+esc(s.datum)+'"':"")+'>'+ic("clock",16)+'Später</button>':"";
+  var sp=s.fertig?'<button class="btn sm line" type="button" data-a="dismiss" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'">'+ic("check",16)+esc(s.fertig)+'</button>':spaeterWahl(s.datum).length?'<button class="btn sm line" type="button" data-a="sp-blatt" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'"'+(s.datum?' data-datum="'+esc(s.datum)+'"':"")+'>'+ic("clock",16)+'Später</button>':"";
   return '<div class="sug '+s.tone+'"><span class="si">'+ic(s.icon)+'</span><div class="sb2"><div class="st">'+esc(s.title)+'</div><div class="sx">'+esc(s.text)+'</div>'+
     (akt||sp?'<div class="sa">'+akt+sp+'</div>':"")+
     '</div><button class="dis" data-a="dismiss" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'" aria-label="Ausblenden">'+ic("x",18)+'</button></div>';
@@ -2201,6 +2286,7 @@ function screenStart(){
   '</div>'+appKarten();
   if(LOADING)return top+'<div class="grid"><div class="sk" style="height:150px"></div><div class="sk" style="height:76px"></div><div class="tiles"><div class="sk" style="height:150px"></div><div class="sk" style="height:150px"></div></div></div>';
   if(LOAD_FAILED)return top+loadFailedNote();
+  ensureDocs(false);
   var cats=householdCats(),any=cats.some(hasData);
   if(!any)return top+'<div class="card empty"><div class="ei">'+ic("sparkles",28)+'</div><h3>Noch keine Daten in diesem Haushalt</h3><p>In drei kurzen Schritten ist alles eingerichtet.</p><a class="btn" href="#/einrichtung" data-a="setup-start">Einrichtung starten</a></div>';
 
@@ -2424,12 +2510,13 @@ function flowSummary(){
     return '<div class="sumrow">'+catBadge(s.cat,true)+'<div><b>'+c.label+'</b><div class="mmeta">'+fmtVerb(s.cat,r.verbrauch)+' '+u+(r.gapMonths>1?" · verteilt auf "+r.gapMonths+" Monate":"")+'</div></div>'+
       '<div class="v"><div class="num" style="font-weight:var(--fw-title)">'+eur(r.gesamtkosten)+'</div>'+(isFinite(r.differenz)?'<span class="pill '+(r.differenz>=0?"pos":"neg")+' num">'+signed(r.differenz)+'</span>':"")+'</div></div>';
   }).join("");
-  var diff=totA-totK;
+  var diff=totA-totK,melden=smartOn("vertraege")?saved.map(function(s){var p=pwVorschlag(s.cat);return p&&p.fertig&&!isNotifDismissed(p.key,p.datum)?sugCard(p):"";}).join(""):"";
   return '<div class="flow"><div class="donehero"><div class="ok">'+ic("check",38)+'</div><h2>Geschafft!</h2>'+
     '<p class="mut-t" style="font-weight:var(--fw-meta)">'+saved.length+' Zähler für '+monthName(mk)+(queued?" – offline gespeichert, wird automatisch übertragen":" gespeichert")+'</p></div>'+
     '<div class="card" style="padding:4px 16px">'+rows+'</div>'+
     (totK>0?'<div class="card" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center"><div><div class="mmeta">Kosten '+monthName(mk)+'</div><div class="num" style="font-size:var(--fs6);font-weight:var(--fw-strong)">'+eur(totK)+'</div></div>'+
       '<div style="text-align:right"><div class="mmeta">gegenüber Abschlag '+eur(totA)+'</div><div class="num '+(diff>=0?"pos-t":"neg-t")+'" style="font-size:var(--fs6);font-weight:var(--fw-strong)">'+signed(diff)+'</div></div></div>':"")+
+    (melden?'<div class="sugs" style="margin-top:12px">'+melden+'</div>':"")+
     '<div class="factions"><a class="btn lg full" href="#/start" data-a="flow-reset">Zur Startseite</a><a class="btn soft full" href="#/verlauf" data-a="flow-reset">Verlauf ansehen</a></div></div>';
 }
 function focusFlow(){setTimeout(function(){var i=document.querySelector("[data-mz]");if(i)try{i.focus({preventScroll:true});}catch(e){}},60);}
@@ -2670,7 +2757,7 @@ async function ensureDocs(force){
   if(!force&&VT.docsHH===activeHousehold)return;
   VT.docsHH=activeHousehold;
   try{await loadDocs();}catch(e){}
-  if(route().name==="vertraege"||(route().name==="abrechnung"&&ABR&&!ABR.busy))render();
+  if(route().name==="vertraege"||(route().name==="start"&&documentsCache.length)||(route().name==="abrechnung"&&ABR&&!ABR.busy))render();
 }
 
 /* Tarif speichern (neu oder bearbeiten). Neue Tarife lösen den vorherigen über das Gültig-ab-Datum ab. */
@@ -2982,7 +3069,7 @@ function contractCard(cat,focus){
     '<div><span>Abschlag</span><b class="num">'+(ab!=null?eur(ab):"–")+'/Monat</b></div>'+
     '<div><span>Saldo '+(si&&si.kind==="abrechnung"?"seit Abrechnung":si&&si.rows.length?"seit "+monthName(billKey(si.rows[0].reading.datum)):"seit Beginn")+'</span><b class="num '+(sal>=0?"pos-t":"neg-t")+'">'+signed(sal)+'</b></div></div>';
   var lines=dataChecks(cat).map(function(s){var A=s.action;
-    return (A.a?'<button class="vline warn" data-a="'+A.a+'" data-cat="'+cat+'">':'<a class="vline warn" href="'+esc(A.route)+'">')+ic("alert",16)+'<span>'+esc(s.short)+'</span><b>'+(A.a?"Prüfen":"Bericht")+'</b>'+(A.a?'</button>':'</a>');}).join("");
+    return (A.a?'<button class="vline warn" data-a="'+A.a+'" data-cat="'+cat+'"'+(A.id?' data-id="'+esc(A.id)+'"':"")+'>':'<a class="vline warn" href="'+esc(A.route)+'">')+ic("alert",16)+'<span>'+esc(s.short)+'</span><b>'+(A.a?"Prüfen":"Bericht")+'</b>'+(A.a?'</button>':'</a>');}).join("");
   lines+=lst?'<a class="vline good" href="#/abrechnung?id='+esc(lst.id)+'">'+ic("check",16)+'<span>Abrechnung bis '+deDate(lst.period_to)+': '+settlementErgebnisText(lst)+'</span><b>Bericht</b></a>':"";
   if(smartOn("geld")){
     var need=monthlyNeed(cat);
@@ -3214,6 +3301,56 @@ function docsSheet(cat){
       :'<p class="mut-t" style="font-weight:var(--fw-meta)">Noch keine Dokumente.</p>')+
     '<div class="factions"><button class="btn full" data-a="vt-beleg" data-cat="'+cat+'">'+ic("doc",18)+' Dokument hochladen</button></div>');
 }
+/* Blatt „Welcher Preis stimmt?“ (7.15.0): Preis aus dem Schreiben gegen den eingetragenen; gespeichert wird erst mit Datum */
+var PR=null;   /* {id: Dokument, cat, iso, err} */
+function preisLage(){var d=PR&&docById(PR.id);return d?preisAbweichung(PR.cat,d.extracted):null;}
+function preisSheet(id,cat){PR={id:id,cat:cat,iso:"",err:null};preisDraw(true);}
+function preisDraw(neu){
+  var a=preisLage();if(!a){PR=null;closeSheet();return;}
+  var cat=a.cat,ps=preisPaare(a),wahl=[[a.vor.gueltigAb,"Tarifbeginn"]];
+  (STATE[cat].abschlagChanges||[]).filter(function(x){return x.gueltigAb>a.vor.gueltigAb&&x.gueltigAb<a.bis;}).sort(function(x,y){return x.gueltigAb<y.gueltigAb?-1:1;})
+    .forEach(function(x){if(!wahl.some(function(q){return q[0]===x.gueltigAb;}))wahl.push([x.gueltigAb,"neuer Abschlag "+eur(x.betrag)]);});
+  daSheet('<h3>Welcher Preis stimmt?</h3>'+
+    ps.map(function(o){var vn=ps.length>1?o[0]+" laut Schreiben":"Laut Schreiben"+(a.datum?" vom "+deDate(a.datum):"");
+      return '<div class="dl"><span>'+vn+'</span><b class="num" style="white-space:nowrap">'+o[1]+'</b></div><div class="dl"><span>Eingetragen seit '+deDate(a.vor.gueltigAb)+'</span><b class="num" style="white-space:nowrap">'+o[2]+'</b></div>';}).join("")+
+    '<form id="preisForm" novalidate style="margin-top:14px"><label class="fld"><span>Preis aus dem Schreiben gilt seit</span><input class="inp" type="date" id="pr_ab" min="'+a.vor.gueltigAb+'" max="'+addDays(a.bis,-1)+'" value="'+esc(PR.iso)+'"></label>'+
+    wahl.map(function(q){return '<button class="opt" type="button" data-a="pr-wahl" data-d="'+q[0]+'">'+ic("calendar")+'<span>'+deDate(q[0])+' · '+esc(q[1])+'</span><span class="ck" hidden>'+ic("check")+'</span></button>';}).join("")+
+    '<div id="prWirkung" aria-live="polite"></div>'+
+    (PR.err?'<div class="ferr" style="margin-top:12px">'+esc(PR.err)+'</div>':"")+
+    '<div class="factions"><button class="btn full" type="submit">'+ic("check",18)+' Preis übernehmen</button>'+
+    '<button class="btn soft full" type="button" data-a="dismiss" data-key="'+esc("s:pruef|preis|"+cat+"|"+a.vor.id+"|"+a.preis+"|"+a.grund)+'" data-text="'+esc(CATS[cat].label+": anderer Preis im Schreiben")+'">Eintrag stimmt</button>'+
+    '<button class="btn soft full" type="button" data-a="doc-view" data-id="'+esc(PR.id)+'">'+ic("auge",18)+' Schreiben ansehen</button></div></form>',neu);
+  preisWirkung();
+}
+/* Auswahl markieren und zeigen, was das Datum am Saldo ändert */
+function preisWirkung(){
+  var a=preisLage(),f=$("#pr_ab"),box=$("#prWirkung");if(!a||!f||!box)return;
+  PR.iso=f.value;
+  [].forEach.call(document.querySelectorAll('[data-a="pr-wahl"]'),function(x){var on=x.getAttribute("data-d")===PR.iso;x.querySelector(".ck").hidden=!on;x.setAttribute("aria-pressed",on);});
+  var plan=preisPlan(a,PR.iso);
+  box.innerHTML=plan?'<div class="dl"><span>Saldo '+CATS[a.cat].label+'</span><b class="num">'+signed(catSaldo(a.cat))+' → '+signed(saldoMit(a,plan))+'</b></div>':"";
+}
+async function preisUebernehmen(){
+  var a=preisLage();if(!a)return;
+  var cat=a.cat,iso=($("#pr_ab")||{}).value||"",plan=preisPlan(a,iso);PR.iso=iso;
+  if(!plan){PR.err=iso?"Das Datum muss zwischen "+deDate(a.vor.gueltigAb)+" und "+deDate(addDays(a.bis,-1))+" liegen.":"Bitte wählen, seit wann der Preis gilt.";preisDraw();return;}
+  var vorher=Object.assign({},a.vor),neuId=null;
+  try{
+    await saveTariffData(cat,plan.t,plan.neu?null:a.vor.id);
+    if(plan.neu)neuId=STATE[cat].tariffs[STATE[cat].tariffs.length-1].id;
+  }catch(e){if(PR){PR.err="Speichern fehlgeschlagen: "+errMsg(e);preisDraw();}return;}
+  PR=null;closeSheet();render();
+  toastOk(preisPaare(a).map(function(o){return o[1];}).join(", ")+" ab "+deDate(iso)+" übernommen",function(){preisZurueck(cat,vorher,neuId);});
+}
+async function preisZurueck(cat,vorher,neuId){
+  try{
+    if(neuId){
+      var d=await sb.from("tariffs").delete().eq("id",neuId);if(d.error)throw d.error;
+      STATE[cat].tariffs=STATE[cat].tariffs.filter(function(x){return x.id!==neuId;});_histMemo=null;_tgMemo=null;appPlanSpaeter();
+    }else await saveTariffData(cat,vorher,vorher.id);
+    render();toastOk("Zurückgenommen");
+  }catch(e){toast("Rückgängig fehlgeschlagen: "+errMsg(e),true);}
+}
 /* Tarifwechsel-Rechner: laufender Tarif gegen ein Angebot, hochgerechnet auf den geschätzten Jahresverbrauch */
 /* Vergleichsbasis: steht ein neuer Preis in den nächsten 120 Tagen an, zählt dieser */
 function wxTariff(cat){var t=tariffForDate(cat,addDays(todayISO(),120));return t||tariffForDate(cat,todayISO());}
@@ -3331,6 +3468,10 @@ function daHinweise(T){
   if(T){
     var cur=T.base||tariffForDate(cat,addDays(T.t.gueltigAb,-1)),a=cur?yearCostWith(cur,cat):null,b=T.ok?yearCostWith(T.t,cat):null;
     var hoeher=cur&&T.ok&&(b!=null&&a!=null?b-a>=1:(Number(T.t.grundpreisJahr)>Number(cur.grundpreisJahr)||tariffPrice(cat,T.t)>tariffPrice(cat,cur)));
+    if(DA.art==="preisaenderung"&&smartOn("pruefen")){
+      var pa=preisAbweichung(cat,Object.assign({},d,{dokumentArt:"preisaenderung",gueltigAb:T.t.gueltigAb}));
+      if(pa)preisPaare(pa).forEach(function(o){line("warn","alert","Bisher laut Schreiben "+o[1]+", eingetragen sind "+o[2]);});
+    }
     if(a!=null&&b!=null&&Math.abs(b-a)>=1)line(b>a?"warn":"good",b>a?"trendUp":"trendDown","Bei gleichem Verbrauch "+(b>a?"+":"−")+eur(Math.abs(b-a))+" pro Jahr gegenüber "+(cur.anbieter||"dem bisherigen Tarif"));
     if(smartOn("vertraege")&&hoeher&&(DA.art==="preisaenderung"||daSame(cur.anbieter,T.t.anbieter))){
       var bis=daISO(d.sonderkuendigungBis)||(T.t.gueltigAb>today?addDays(T.t.gueltigAb,-1):"");
@@ -3767,7 +3908,7 @@ function hhVerlassenInhalt(nm){
 }
 function mehrVorschlaege(){
   /* 7.13.1: jede Gruppe mit eigenem Symbol (wie Leiste bzw. Hinweiskarten) statt leerer Kästchen */
-  var sc=smartCfg(),G=[["ablesen","Beim Ablesen","Erwarteter Stand und Ampel beim Tippen","gauge"],["geld","Geld","Abschlag-Empfehlung und Prognose","wallet"],["vertraege","Verträge","Kündigungsfristen und Preisänderungen","doc"],["auffaellig","Auffälligkeiten","Ungewöhnlicher Verbrauch, fehlende Monate","chart"],["pruefen","Bitte prüfen","Abschlag oder Abrechnung passen nicht zu den Daten","alert"],["sicherung","Datensicherung","Erinnerung an eine Kopie auf deinem Gerät","download"]];
+  var sc=smartCfg(),G=[["ablesen","Beim Ablesen","Erwarteter Stand und Ampel beim Tippen","gauge"],["geld","Geld","Abschlag-Empfehlung und Prognose","wallet"],["vertraege","Verträge","Kündigungsfristen und Preisänderungen","doc"],["auffaellig","Auffälligkeiten","Ungewöhnlicher Verbrauch, fehlende Monate","chart"],["pruefen","Bitte prüfen","Preis, Abschlag oder Abrechnung passen nicht zu den Daten","alert"],["sicherung","Datensicherung","Erinnerung an eine Kopie auf deinem Gerät","download"]];
   /* 7.13.0: verschobene Hinweise (Später) getrennt von dauerhaft ausgeblendeten; abgelaufene zählen nicht mehr */
   var heute=todayISO(),eigene=DISMISSED_NOTIFS.filter(function(n){return n.household_id===activeHousehold;});
   var hidden=eigene.filter(function(n){return !n.bis;});
@@ -4362,6 +4503,9 @@ function onActionRun(e,b){
   else if(a==="vt-ai-in-form"){if(VT.form){readTariffForm();pickFile(VT.form.cat,"tarif");}}
   else if(a==="tf-abbrechen"){if(!(VT.form&&VT.form.saving))tarifVerlassen();}
   else if(a==="vt-ab"){VT.abDel=null;abschlagSheet(b.getAttribute("data-cat"));}
+  else if(a==="vt-preis"){preisSheet(b.getAttribute("data-id"),b.getAttribute("data-cat"));}
+  else if(a==="pr-wahl"){var pf=$("#pr_ab");if(pf){pf.value=b.getAttribute("data-d");preisWirkung();}}
+  else if(a==="pw-kopie"){var pw=preisWechsel(b.getAttribute("data-cat"));if(pw&&pw.r)copyText(pwText(pw));}
   else if(a==="vt-abdel"){VT.abDel=b.getAttribute("data-id");abschlagSheet(b.getAttribute("data-cat"));}
   else if(a==="vt-abdel-yes"){return deleteAbschlag(b.getAttribute("data-cat"),b.getAttribute("data-id"));}
   else if(a==="vt-docs"){VT.docDel=null;docsSheet(b.getAttribute("data-cat"));}
@@ -4458,7 +4602,7 @@ async function doAuth(mode){
   }
 }
 document.addEventListener("click",function(e){if(!sheetEl||!sheetEl.contains(e.target))onAction(e);});
-var EINMAL_F={editForm:1,hhRenameForm:1,hhNewForm:1,hhJoinForm:1,hhLeaveForm:1,abForm:1,convForm:1,appZeitForm:1};
+var EINMAL_F={editForm:1,hhRenameForm:1,hhNewForm:1,hhJoinForm:1,hhLeaveForm:1,abForm:1,preisForm:1,convForm:1,appZeitForm:1};
 document.addEventListener("submit",function(e){
   if(EINMAL_F[e.target.id]&&!e.__einmal){e.preventDefault();var fm=e.target;e.__einmal=true;einmal(fm.id,fm,function(){return onSubmitRun(e);});return;}
   return onSubmitRun(e);
@@ -4473,6 +4617,7 @@ function onSubmitRun(e){
   else if(e.target.id==="tariffForm"){e.preventDefault();submitTariffForm();}
   else if(e.target.id==="abForm"){e.preventDefault();return (async function(){var cat=VT.abCat;var bt=parseNum(($("#ab_betrag")||{}).value),iso=($("#ab_gueltig")||{}).value;
     try{await saveAbschlagData(cat,bt,iso);closeSheet();render();toastOk("Abschlag ab "+deDate(iso)+": "+eur(bt));}catch(x){abschlagSheet(cat,errMsg(x));}})();}
+  else if(e.target.id==="preisForm"){e.preventDefault();return preisUebernehmen();}
   else if(e.target.id==="abrForm"){e.preventDefault();abrReadForm();ABR.editOpen=true;render();}
   else if(e.target.id==="wxForm"){e.preventDefault();}
   else if(e.target.id==="appZeitForm"){e.preventDefault();return appAblesenZeitSpeichern();}
@@ -4494,6 +4639,7 @@ document.addEventListener("keydown",function(e){
 document.addEventListener("input",function(e){
   var t=e.target;
   if(t.closest&&t.closest("#wxForm")){wechselCalc();return;}
+  if(t.id==="pr_ab"){preisWirkung();return;}
   if(!FLOW)return;
   var cat=t.getAttribute("data-mz")||t.getAttribute("data-msw")||t.getAttribute("data-mmn");if(!cat||!FLOW.v[cat])return;
   var v=FLOW.v[cat];
