@@ -1,8 +1,8 @@
 {
-  "version": "1.0.3",
-  "code": 4,
+  "version": "1.0.4",
+  "code": 5,
   "mindest": 0,
-  "url": "https://github.com/slizex/verbrauchs-tracker/releases/download/app-v1.0.3/alltrack-1.0.3.apk",
-  "sha256": "9e0d29f5c3e8a8d2c8edbae4f4e7f74de83e3b7c74bf4e5d715002e07b7c3717",
-  "groesse": 3775581
+  "url": "https://github.com/slizex/verbrauchs-tracker/releases/download/app-v1.0.4/alltrack-1.0.4.apk",
+  "sha256": "41584611e026294a9283c4e6b36eb09228edc3cd4e41bb9ec8f47c7614ad8514",
+  "groesse": 3806461
 }
