@@ -7,7 +7,7 @@
 
    Die Seite selbst und .json fragt er immer beim Server nach (ETag/304): GitHub Pages erlaubt sonst
    10 Minuten Zwischenspeicher, und die Android-App zeigte nach einem Update noch die alte Fassung. */
-var CACHE = 'vt-shell-v9'; // Version 7.5.0: Seite und .json immer beim Server nachfragen (Android-App)
+var CACHE = 'vt-shell-v10'; // Version 8.0.0: neues Symbol, haus.js/haus.css (nur wer das Haus-Design nutzt, lädt und behält sie)
 var NAV_TIMEOUT = 5000;
 
 self.addEventListener('install', function (e) {
@@ -15,7 +15,7 @@ self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
       /* einzeln, damit ein fehlender Eintrag nicht alles verhindert */
-      return Promise.all(['./', './index.html', './supabase.js', './fonts/nunito-latin-wght-normal.woff2', './icon.svg']
+      return Promise.all(['./', './index.html', './supabase.js', './fonts/nunito-latin-wght-normal.woff2', './icon.svg', './icon-klein.svg']
         .map(function (u) { return c.add(u).catch(function () {}); }));
     })
   );
@@ -48,7 +48,11 @@ function networkFirst(req, url, timeoutMs) {
     fetch(frisch && url.origin === location.origin ? new Request(req, { cache: 'no-cache' }) : req).then(function (res) {
       if (res && res.status === 200 && url.origin === location.origin) {
         var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        caches.open(CACHE).then(function (c) {
+          /* haus.js?v=8.0.1 ersetzt haus.js?v=8.0.0 – sonst sammeln sich alte Fassungen an */
+          if (/^\?v=/.test(url.search)) c.keys().then(function (l) { l.forEach(function (k) { var u = new URL(k.url); if (u.pathname === url.pathname && u.search !== url.search) c.delete(k); }); });
+          c.put(req, copy);
+        });
       }
       finish(res);
     }).catch(function () { finish(fromCache(req)); });

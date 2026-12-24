@@ -1,0 +1,456 @@
+/* AllTrack · Haus-Design (ab 8.0.0). Wird nur zusammen mit haus.js geladen; alles hängt an html.haus. */
+
+/* ================= 1. Stimmungen: Himmel, Landschaft, Papier ================= */
+html.haus{
+  --hx-himmel:#a5dbee;--hx-himmel2:#dff3f4;--hx-sonne:#fff3b0;--hx-hof:rgba(255,244,190,.75);--hx-h1:#93d1a2;--hx-h1d:#74b98a;--hx-h2:#5aa87c;--hx-gd:#2f6650;--hx-weg:#d8c7a0;--hx-busch:#3f8f66;--hx-v1:#1d4a3a;--hx-v2:#2a6550;
+  --hx-l1:#8fd38a;--hx-l2:#5fbb74;--hx-l3:#3d9a62;--hx-wand:#fffaf2;--hx-wolke:#ffffff;--hx-nacht:.24;--hx-df:#bfe6f3;--hx-schnee:#f4f7ff;--hx-dsch:#fff;
+  --hx-fh:#a5dbee;--hx-fw:#7cc48d;--hx-fl:#5fbb74;--hx-kopf:#17261f;
+  --hx-akz-strom:#8a5300;--hx-akz-wasser:#0b6a94;--hx-akz-gas:#a8410f;
+}
+html.haus.dark{--hx-akz-strom:#ffc061;--hx-akz-wasser:#6dd0f8;--hx-akz-gas:#ff9d74}
+html.haus[data-hxst=morgen]{--hx-himmel:#ffc9ad;--hx-himmel2:#ffeccb;--hx-sonne:#fff4d2;--hx-hof:rgba(255,240,200,.85);--hx-h1:#f2ae95;--hx-h1d:#dd917d;--hx-h2:#c07d8c;--hx-gd:#5d3f5d;--hx-weg:#e6bfa2;--hx-busch:#8d5673;--hx-v1:#3c2440;--hx-v2:#5a3a5a;--hx-l1:#f7c08d;--hx-l2:#dd9a83;--hx-l3:#b3707c;--hx-wand:#fff3e4;--hx-wolke:#fff1e2;--hx-nacht:.3;--hx-df:#ffd9ae;--hx-schnee:#fff1ea;--hx-dsch:#fffaf6;--hx-fh:#ffd0b4;--hx-kopf:#3c2438}
+html.haus[data-hxst=abend]{--hx-himmel:#f4946a;--hx-himmel2:#ffd79b;--hx-sonne:#ffe2a0;--hx-hof:rgba(255,214,130,.6);--hx-h1:#e47a62;--hx-h1d:#c95f56;--hx-h2:#ab4a6b;--hx-gd:#3d2548;--hx-weg:#d58f78;--hx-busch:#6d3459;--hx-v1:#241333;--hx-v2:#3d2149;--hx-l1:#ee9a63;--hx-l2:#cc6a5c;--hx-l3:#96445f;--hx-wand:#ffe9d2;--hx-wolke:#ffd3b4;--hx-nacht:.46;--hx-df:#ffcf7a;--hx-schnee:#f6d3cd;--hx-dsch:#ffeae2;--hx-fh:#f7a072;--hx-kopf:#34162a}
+html.haus[data-hxst=nacht]{--hx-himmel:#141b3d;--hx-himmel2:#33407c;--hx-sonne:#f7f0da;--hx-hof:rgba(214,222,255,.28);--hx-h1:#2c3870;--hx-h1d:#232e60;--hx-h2:#222b58;--hx-gd:#141934;--hx-weg:#3a3f63;--hx-busch:#3a4a80;--hx-v1:#0a0d20;--hx-v2:#121735;--hx-l1:#40518c;--hx-l2:#334277;--hx-l3:#273463;--hx-wand:#d8d2e4;--hx-wolke:#5c689c;--hx-nacht:.72;--hx-df:#ffcf7a;--hx-schnee:#a9b3dc;--hx-dsch:#cdd5f1;--hx-fh:#25305f;--hx-fw:#36447c;--hx-kopf:#f0ecfa}
+/* Jahreszeit: Laub draußen und im Zimmerfenster; die Farben der Tageszeit bleiben die Grundlage */
+.hx-buehne[data-jz=herbst]{--hx-l1:color-mix(in srgb,#ffb13d 92%,var(--hx-h2));--hx-l2:color-mix(in srgb,#ee7f2d 90%,var(--hx-h2));--hx-l3:color-mix(in srgb,#c1531f 88%,var(--hx-h2));--hx-busch:color-mix(in srgb,#b8612a 60%,var(--hx-gd))}
+.hx-buehne[data-jz=fruehling]{--hx-l1:color-mix(in srgb,#ffd9e6 82%,var(--hx-h2));--hx-l2:color-mix(in srgb,#ffb3cd 78%,var(--hx-h2));--hx-l3:color-mix(in srgb,#ee8fb2 74%,var(--hx-h2))}
+.hx-buehne[data-jz=winter]{--hx-h1:color-mix(in srgb,var(--hx-himmel2) 62%,#9fb1d6);--hx-h1d:color-mix(in srgb,var(--hx-himmel2) 34%,#7f92bd)}
+html[data-hxst=nacht] .hx-buehne[data-jz=winter]{--hx-h1:#3b4884;--hx-h1d:#2d3868}
+html[data-hxst=tag] .hx-buehne[data-jz=winter]{--hx-himmel:#b4d8ea;--hx-himmel2:#eaf5f8;--hx-h2:#86b3b8;--hx-gd:#5b7f8a;--hx-busch:#4e7d72;--hx-v1:#33545d;--hx-v2:#4a707a;--hx-weg:#c9d3d8}
+.hx-buehne[data-fz=winter]{--hx-fl:#dfe7f5;--hx-fw:#f1f5fc;--hx-fh:#c3d4ea}
+.hx-buehne[data-fz=fruehling]{--hx-fl:#ffb3cd;--hx-fw:#9fd79a}
+.hx-buehne[data-fz=sommer]{--hx-fl:#4fae6c;--hx-fw:#7cc48d}
+.hx-buehne[data-fz=herbst]{--hx-fl:#ee7f2d;--hx-fw:#c9a66b;--hx-fh:#e8d3b4}
+html[data-hxst=nacht] .hx-buehne{--hx-fh:#25305f}
+html[data-hxst=abend] .hx-buehne{--hx-fh:#f7a072}
+html[data-hxst=morgen] .hx-buehne{--hx-fh:#ffd0b4}
+.hx-buehne.hx-reist{--hx-fh:#bfe0ef}
+.hx-buehne.hx-reist[data-fz=winter]{--hx-fh:#c3d4ea}.hx-buehne.hx-reist[data-fz=herbst]{--hx-fh:#f0d5a8}
+
+/* Papier: folgt bei „Automatisch“ dem Himmel; fest auf Hell bleibt das gewohnte Papier, fest auf Dunkel das Nachtblau */
+html.haus.hx-auto[data-hxst=morgen]{--bg:#fff1e6;--surface:#fffaf5;--surface-2:#fbe4d5;--surface-3:#f4d5c1;--line:#f3d9c8;--line-2:#e5bfa8;--line-3:#957060;--text:#2c1a23;--muted:#6d5055;--muted-2:#a08086;--ink:#472a44;--ink-fg:#fff6ee;--pos:#107044;--neg:#ab2f26;--warn:#8a5000;--info:#2a55b0}
+html.haus.hx-auto[data-hxst=tag]{--bg:#eff9f4;--surface:#ffffff;--surface-2:#e0f1e8;--surface-3:#cde6d9;--line:#d2e6da;--line-2:#b3d0c1;--line-3:#658073;--text:#15241d;--muted:#486056;--muted-2:#84a094;--ink:#1c4637;--ink-fg:#f3fcf7;--pos:#107044;--neg:#b0322a;--warn:#8a5000}
+html.haus.hx-auto[data-hxst=abend]{--bg:#ffecdb;--surface:#fff8f0;--surface-2:#fbdcc4;--surface-3:#f2caae;--line:#f3d0b6;--line-2:#e2b493;--line-3:#8d6650;--text:#2b1722;--muted:#6b4a4d;--muted-2:#a17e7a;--ink:#512446;--ink-fg:#fff3e6;--pos:#0c673d;--neg:#a32a22;--warn:#824a00;--info:#274fa6}
+html.haus.dark{--bg:#161b36;--surface:#20274a;--surface-2:#2a325b;--surface-3:#364074;--line:#333c67;--line-2:#48528a;--line-3:#7f89bb;--text:#f1eefb;--muted:#b4b8da;--muted-2:#858bb6;--ink:#ffe3a8;--ink-fg:#231a33;--neg:#ff9c92;--info:#a3bdff;
+  --sh-1:0 1px 2px rgba(5,8,25,.4);--sh-2:0 1px 2px rgba(5,8,25,.35),0 12px 30px -14px rgba(5,8,25,.7);--sh-3:0 18px 50px -18px rgba(5,8,25,.85)}
+html.haus body{transition:background-color .8s}
+
+/* ================= 2. Rahmen ================= */
+.hx{position:relative;min-height:100vh}
+.hx-buehne{position:sticky;top:0;z-index:0;height:var(--bh,440px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hx-bild{position:absolute;left:0;right:0;top:0;overflow:hidden;background:var(--hx-himmel);--l-strom:.05;--l-wasser:.05;--l-gas:.05;--px:0;--py:0;contain:layout paint}
+.hx-bild>*{position:absolute}
+.hx-himmel{inset:0;background:linear-gradient(var(--hx-himmel),var(--hx-himmel2) 78%);transition:opacity .8s}
+.hx-buehne[data-w=regen] .hx-himmel{filter:saturate(.45) brightness(.86)}
+.hx-buehne[data-w=knapp] .hx-himmel{filter:saturate(.8) brightness(.97)}
+.hx-ebene{left:0;top:0;width:400px;height:440px;transform-origin:0 0;transition:transform .5s cubic-bezier(.3,.85,.25,1)}
+.hx-ebene svg,.hx-dach svg{display:block;overflow:visible;position:absolute;left:0;top:0}
+.hx-land1{translate:calc(var(--px)*-5px) calc(var(--py)*-3px)}
+.hx-land2{translate:calc(var(--px)*-10px) calc(var(--py)*-5px)}
+.hx-welt{translate:calc(var(--px)*-16px) calc(var(--py)*-8px)}
+.hx-vorn{left:-10%;width:120%;height:0;translate:calc(var(--px)*-34px) calc(var(--py)*-14px);transition:top .5s cubic-bezier(.3,.85,.25,1),opacity .4s;pointer-events:none}
+.hx-vl,.hx-vr{position:absolute;bottom:-12px;height:90px;width:160px}
+.hx-vl{left:0}.hx-vr{right:0}
+.hx-buehne:not([data-jz=fruehling]):not([data-jz=sommer]) .hx-blume{display:none}
+.hx-buehne[data-blick=zimmer] .hx-vorn,.hx-buehne[data-blick=ablesen] .hx-vorn,.hx-buehne[data-blick=album] .hx-vorn,.hx-buehne[data-blick=fern] .hx-vorn{opacity:0}
+.hx-sofort,.hx-sofort *{transition:none!important}
+
+/* Gestirn, Sterne, Wolken */
+.hx-gestirn{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--hx-sonne);box-shadow:0 0 0 14px color-mix(in srgb,var(--hx-hof) 40%,transparent),0 0 60px 30px var(--hx-hof);left:82%;top:max(27%,calc(104px + env(safe-area-inset-top)));translate:calc(var(--px)*-3px) calc(var(--py)*-2px);transition:left 1s,top 1s,opacity .6s}
+html[data-hxst=morgen] .hx-gestirn{left:15%;top:43%}
+html[data-hxst=abend] .hx-gestirn{left:86%;top:45%}
+html[data-hxst=nacht] .hx-gestirn{width:46px;height:46px;margin:-23px 0 0 -23px;left:82%;top:max(27%,calc(96px + env(safe-area-inset-top)));background:radial-gradient(circle at 34% 38%,rgba(150,148,170,.45) 0 4px,transparent 4.6px),radial-gradient(circle at 62% 64%,rgba(150,148,170,.38) 0 6px,transparent 6.6px),radial-gradient(circle at 66% 28%,rgba(150,148,170,.3) 0 3px,transparent 3.6px),var(--hx-sonne)}
+.hx-buehne[data-w=regen] .hx-gestirn{opacity:0}
+.hx-buehne[data-w=knapp] .hx-gestirn{opacity:.85}
+.hx-sterne{inset:0 0 40% 0;opacity:0;transition:opacity .8s;background:
+  radial-gradient(1.6px 1.6px at 11% 30%,#fff 60%,transparent),radial-gradient(1.3px 1.3px at 24% 14%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 38% 34%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 47% 12%,#fff 60%,transparent),radial-gradient(1.7px 1.7px at 58% 26%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 69% 42%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 91% 52%,#fff 60%,transparent),radial-gradient(1.3px 1.3px at 6% 62%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 31% 60%,#fff 60%,transparent)}
+html[data-hxst=nacht] .hx-sterne{opacity:.95}
+html[data-hxst=nacht] .hx-buehne[data-w=regen] .hx-sterne{opacity:0}
+.hx-wolke{width:120px;height:52px;opacity:0;transition:opacity .8s;animation:hx-zieh 46s ease-in-out infinite alternate}
+.hx-wolke.w1{left:4%;top:22%}.hx-wolke.w2{left:58%;top:16%;width:92px;animation-duration:60s}.hx-wolke.w3{left:30%;top:13%;width:150px;height:65px;animation-duration:52s}
+.hx-buehne[data-w=knapp] .w1,.hx-buehne[data-w=knapp] .w2{opacity:.96}
+.hx-buehne[data-w=offen] .w1{opacity:.7}
+.hx-buehne[data-w=regen]{--hx-wolke:#8b93a8}
+html[data-hxst=nacht] .hx-buehne[data-w=regen]{--hx-wolke:#454f7d}
+html[data-hxst=abend] .hx-buehne[data-w=regen],html[data-hxst=morgen] .hx-buehne[data-w=regen]{--hx-wolke:#a58a93}
+.hx-buehne[data-w=regen] .hx-wolke{opacity:.98}
+@keyframes hx-zieh{from{transform:translateX(-14px)}to{transform:translateX(26px)}}
+
+/* Regen und Schnee liegen zwischen Hügeln und Haus – nie davor, sonst fiele es durch die Zimmer */
+.hx-fall{inset:-170px -40px 0;opacity:0;transition:opacity .6s;pointer-events:none}
+.hx-buehne[data-w=regen] .hx-fall{opacity:.8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='160'%3E%3Cg stroke='%23dfe9f7' stroke-width='1.7' stroke-linecap='round' opacity='.85'%3E%3Cpath d='M12 8l-4 15M52 26l-4 15M80 60l-4 15M30 74l-4 15M66 108l-4 15M14 122l-4 15M44 140l-4 14'/%3E%3C/g%3E%3C/svg%3E");background-size:90px 160px;animation:hx-regen .75s linear infinite}
+.hx-buehne[data-w=regen] .hx-fern{opacity:.45;background-size:62px 110px;animation:hx-regen2 .8s linear infinite}
+@keyframes hx-regen{to{transform:translate3d(-40px,160px,0)}}
+@keyframes hx-regen2{to{transform:translate3d(-28px,110px,0)}}
+.hx-buehne[data-jz=winter]:not([data-w=regen]) .hx-fall{opacity:.9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='170'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='20' r='2.2'/%3E%3Ccircle cx='84' cy='38' r='1.6'/%3E%3Ccircle cx='128' cy='84' r='2.4'/%3E%3Ccircle cx='44' cy='96' r='1.5'/%3E%3Ccircle cx='98' cy='132' r='2'/%3E%3Ccircle cx='16' cy='148' r='1.7'/%3E%3C/g%3E%3C/svg%3E");background-size:150px 170px;animation:hx-schnee 9s linear infinite}
+.hx-buehne[data-jz=winter]:not([data-w=regen]) .hx-fern{opacity:.6;background-size:96px 109px;animation:hx-schnee2 11s linear infinite}
+@keyframes hx-schnee{50%{transform:translate3d(12px,85px,0)}to{transform:translate3d(0,170px,0)}}
+@keyframes hx-schnee2{50%{transform:translate3d(-9px,54px,0)}to{transform:translate3d(0,109px,0)}}
+.hx-schnee,.hx-fschnee{opacity:0;transition:opacity .5s}
+.hx-buehne[data-jz=winter] .hx-schnee{opacity:1}
+.hx-buehne[data-fz=winter] .hx-fschnee{opacity:1}
+.hx-buehne[data-jz=winter] .hx-laub{display:none}
+.hx-welt-svg path,.hx-welt-svg rect,.hx-land1 path,.hx-land2 path{transition:fill .5s}
+.hx-nl{fill:#7a5a4a}
+html[data-hxst=nacht] .hx-nl,html[data-hxst=abend] .hx-nl{fill:#ffcf7a}
+
+/* ================= 3. Zimmer ================= */
+.hx-welt>*{position:absolute}
+.hx-dunkel{opacity:calc(var(--hx-nacht)*.42);transition:opacity .45s}
+.hx-dunkel[data-r=strom]{opacity:calc(var(--hx-nacht)*(1 - var(--l-strom)*.92))}
+.hx-dunkel[data-r=wasser]{opacity:calc(var(--hx-nacht)*(.8 - var(--l-wasser)*.6))}
+.hx-dunkel[data-r=gas]{opacity:calc(var(--hx-nacht)*(1 - var(--l-gas)*.9))}
+.hx-teil,.hx-birne,.hx-schein,.hx-feuer,.hx-becken,.hx-tropfen{pointer-events:none}
+.hx-teil svg{display:block}
+.hx-schein{transition:opacity .4s;border-radius:0}
+.hx-s-strom{clip-path:inset(0 16.5px 7px);background:conic-gradient(from 180deg at 64px 18px,transparent 0 0),radial-gradient(70px 80px at 64px 22px,rgba(255,238,170,.95),rgba(255,214,110,.42) 45%,transparent 75%);opacity:calc(var(--l-strom)*.95)}
+.hx-birne{border-radius:0 0 50% 50%;background:#fff2b8;box-shadow:0 0 10px 4px rgba(255,236,160,.9);opacity:calc(.12 + var(--l-strom)*.9);transition:opacity .4s}
+.hx-s-gas{clip-path:inset(0 2.5px 1px);background:radial-gradient(52px 44px at 50px 36px,rgba(255,150,70,.85),rgba(255,120,50,.3) 55%,transparent 78%);opacity:calc(var(--l-gas)*.9)}
+.hx-uhr path{transform-origin:81.25px 26px}.hx-uhr .hx-std{transform:rotate(var(--hx-std))}.hx-uhr .hx-min{transform:rotate(var(--hx-min))}
+.hx-feuer{overflow:hidden}
+.hx-fl{position:absolute!important;left:0!important;top:auto!important;bottom:0;transform-origin:50% 100%;animation:hx-flacker .9s ease-in-out infinite alternate}
+.hx-feuer{transition:transform .4s;transform-origin:50% 100%;transform:scale(calc(.5 + var(--l-gas)*.5),calc(.34 + var(--l-gas)*.62))}
+.hx-fl.f1{width:25px;height:28px}.hx-fl.f2{width:17px;height:21px;left:4px!important;animation-duration:.66s;animation-delay:-.3s}.hx-fl.f3{width:9px;height:12px;left:8px!important;animation-duration:.52s;animation-delay:-.2s}
+@keyframes hx-flacker{from{transform:scale(1,.93) skewX(-3deg)}to{transform:scale(.93,1.05) skewX(4deg)}}
+.hx-becken{overflow:hidden;border-radius:0 0 19px 19px}
+.hx-stand{position:absolute;left:0;right:0;top:0;height:40px;transform:translateY(calc(25px - var(--l-wasser)*22px));transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.hx-welle{position:absolute;left:0;top:0;animation:hx-welle 3.400s linear infinite}
+.hx-w2{animation-duration:2.500s;animation-direction:reverse;top:1px}
+@keyframes hx-welle{to{transform:translateX(-56px)}}
+html[data-hxst=nacht] .hx-becken{filter:brightness(.8)}
+.hx-tropfen{border-radius:60% 60% 50% 50%;background:#5cc3ee;animation:hx-tropf 2.800s ease-in infinite}
+@keyframes hx-tropf{0%{transform:scale(0)}20%{transform:scale(1)}55%{transform:translateY(12px)}56%,100%{transform:translateY(12px) scale(0)}}
+.hx-ente{display:none;position:absolute;left:36px;top:-8px;width:16px;height:14px;pointer-events:auto;animation:hx-schaukel 2.600s ease-in-out infinite alternate}
+.hx-extras .hx-ente{display:block}
+.hx-ente svg{display:block}
+.hx-ente.hops svg{animation:hx-hops .5s cubic-bezier(.3,1.500,.5,1)}
+@keyframes hx-hops{40%{transform:translateY(-9px) rotate(-14deg)}}
+@keyframes hx-schaukel{from{transform:rotate(-5deg)}to{transform:rotate(6deg) translateX(5px)}}
+.hx-katze-tag,.hx-katze-nacht{display:none;pointer-events:none}
+.hx-extras .hx-katze-tag{display:block}
+html[data-hxst=nacht] .hx-extras .hx-katze-tag{display:none}
+html[data-hxst=nacht] .hx-extras .hx-katze-nacht{display:block}
+.hx-katze-nacht{position:absolute;left:226px;top:73px}
+.hx-katze-nacht svg{position:static!important}
+.hx-tuer{border-radius:8px}
+.hx-tuer::after{content:"";position:absolute;inset:0;border-radius:8px;background:#fff;opacity:0;transition:opacity .2s}
+@media (hover:hover){.hx-tuer:hover::after{opacity:.13}}
+.hx-tuer:active::after{opacity:.2}
+.hx-buehne:not([data-blick=haus]) .hx-tuer,.hx-buehne[data-dach=auf] .hx-tuer{pointer-events:none}
+
+/* Dach, Rauch, Briefkasten, Lichterkette */
+.hx-dach{left:0;top:0;width:400px;height:440px;transform-origin:320px 171px;transition:transform .5s cubic-bezier(.3,1.250,.45,1);pointer-events:none}
+.hx-dachknopf{position:absolute;left:78px;top:92px;width:244px;height:78px;pointer-events:auto;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+.hx-buehne:not([data-blick=haus]) .hx-dachknopf{pointer-events:none}
+.hx-dach .hx-kette,.hx-ebene .hx-kette,.hx-welt .hx-kette{display:none}
+.hx-advent .hx-dach .hx-kette,.hx-advent .hx-ebene .hx-kette,.hx-advent .hx-welt .hx-kette{display:block}
+.hx-lk0{animation:hx-blink 1.800s ease-in-out infinite alternate}.hx-lk1{animation:hx-blink 1.800s ease-in-out -1.800s infinite alternate}
+@keyframes hx-blink{from{opacity:1}to{opacity:.38}}
+.hx-rauch{left:252px;top:58px;width:16px;height:20px;pointer-events:none;opacity:calc(var(--l-gas)*.9);transition:opacity .4s}
+.hx-rauch i{position:absolute;left:3px;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--hx-wolke);animation:hx-rauch 4.500s ease-out infinite}
+.hx-rauch i:nth-child(2){animation-delay:-1.500s}.hx-rauch i:nth-child(3){animation-delay:-3s}
+@keyframes hx-rauch{0%{transform:translate(0,4px) scale(.4);opacity:0}15%{opacity:.8}100%{transform:translate(20px,-44px) scale(1.700);opacity:0}}
+.hx-buehne[data-dach=auf] .hx-rauch{opacity:0}
+.hx-kasten{border-radius:8px}
+.hx-kasten svg{position:static!important;overflow:visible}
+.hx-kasten::after{content:"";position:absolute;inset:-4px -8px}
+.hx-fahne{transform:rotate(90deg);transform-box:fill-box;transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,1.600,.5,1)}
+.hx-kasten.voll .hx-fahne{transform:none}
+.hx-kzahl{position:absolute;left:-4px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fffaf2;color:#8d2a14;font-size:12px;line-height:20px;font-weight:var(--fw-strong);text-align:center;box-shadow:0 1.500px 3px rgba(43,24,48,.35)}
+.hx-buehne:not([data-blick=haus]) .hx-kasten{pointer-events:none}
+/* Feuerwerk an Silvester und Neujahr */
+.hx-raketen{display:none;inset:0 0 45% 0}
+html[data-hxst=nacht] .hx-silvester .hx-raketen{display:block}
+.hx-raketen i{position:absolute;width:5px;height:5px;border-radius:50%;color:#ffd27a;box-shadow:0 -34px currentColor,24px -24px currentColor,34px 0 currentColor,24px 24px currentColor,0 34px currentColor,-24px 24px currentColor,-34px 0 currentColor,-24px -24px currentColor;animation:hx-knall 2.600s ease-out infinite}
+.hx-raketen i:nth-child(1){left:22%;top:34%}.hx-raketen i:nth-child(2){left:52%;top:22%;color:#ff8d80;animation-delay:-.9s}.hx-raketen i:nth-child(3){left:72%;top:46%;color:#7ddcff;animation-delay:-1.700s}
+@keyframes hx-knall{0%{transform:scale(0);opacity:1}45%{transform:scale(1);opacity:1}80%,100%{transform:scale(1.250) translateY(8px);opacity:0}}
+/* ruht, wenn das Papier die Bühne bedeckt oder die Seite im Hintergrund liegt */
+.hx-ruht *{animation-play-state:paused!important}
+
+/* ================= 4. Papier und Rahmen ================= */
+html.haus{scroll-padding-bottom:calc(96px + var(--unten));scroll-padding-top:calc(14px + var(--oben))}
+html.haus body{background:var(--bg)}
+html.haus body::before{opacity:0;transition:opacity .15s}
+html.haus.hx-hoch body::before{opacity:1}
+/* Eigenes [hidden] nötig: display aus Klassen darf es nie schlagen */
+.hx [hidden]{display:none!important}
+.hx-papier.main{position:relative;z-index:2;max-width:none;margin:-28px 0 0;padding:24px 16px calc(112px + var(--unten));min-height:calc(100vh - var(--hx-bh,440px) + 28px);background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -1px 0 color-mix(in srgb,var(--surface) 70%,transparent),0 -10px 26px -10px rgba(43,24,48,.4);transition:background-color .8s}
+/* zweite Papierlage dahinter */
+.hx-papier.main::before{content:"";position:absolute;z-index:-1;left:10px;right:10px;top:-7px;height:40px;border-radius:26px 26px 0 0;background:color-mix(in srgb,var(--bg) 68%,var(--hx-gd));}
+.hx-papier.main::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--bg)}
+.hx-papier.m-form{padding-bottom:0}
+html.hx-ohne .hx-papier.main:not(.m-form){padding-bottom:calc(28px + var(--unten))}
+.hx-neu>*{animation:hx-rein .32s cubic-bezier(.2,.8,.2,1) both}
+.hx-neu>*:nth-child(2){animation-delay:.03s}.hx-neu>*:nth-child(3){animation-delay:.06s}.hx-neu>*:nth-child(n+4){animation-delay:.09s}
+.hx-neu.m-form>*,.hx-neu.b-fern>*{animation-name:hx-auf}
+@keyframes hx-rein{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes hx-auf{from{opacity:.3}to{opacity:1}}
+/* Stage-Kopf: Haushalt, All-Home, Zurück, Zimmer */
+.hx-kopf{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(10px + var(--oben)) 12px 0;pointer-events:none}
+.hx-kopf>*{pointer-events:auto}
+.hx-luft{flex:1;pointer-events:none!important}
+.hx-chip{display:inline-flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:0 14px 0 12px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--text);font-size:var(--fs2);font-weight:var(--fw-title);box-shadow:0 2px 0 rgba(43,24,48,.14),0 6px 16px -8px rgba(43,24,48,.4)}
+.hx-chip .hx-cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+.hx-ah{flex:none;padding:0 12px 0 14px}
+.hx-weg{padding-left:8px;flex:none}
+.hx-chip:active,.hx-rund:active{transform:translateY(1px)}
+.hx-zw-nav{display:flex;gap:4px;padding:0;border-radius:var(--r-pill);background:color-mix(in srgb,var(--surface) 90%,transparent);box-shadow:0 2px 0 rgba(43,24,48,.14),0 6px 16px -8px rgba(43,24,48,.4)}
+.hx-rund{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted);transition:background .2s,color .2s}
+.hx-rund.an{background:color-mix(in srgb,var(--c) 24%,var(--surface));color:var(--text)}
+/* schwebende Leiste */
+.hx-leiste{position:fixed;z-index:40;left:50%;bottom:calc(14px + var(--unten));transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 3px 0 rgba(43,24,48,.12),0 16px 34px -14px rgba(43,24,48,.55)}
+.hx-leiste a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:78px;height:50px;padding:0 14px;border-radius:var(--r-pill);color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label);flex-direction:column;gap:1px;line-height:1.15;font-size:var(--fs1);transition:background .2s,color .2s}
+.hx-leiste a[aria-current]{color:var(--text);background:var(--surface-2)}
+.hx-leiste a.lese{background:var(--ink);color:var(--ink-fg);min-width:92px}
+.hx-leiste a.lese[aria-current]{box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 26%,transparent)}
+.hx-leiste a:active{transform:scale(.97)}
+.hx-leiste .zahl{position:absolute;right:9px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c4391b;color:#fff;font-style:normal;font-size:12px;line-height:20px;font-weight:var(--fw-strong);text-align:center}
+html.haus #toast{bottom:calc(88px + var(--unten))}
+html.haus.hx-ohne #toast{bottom:calc(22px + var(--unten))}
+html.haus #toast.top{bottom:auto}
+.hx .updbar,.hx .netbar{margin-bottom:14px}
+
+/* ================= 5. Bausteine ================= */
+.hx-spalten{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.hx-spalten>div{min-width:0}
+.hx-spalten>div>*+*{margin-top:12px}
+.hx-karte{background:var(--surface);border-radius:var(--r-lg);box-shadow:0 1px 0 rgba(43,24,48,.05),0 8px 22px -16px rgba(43,24,48,.45);border:1px solid var(--line)}
+.hx-papier .card{box-shadow:0 1px 0 rgba(43,24,48,.05),0 8px 22px -16px rgba(43,24,48,.45)}
+.hx-papier .btn:active{transform:translateY(1px)}
+/* Prognose: Hauptzahl auf dem Papier, ohne Kasten */
+.hx-papier :is(.pt,.mgrp,.sect){margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+.hx{--hx-i:14px}/* ein Innenrand für alle Karten */
+.hx-prog{display:grid;gap:12px}
+.hx-pk{display:block;width:100%;text-align:left;padding:2px 0;border-radius:var(--r)}
+.hx-pk .lbl{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
+.hx-pk .big{display:block;font-size:calc(2.75rem*var(--k,1));line-height:1.12;font-weight:850;letter-spacing:-.03em;white-space:nowrap}
+.hx-wt{display:flex;align-items:center;gap:8px;min-height:26px;color:var(--text);font-weight:var(--fw-label);font-size:var(--fs3)}
+.hx-wb{flex:none;overflow:visible}
+.hx-saldo{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 var(--hx-i);border-radius:var(--r);background:var(--surface);border:1px solid var(--line);font-size:var(--fs3);font-weight:var(--fw-meta)}
+.hx-saldo span{flex:1;text-align:left;color:var(--muted)}
+.hx-saldo b{font-size:var(--fs4)}
+.hx-saldo .ico,.hx-mehrpost .ico,.hx-zeile>.ico,.hx-zet .ico{color:var(--muted)}
+.hx-faellig{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:var(--r-lg);background:var(--ink);color:var(--ink-fg);box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 70%,#000),0 14px 26px -16px rgba(43,24,48,.8)}
+.hx-faellig .dots{display:flex}.hx-faellig .dots .cb{width:36px;height:36px;border:2px solid var(--ink);background:var(--surface)}.hx-faellig .dots .cb+.cb{margin-left:-12px}
+.hx-faellig .dt{flex:1;min-width:0;line-height:1.25}.hx-faellig .dt b,.hx-faellig .dt small{display:block}.hx-faellig .dt small{opacity:.82}
+.hx-faellig .go{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:var(--r-pill);background:var(--ink-fg);color:var(--ink);font-weight:var(--fw-title);font-size:var(--fs3)}
+.hx-erledigt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 0;color:var(--pos);font-weight:var(--fw-label);font-size:var(--fs3)}
+.hx-flow>.hx-erledigt{margin-bottom:10px}
+.hx-erledigt small{color:var(--muted);font-weight:var(--fw-meta)}
+.hx-gruss{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:14px;border-radius:var(--r-lg);background:var(--surface-2);margin-bottom:2px}
+.hx-gruss b,.hx-gruss span{display:block}.hx-gruss div>span{color:var(--muted);font-size:var(--fs3)}
+.hx-gi{display:grid!important;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);color:var(--text)}
+.hx-gk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* Briefe */
+.hx-brief .sug{position:relative;border:0;border-radius:6px 6px var(--r) var(--r);background:var(--surface);box-shadow:0 1px 0 rgba(43,24,48,.06),0 10px 22px -14px rgba(43,24,48,.5);padding:20px calc(var(--hx-i) + 1px) calc(var(--hx-i) + 1px)}
+.hx-brief .sug::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(135deg,#d8552f 0 9px,var(--surface) 9px 16px,#2f7fae 16px 25px,var(--surface) 25px 32px)}
+.hx-mehrpost{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0;color:var(--text);font-weight:var(--fw-label);font-size:var(--fs3);text-align:left}
+.hx-mehrpost .ico{margin-left:auto}.hx-bb{flex:none}
+.hx-blaettern{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;color:var(--muted);font-weight:var(--fw-label);font-size:var(--fs3)}
+.hx-blaettern .ibtn{width:44px;height:44px}.hx-blaettern .ibtn:first-child .ico{transform:scaleX(-1)}.hx-blaettern .ibtn[disabled]{opacity:.35}
+.hx-nix{color:var(--muted);font-weight:var(--fw-meta);margin:4px 0 14px}
+/* Zeilen je Bereich */
+.hx-liste{padding:4px var(--hx-i)}
+.hx-zeile{display:flex;align-items:center;gap:12px;min-height:64px;padding:9px 0}
+.hx-zeile+.hx-zeile{border-top:1px solid var(--line)}
+.hx-zt{flex:1;min-width:0;line-height:1.3}.hx-zt b,.hx-zt small{display:block}.hx-zt small{color:var(--muted);font-weight:var(--fw-meta)}
+.hx-zv{text-align:right;line-height:1.3}.hx-zv b{display:block}
+.hx-tr{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label);white-space:nowrap}
+.hx-tr.mehr{color:var(--neg)}.hx-tr.wen{color:var(--pos)}
+.hx-fuss{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 4px;font-size:var(--fs2);color:var(--muted);font-weight:var(--fw-meta)}
+.hx-fuss span{flex:1;min-width:0}.hx-fuss .ico{color:var(--pos)}
+
+/* ================= 6. Unter dem Dach ================= */
+.hx-zettel{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:min(330px,calc(100% - 44px));max-height:calc(var(--bh)*.62);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;display:grid;gap:6px;padding:4px 4px 0}
+.hx-zs{display:grid;gap:6px}
+.hx-zet{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:5px 12px 5px 8px;text-align:left;border-radius:5px;background:var(--surface);color:var(--text);box-shadow:0 2px 0 rgba(43,24,48,.16),0 8px 16px -8px rgba(43,24,48,.5);animation:hx-zet .42s cubic-bezier(.3,1.300,.5,1) both;animation-delay:calc(var(--n)*45ms + 80ms)}
+.hx-zet .hx-zt{line-height:1.22}.hx-zet .hx-zt b{font-size:var(--fs3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hx-zet .hx-zt i{font-style:normal;font-weight:var(--fw-meta);color:var(--muted)}
+.hx-zet small{font-size:var(--fs1)}
+.hx-zet.album{min-height:46px}
+@keyframes hx-zet{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+.hx-buehne[data-dach=auf] .hx-vorn{opacity:0}
+
+/* ================= 7. Zimmer ================= */
+.hx-zimmerkopf h1{margin:0;font-size:var(--fs7);font-weight:850;letter-spacing:-.02em;line-height:1.15}
+.hx-zimmerkopf p{margin:2px 0 0;color:var(--muted);font-weight:var(--fw-label);font-size:var(--fs3)}
+.hx-paar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hx-paar>div{padding:10px var(--hx-i);border-radius:var(--r);background:var(--surface);border:1px solid var(--line);min-width:0}
+.hx-paar span{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta)}
+.hx-paar b{font-size:var(--fs5);font-weight:var(--fw-strong);white-space:nowrap}
+.hx-reise{padding:var(--hx-i)}
+.hx-rk{display:flex;align-items:center;gap:8px}
+.hx-rk .sel{flex:0 1 auto;min-width:0;padding:0 4px 0 11px;font-size:var(--fs3);background-color:var(--surface-2);border-color:transparent}
+@media (max-width:420px){.hx-luft+.sel{margin-left:auto}.hx-rk .hx-luft{display:none}.hx-rk .seg button{padding-left:8px;padding-right:8px}}
+.hx-spiel{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface-2);color:var(--text)}
+.hx-info{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;min-height:58px;padding:12px 0 8px;line-height:1.25}
+.hx-info .mo{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}.hx-info .mo i{font-style:normal;padding:1px 7px;border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--fs1)}
+.hx-info b{font-size:var(--fs6);font-weight:var(--fw-strong);white-space:nowrap}
+.hx-info .re{display:flex;flex-direction:column;align-items:flex-end;gap:1px;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta);text-align:right}
+.hx-balken{display:flex;height:172px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;border-radius:var(--r-sm)}
+.hx-bk{flex:1 1 0;min-width:0;display:flex;flex-direction:column;border-radius:var(--r-xs);transition:background .15s}
+.hx-bk>*{pointer-events:none}
+.hx-bs{position:relative;flex:1;margin:4px 12% 0;border-bottom:1px solid var(--line-2)}
+.hx-bs i{position:absolute}
+.hx-bs .v{left:0;right:0;bottom:0;min-height:3px;border-radius:6px 6px 0 0;background:var(--c);opacity:.55;transition:opacity .15s,height .35s cubic-bezier(.3,1.200,.5,1)}
+.hx-bk.syn .v{background:repeating-linear-gradient(135deg,var(--c) 0 4px,color-mix(in srgb,var(--c) 55%,transparent) 4px 8px)}
+.hx-bk.fc .v{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,transparent) 0 2px,transparent 2px 6px);border:1.500px dashed var(--c);border-bottom:0;opacity:.8}
+.hx-bs .vj{left:-12%;right:-12%;height:3px;margin-bottom:-1px;border-radius:2px;background:var(--text);opacity:.62}
+.hx-bs .ab{left:-16%;right:-16%;height:0;border-top:2px dotted var(--muted)}
+.hx-bk em{font-style:normal;text-align:center;font-size:var(--fs1);font-weight:var(--fw-meta);color:var(--muted);line-height:24px;overflow:hidden}
+.hx-bk em b{font-weight:inherit}.hx-bk em i{display:none;font-style:normal}
+@media (max-width:620px),(min-width:900px) and (max-width:1250px){.hx-bk em b{display:none}.hx-bk em i{display:block}.hx-bk.an em{overflow:visible;white-space:nowrap}.hx-bk.an em b{display:block;margin:0 -10px}.hx-bk.an em i{display:none}}
+.hx-bk.an{background:var(--surface-2)}
+.hx-bk.an .v{opacity:1}.hx-bk.an em{color:var(--text);font-weight:var(--fw-strong)}
+.hx-legende{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 0 0;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-meta)}
+.hx-legende span{display:inline-flex;align-items:center;gap:6px}.hx-legende i{display:inline-block;width:14px}
+.hx-legende .l1{height:10px;border-radius:3px;background:var(--c)}.hx-legende .l2{height:3px;border-radius:2px;background:var(--text);opacity:.62}.hx-legende .l3{border-top:2px dotted var(--muted)}.hx-legende .l4{height:10px;border-radius:3px;border:1.500px dashed var(--c)}
+.hx-leer{padding:18px}.hx-leer p{margin:0 0 14px;color:var(--muted);font-weight:var(--fw-meta)}
+/* Kommode */
+.hx-kommode{position:relative;padding:10px 10px 12px;border-radius:14px;background:linear-gradient(#a8693c,#93562c);box-shadow:0 3px 0 #6e3f20,0 14px 28px -16px rgba(43,24,48,.7)}
+.hx-kommode::before,.hx-kommode::after{content:"";position:absolute;bottom:-11px;width:16px;height:10px;border-radius:0 0 5px 5px;background:#6e3f20;z-index:-1}
+.hx-kommode::before{left:18px}.hx-kommode::after{right:18px}
+.hx-papier .hx-kommode{margin-bottom:14px}
+html.haus.dark .hx-kommode{background:linear-gradient(#74492f,#613a24);box-shadow:0 3px 0 #452817,0 14px 28px -16px rgba(0,0,0,.8)}
+html.haus.dark .hx-kommode::before,html.haus.dark .hx-kommode::after{background:#452817}
+.hx-lade+.hx-lade{margin-top:8px}
+.hx-front{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:9px 46px 9px 14px;text-align:left;border-radius:9px;background:#f7e6cf;color:#38200f;box-shadow:inset 0 1px 0 #fffaf2,0 2px 0 rgba(56,32,15,.45);transition:transform .2s,box-shadow .2s}
+html.haus.dark .hx-front{background:#4a3a4f;color:#f6ecf5;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 rgba(0,0,0,.45)}
+.hx-lt{flex:1;min-width:0;line-height:1.3}.hx-lt b,.hx-lt small{display:block}.hx-lt small{color:#6d4a30;font-weight:var(--fw-meta);overflow-wrap:anywhere}
+html.haus.dark .hx-lt small{color:#cdbad0}
+.hx-front .pos-t{color:#0f6a3e}.hx-front .neg-t{color:#a82c22}
+html.haus.dark .hx-front .pos-t{color:var(--pos)}html.haus.dark .hx-front .neg-t{color:#ffa399}
+.hx-front>b{white-space:nowrap;font-size:var(--fs3)}
+.hx-griff{position:absolute;right:15px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#ffe6a8,#c98a2b 62%,#8d5a17);box-shadow:0 2px 2px rgba(56,32,15,.4)}
+.hx-pkt{display:grid;place-items:center;flex:none;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#c4391b;color:#fff;font-size:var(--fs2);font-weight:var(--fw-strong)}
+.hx-lade.offen .hx-front{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,250,242,.6),0 0 0 rgba(56,32,15,0)}
+.hx-fach{overflow:hidden;container:hxfach/inline-size}
+/* Monatszeile in der schmalen Schublade: Monat + Saldo, Verbrauch · Kosten, Stand – statt drei gequetschter Spalten */
+@container hxfach (max-width:400px){
+  .hx-fach .vrow2{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px}.hx-fach .vrow2 .vm{display:contents}
+  .hx-fach .vrow2 .vm>b{grid-area:1/1;align-self:center}.hx-fach .vrow2>.pill{grid-area:1/2}
+  .hx-fach .vrow2 .vv{grid-area:2/1/auto/span 2;display:flex;flex-wrap:wrap;gap:0 .8em;justify-content:flex-start}.hx-fach .vrow2 .vm>small{grid-area:3/1/auto/span 2}
+}
+.hx-inhalt{margin-top:6px;padding:14px 12px;border-radius:8px;background:var(--surface);box-shadow:inset 0 7px 9px -7px rgba(56,32,15,.45)}
+.hx-inhalt>*:first-child{margin-top:0}
+.hx-inhalt .seg.wide{margin:0 0 12px}
+.hx-inhalt .vact:first-child,.hx-inhalt .drow:first-child{margin-top:0;padding-top:0;border-top:0}
+.hx-inhalt .card{box-shadow:none}
+.hx-inhalt .vline span{overflow-wrap:anywhere}
+
+/* ================= 8. Ablesen ================= */
+.hx-flow{max-width:560px;margin:0 auto}
+.hx-flow .fhead{margin-top:-8px}.hx-flow .fhead>:first-child{margin-left:-12px}
+.hx-flow .mhead{margin-bottom:14px}
+.hx-flow h1{margin:0;font-size:var(--fs6);font-weight:var(--fw-strong);line-height:1.2}
+.hx-platte{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 12px 14px 14px;border-radius:20px;background:linear-gradient(#3b2440,#2a1830);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.35),0 14px 26px -16px rgba(43,24,48,.9)}
+html.haus.dark .hx-platte{background:linear-gradient(#0f1330,#0a0d22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 -3px 0 rgba(0,0,0,.4)}
+.hx-raeder{display:flex;flex:0 1 auto;gap:4px;min-width:0;justify-content:center;align-items:flex-end;--rh:44px}
+.hx-rad{position:relative;flex:0 1 auto;width:52px;min-width:0;height:92px;overflow:hidden;border-radius:9px;background:#fffaf2;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.hx-rad.zieht{cursor:grabbing}
+/* Tastatur: auf dem Bild doppelter Rahmen, hell und dunkel, damit er vor jedem Himmel zu sehen ist */
+.hx-buehne :focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 7px #2b1830}
+.hx-rad:focus-visible{outline:3px solid #ffd27a;outline-offset:2px;border-radius:9px}
+.hx-rad.zieht:focus-visible{outline:0}
+.hx-band{display:block;padding-top:24px}
+.hx-band i{display:block;height:var(--rh);line-height:var(--rh);text-align:center;font-style:normal;font-size:32px;font-weight:650;color:#231f1a;transition:color .3s;font-variant-numeric:tabular-nums}
+.hx-rad.rot{background:#ffe9e3}.hx-rad.rot .hx-band i{color:#b3261a}
+.hx-rad::after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(rgba(43,24,48,.5),rgba(43,24,48,.14) 22%,transparent 34%,transparent 66%,rgba(43,24,48,.14) 78%,rgba(43,24,48,.5));pointer-events:none}
+.hx-zw.blass .hx-band i{color:#a2978a}.hx-zw.blass .rot .hx-band i{color:#dc9a90}
+.hx-zw.eng .hx-raeder{gap:3px}.hx-zw.eng .hx-band i{font-size:27px}
+.hx-zw.eng .hx-platte{padding:12px 10px;gap:8px}
+.hx-komma{flex:none;width:7px;text-align:center;color:#fff3e2;font-size:26px;font-weight:800;line-height:1;padding-bottom:20px;margin:0 -1px}
+.hx-eh{flex:none;color:#e9d9ec;font-weight:var(--fw-title);font-size:var(--fs3)}
+.hx-zk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hx-zk:has(.minp){grid-template-columns:1fr auto}
+.hx-zk .minp input{font-size:var(--fs6)}
+.hx-flow .hint{min-height:24px;margin:12px 0 0}
+.hx-kosten{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;min-height:26px;padding:2px 0 0;font-weight:var(--fw-label);font-size:var(--fs3)}
+.hx-kosten b{font-size:var(--fs5)}
+.hx-flow .dateline{margin-top:12px}
+.hx-flow .factions{margin-top:16px}
+.hx-flow .frow2{flex-wrap:wrap;gap:0 6px}
+/* Fertig */
+.hx-fertig{text-align:center;margin-bottom:14px}
+.hx-fertig h1{margin:0;font-size:var(--fs7);font-weight:850;letter-spacing:-.02em}
+.hx-fertig p{margin:2px 0 14px;color:var(--muted);font-weight:var(--fw-meta)}
+.hx-neuekarte{width:150px;animation:hx-karte .7s .25s cubic-bezier(.3,1.300,.5,1) both}
+.hx-neuekarte .hx-ka{width:150px}
+@keyframes hx-karte{from{opacity:0;transform:translateY(-60px) rotate(-16deg) scale(.7)}to{opacity:1;transform:rotate(-3deg)}}
+.hx-schauer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.hx-schauer i{position:absolute;top:-14px;width:11px;height:11px;border-radius:2px;animation:hx-schauer 1.300s var(--d) cubic-bezier(.3,.2,.7,1) both}
+.hx-schauer.winter i{border-radius:50%;width:9px;height:9px}.hx-schauer.fruehling i,.hx-schauer.herbst i{border-radius:0 70% 0 70%;width:13px;height:13px}
+@keyframes hx-schauer{0%{transform:none;opacity:0}12%{opacity:1}80%{opacity:1}100%{transform:translate(var(--x),calc(var(--bh)*.96)) rotate(var(--r));opacity:0}}
+
+/* ================= 9. Album und Blätter ================= */
+.hx-karten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hx-jahr .sect small{color:var(--muted);font-weight:var(--fw-meta)}
+.hx-ka{display:block;width:100%;height:auto;border-radius:10px;background:#fffaf2;box-shadow:0 0 0 3px #fffaf2,0 2px 0 3px rgba(43,24,48,.12),0 10px 18px -8px rgba(43,24,48,.5)}
+.hx-kk{border-radius:12px;transition:transform .2s cubic-bezier(.3,1.400,.5,1)}
+.hx-kk:nth-child(3n+1){transform:rotate(-1.200deg)}.hx-kk:nth-child(3n){transform:rotate(1.100deg)}
+@media (hover:hover){.hx-kk:hover{transform:translateY(-4px) rotate(0)}}
+.hx-kk:active{transform:scale(.97)}
+.hx-platz{display:grid;place-items:center;aspect-ratio:120/150;border-radius:10px;border:2px dashed var(--line-2);color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta)}
+.hx-kbl{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:start}
+.hx-kbl .hx-ka{margin:3px}
+.hx-kz .hx-zeile{min-height:56px;gap:10px;padding:6px 0}
+@media (max-width:430px){.hx-kbl{grid-template-columns:1fr;justify-items:center}.hx-kbl .hx-ka{width:150px}.hx-kz{width:100%}}
+.hx-summe{display:flex;justify-content:space-between;gap:12px;padding:12px 0 2px;border-top:1px solid var(--line);font-weight:var(--fw-label)}
+.hx-jz{text-align:center;padding-bottom:12px}.hx-jz span,.hx-jz small{display:block;color:var(--muted);font-weight:var(--fw-meta)}.hx-jz b{font-size:var(--fs7);font-weight:850}
+.hx-jk{display:flex;justify-content:center;gap:22px;margin:4px 0 12px}.hx-jk figure{margin:0;width:112px;text-align:center}.hx-jk figure:first-child svg{transform:rotate(-2deg)}.hx-jk figure:last-child svg{transform:rotate(2deg)}.hx-jk figcaption{margin-top:10px;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta)}
+.scrim.hx-klar.on{background:rgba(21,19,30,.12)}
+.hx-wz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px}
+.hx-wz .big{font-size:2.25rem;font-weight:850;letter-spacing:-.02em;line-height:1.15}.hx-wz>span:last-child{display:inline-flex;align-items:center;gap:8px;font-weight:var(--fw-label)}
+.hx-wv label{display:flex;justify-content:space-between;margin-top:16px;font-weight:var(--fw-label)}
+.hx-wv input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);touch-action:pan-y}
+.hx-ws{display:flex;justify-content:space-between;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-meta)}
+.hx-wv p{min-height:24px;margin:12px 0 0;color:var(--muted);font-weight:var(--fw-meta)}
+.hx .formfuss{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;display:flex;flex-wrap:wrap;z-index:8}.hx .formfuss .btn{flex:1 1 auto}.hx .formfuss .btn:first-child{flex-grow:2}
+.hx-papier .memcard .ell{white-space:normal;overflow-wrap:anywhere}
+.hx-papier .mrow2:has(>.btn){flex-wrap:wrap}.hx-papier .mrow2:has(>.btn)>.mt2{flex:1 1 9em}.hx-papier .ell{min-width:0;max-width:100%}
+
+/* ================= 10. Rechner: Haus links, Papier rechts ================= */
+@media (min-width:900px),(min-width:640px) and (max-height:480px){
+  .hx{--hx-l:46vw;--hx-i:18px;padding-left:var(--hx-l)}
+  .hx-buehne{position:fixed;left:0;top:0;width:calc(var(--hx-l) + 30px);height:100vh}
+  .hx-papier{--hx-r:40px}
+  .hx-papier.main{margin:0;padding:34px var(--hx-r) 64px;min-height:100vh;border-radius:30px 0 0 30px;box-shadow:-10px 0 30px -12px rgba(43,24,48,.45)}
+  .hx-papier.main::before{left:-8px;right:auto;top:12px;bottom:12px;width:44px;height:auto;border-radius:28px 0 0 28px}
+  .hx-papier.m-form{padding-bottom:0}
+  html.hx-ohne .hx-papier.main:not(.m-form){padding-bottom:48px}
+  .hx-kopf{padding:18px 50px 0 20px}
+  .hx-leiste{left:calc(23vw);bottom:26px}
+  .hx-leiste a{min-width:92px;height:54px}
+  .hx-zettel{left:calc((100% - 30px)/2);width:min(400px,calc(100% - 90px))}
+  .hx .formfuss{margin-left:calc(var(--hx-r)*-1);margin-right:calc(var(--hx-r)*-1);padding-left:var(--hx-r);padding-right:var(--hx-r)}.hx .formfuss .btn,.hx .formfuss .btn:first-child{flex:0 0 auto}
+  .hx-karten{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  html.haus #toast,html.haus.hx-ohne #toast{bottom:28px;left:73vw}
+  html.haus #toast.top{left:50%}
+  .hx-spalten>div>*+*{margin-top:14px}
+  .hx-pk .big{font-size:calc(3.500rem*var(--k,1))}
+  .hx-chip .hx-cn{max-width:18vw}
+  .hx-balken{height:210px}
+  .hx .vlgrid,.hx .abrgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:1300px){.hx-papier{--hx-r:56px}.hx-papier.main{padding-top:44px;padding-bottom:72px}}
+@media (min-width:1700px){
+  .hx{--hx-l:42vw}.hx-leiste{left:21vw}
+  .hx-papier.b-fern{--hx-r:max(56px,calc((100vw - var(--hx-l) - 940px)/2))}.hx-papier :is(.msub,.tfseite,.tfki,.tfbusy){max-width:none}
+  .hx-spalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  .hx-karten{grid-template-columns:repeat(6,minmax(0,1fr))}
+  html.haus #toast,html.haus.hx-ohne #toast{left:71vw}
+}
+@media (min-width:2300px){.hx{--hx-l:38vw}.hx-leiste{left:19vw}.hx-papier:not(.b-fern){--hx-r:max(80px,calc((100vw - var(--hx-l) - 1320px)/2))}}
+/* sehr schmale Handys und große Systemschrift */
+@media (max-width:350px){.hx-rk{flex-wrap:wrap}.hx-rk .seg{flex:1 1 100%}.hx-rk .seg button{flex:1}.hx-ah{display:none}.hx-leiste a{min-width:66px;padding:0 10px}.hx-info{flex-wrap:wrap}.hx-faellig .dots .cb:nth-child(n+2){display:none}}
+/* Handy quer: zwei Spalten wie am Rechner, alles eine Nummer kleiner */
+@media (min-width:640px) and (max-height:480px){
+  .hx{--hx-i:14px}
+  .hx-papier{--hx-r:22px}
+  .hx-papier.main{padding:18px var(--hx-r) 40px;border-radius:22px 0 0 22px}.hx-papier.main::before{border-radius:20px 0 0 20px}
+  html.hx-ohne .hx-papier.main:not(.m-form){padding-bottom:30px}
+  .hx-kopf{padding:calc(var(--oben,0px) + 8px) 42px 0 max(12px,env(safe-area-inset-left))}
+  .hx-leiste{bottom:10px;padding:4px}.hx-leiste a{min-width:74px;height:46px;gap:1px}
+  .hx-buehne[data-dach=auf] .hx-kopf{visibility:hidden}
+  .hx-karten{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.hx-kk:nth-child(n){transform:none}}

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-MT09yhSKUmnXQCJICSxCtKwzT03RdaYzaxjQbPV/nWs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-bpkoGtk8OoIgFU44LKhyotiJGbA7MRps1a67ORZ3KwE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AllTrack">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-klein.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png?v=9" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png?v=9">
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* 7.14.0: Nie in einem fremden Rahmen laufen (Klickfallen) – GitHub Pages kann frame-ancestors nicht senden */
@@ -472,6 +472,11 @@ details.more summary{cursor:pointer;font-weight:var(--fw-label);color:var(--mute
 .dfuss{display:flex;justify-content:center;border-top:1px solid var(--line);margin:16px 0 0;padding-top:8px}
 .dfuss .opt{width:auto;justify-content:center}
 .opt.rot{color:var(--neg)}
+/* Haus-Design im Darstellung-Blatt (8.0.0) */
+.dhaus{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.dbild{display:block;width:100%;height:auto;max-height:210px;object-fit:cover;object-position:50% 62%;border-radius:var(--r);margin-bottom:6px}
+.dzeile{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px}
+.dzeile .db{flex:1;min-width:0}.dzeile .dn,.dzeile .dm{display:block}.dzeile .dn{font-weight:var(--fw-label)}.dzeile .dm{color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta)}
 .dlk:disabled,.dfuss .opt:disabled{opacity:.55;cursor:default}
 .ytab.abr th{text-align:left}
 select.inp{padding-right:10px}
@@ -665,6 +670,8 @@ body.ansicht-open{overflow:hidden}
      3. Sitzung, Laden, Speichern (ohne Oberfläche)
      4. Intelligente Vorschläge
      5. Oberfläche
+   Zweites Design „Haus“ (ab 8.0.0): haus.js + haus.css, nur geladen, wenn der Haushalt es eingeschaltet hat;
+   Andockstelle: hausRender() und hausBruecke().
    Achtung: function history(cat) aus der Rechenlogik verdeckt window.history –
    für den Browser-Verlauf immer window.history bzw. location.hash benutzen.
    ===================================================================== */
@@ -674,7 +681,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.17.1";
+var APP_VERSION="8.0.0";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -1265,7 +1272,7 @@ function hhKey(){return "vt_active_hh_"+(currentUser?currentUser.id:"anon");}
 function loadActiveHousehold(){try{return localStorage.getItem(hhKey());}catch(e){return null;}}
 function saveActiveHousehold(){try{if(activeHousehold)localStorage.setItem(hhKey(),activeHousehold);}catch(e){}}
 function activeHouseholdName(){var h=HOUSEHOLDS.find(function(x){return x.id===activeHousehold;});return h?h.name:"";}
-async function fetchHouseholds(strict){var r=await sbPub.from("households").select("id,name,created_at,category_config").order("created_at",{ascending:true});if(!r||r.error||!r.data){if(strict)throw (r&&r.error)||new Error("Haushalte konnten nicht geladen werden.");return;}HOUSEHOLDS=r.data;}
+async function fetchHouseholds(strict){var r=await sbPub.from("households").select("id,name,created_at,category_config,design").order("created_at",{ascending:true});if(!r||r.error||!r.data){if(strict)throw (r&&r.error)||new Error("Haushalte konnten nicht geladen werden.");return;}HOUSEHOLDS=r.data;}
 async function loadHouseholds(){
   /* Nur wenn die Liste WIRKLICH geladen wurde und leer ist, wird unten ein Haushalt angelegt –
      ein Ladefehler darf nie zu einem neuen, leeren Haushalt führen. */
@@ -1325,7 +1332,7 @@ async function loadFromDB(){
 }
 async function fetchUserPrefs(){
   if(!currentUser){USER_PREFS=null;return;}
-  var r=await sb.from("user_prefs").select("ai_level,theme,notif,smart,last_export").eq("user_id",currentUser.id).maybeSingle();
+  var r=await sb.from("user_prefs").select("ai_level,theme,notif,smart,last_export,design").eq("user_id",currentUser.id).maybeSingle();
   if(r.error)return;
   USER_PREFS=r.data||{};
   if(USER_PREFS.theme==="dark"||USER_PREFS.theme==="light"){try{localStorage.setItem("vtV2Theme",USER_PREFS.theme);}catch(e){}applyTheme(USER_PREFS.theme==="dark");}
@@ -2235,8 +2242,9 @@ function catBadge(cat,sm){return '<span class="cb '+cat+(sm?" sm":"")+'">'+ic(ca
 
 /* ---- Hell/Dunkel ---- */
 function applyTheme(dark){
+  if(hausAktiv()&&themeWahl()==="auto")dark=HAUS.nacht();   /* im Haus-Design folgt „Automatisch“ der Sonne statt dem Gerät */
   document.documentElement.classList.toggle("dark",!!dark);
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",dark?"#15130f":"#f7f4ef");
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",hausAktiv()?HAUS.himmelfarbe():dark?"#15130f":"#f7f4ef");
   systemLeisten();
 }
 function isDark(){return document.documentElement.classList.contains("dark");}
@@ -2256,7 +2264,22 @@ function darstellungSheet(){
   var akt=themeWahl();
   openSheet('<h3>Darstellung</h3>'+THEMES.map(function(o){
     return '<button class="opt" type="button" data-a="theme-set" data-v="'+o[0]+'" aria-pressed="'+(akt===o[0])+'">'+ic(o[1])+o[2]+(akt===o[0]?'<span class="ck">'+ic("check")+'</span>':"")+'</button>';
-  }).join(""));
+  }).join("")+hausSchalterHtml());
+}
+/* Haus-Design (8.0.0): Ein Verwalter schaltet es für den Haushalt, jeder darf für sich beim bisherigen bleiben.
+   Vibration und kleine Überraschungen gelten je Gerät. */
+function hausSchalterHtml(){
+  var h=hausHaushalt(),an=!!(h&&h.design==="haus"),ich=!(USER_PREFS&&USER_PREFS.design==="klassisch"),out="";
+  function zeile(t,s,on,a,l){return '<div class="dzeile"><span class="db"><span class="dn">'+t+'</span>'+(s?'<span class="dm">'+s+'</span>':"")+'</span>'+sw(on,a,l||t)+'</div>';}
+  if(!h||LOAD_FAILED||(!IAM_ADMIN&&!an))return "";
+  if(IAM_ADMIN)out+=zeile("Haus-Design","für den ganzen Haushalt",an,"haus-schalten");
+  if(an)out+=zeile(IAM_ADMIN?"Auch bei mir":"Haus-Design",IAM_ADMIN?"":"nur für mich",ich,"haus-ich",IAM_ADMIN?"Haus-Design auch bei mir":"Haus-Design für mich");
+  if(an&&ich&&hausMerk("vt_haus_fehler")===APP_VERSION)out+='<button class="opt" type="button" data-a="haus-nochmal">'+ic("refresh")+'Noch einmal versuchen</button>';
+  if(hausAktiv()){
+    if(istApp()?APP&&APP.code>=5:!!navigator.vibrate&&matchMedia("(pointer:coarse)").matches)out+=zeile("Vibration","",hausMerk("vt_haus_fuehlen")!=="0","haus-fuehlen");
+    out+=zeile("Kleine Überraschungen","",hausMerk("vt_haus_extras")!=="0","haus-extras");
+  }
+  return '<div class="dhaus">'+(an&&ich?"":'<img class="dbild" src="haus-vorschau.svg" alt="Vorschau: ein Haus im Papierschnitt" width="400" height="366">')+out+'</div>';
 }
 
 /* ---- Rückmeldungen ---- */
@@ -2297,14 +2320,14 @@ function closeSheet(now){
 }
 
 /* ---- Navigation über die Adresse (#/start, #/verlauf?cat=strom …) ---- */
-var ROUTES=["start","verlauf","ablesen","vertraege","mehr","einrichtung","abrechnung","tarif"];
+var ROUTES=["start","verlauf","ablesen","vertraege","mehr","einrichtung","abrechnung","tarif","album"];
 function route(){
   var h=location.hash||"";
   if(h.indexOf("#/")!==0)return {name:"start",params:{}};
   var q=h.slice(2).split("?"),name=q[0]||"start",params={};
   function klar(x){try{return decodeURIComponent(x);}catch(e){return x;}}   /* ein einzelnes % in der Adresse ist kein Grund zum Absturz */
   (q[1]||"").split("&").forEach(function(kv){if(!kv)return;var p=kv.split("=");params[klar(p[0])]=klar(p[1]||"");});
-  if(ROUTES.indexOf(name)<0)name="start";
+  if(ROUTES.indexOf(name)<0||(name==="album"&&!hausAktiv()))name="start";   /* das Jahresalbum gibt es nur im Haus-Design */
   return {name:name,params:params};
 }
 function go(hash){if(location.hash===hash)render();else location.hash=hash;}
@@ -2313,7 +2336,7 @@ window.addEventListener("hashchange",function(){closeSheet(true);if(ABR&&(ABR.do
 /* ---- Rahmen: Seitenleiste (Desktop) + untere Leiste (Handy) ---- */
 var NAV=[["start","home","Start"],["verlauf","chart","Verlauf"],["ablesen","gauge","Ablesen"],["vertraege","doc","Verträge"],["mehr","more","Mehr"]];
 function shell(content,cur,noNav,mainKl){
-  var side='<nav class="side" aria-label="Hauptnavigation"><div class="brand"><img class="logo" src="icon.svg" alt="">AllTrack</div>'+
+  var side='<nav class="side" aria-label="Hauptnavigation"><div class="brand"><img class="logo" src="icon-klein.svg" alt="">AllTrack</div>'+
     NAV.map(function(n){
       if(n[0]==="ablesen")return '<a class="sb sb-read" href="#/ablesen"'+(cur==="ablesen"?' aria-current="page"':"")+'>'+ic("gauge")+' Jetzt ablesen</a>';
       return '<a class="sb" href="#/'+n[0]+'"'+(cur===n[0]?' aria-current="page"':"")+'>'+ic(n[1])+n[2]+'</a>';
@@ -2615,7 +2638,7 @@ function flowSummary(){
     (melden?'<div class="sugs" style="margin-top:12px">'+melden+'</div>':"")+
     '<div class="factions"><a class="btn lg full" href="#/start" data-a="flow-reset">Zur Startseite</a><a class="btn soft full" href="#/verlauf" data-a="flow-reset">Verlauf ansehen</a></div></div>';
 }
-function focusFlow(){setTimeout(function(){var i=document.querySelector("[data-mz]");if(i)try{i.focus({preventScroll:true});}catch(e){}},60);}
+function focusFlow(){if(hausAktiv()){HAUS.fokus();return;}setTimeout(function(){var i=document.querySelector("[data-mz]");if(i)try{i.focus({preventScroll:true});}catch(e){}},60);}
 async function onPhoto(cat,file){
   var v=FLOW&&FLOW.v[cat];if(!v||!file)return;
   v.cam=true;render();
@@ -3149,17 +3172,17 @@ function screenVertraege(p){
   return '<div class="pth"><h1 class="pt">Verträge</h1>'+(cats.length?'<button class="btn sm" data-a="da-start">'+ic("sparkles",16)+' Dokument hochladen</button>':"")+'</div><input type="file" id="vtFile" accept="application/pdf,image/*" hidden>'+
     '<div class="grid vgrid2">'+cats.map(function(cat){return contractCard(cat,cat===focus);}).join("")+'</div>';
 }
-function contractCard(cat,focus){
+function vertragTeile(cat){
   var c=CATS[cat],today=todayISO(),t=tariffForDate(cat,today),past=tariffsAsc(cat).filter(function(x){return (!t||x.id!==t.id)&&x.gueltigAb<=today;}).reverse();
   var fut=tariffsAsc(cat).filter(function(x){return x.gueltigAb>today;});
   var head='<div class="vch">'+catBadge(cat)+'<div><div class="nm">'+c.label+'</div><div class="mt">'+(t?'<span class="vmt"><span>'+esc(t.anbieter||"Tarif")+'</span><span>seit&nbsp;'+deDate(t.gueltigAb)+'</span></span>':"Noch kein Tarif")+'</div></div>'+
     (t?'<span class="vkn"><button class="ibtn kknopf" type="button" data-a="vt-edit" data-cat="'+cat+'" data-id="'+esc(t.id)+'" aria-label="Tarif bearbeiten" title="Tarif bearbeiten">'+ic("pencil")+'</button>'+
       '<button class="ibtn kknopf" type="button" data-a="vt-menu" data-cat="'+cat+'" aria-label="Weitere Aktionen" title="Weitere Aktionen" aria-haspopup="dialog">'+ic("more")+'</button></span>':"")+'</div>';
-  if(!t)return '<section class="card vcard'+(focus?" focus":"")+'" id="vt_'+cat+'">'+head+
+  var vorige=past.length?pastList(cat,past):"";
+  if(!t)return {t:null,head:head,past:vorige,leer:
     '<p class="mut-t" style="margin:12px 0 14px;font-weight:var(--fw-meta)">Mit dem Tarif berechnet AllTrack Kosten und Abschlag.</p>'+
     (fut.length?'<div class="vlines">'+fut.map(function(x){return '<button class="vline info" data-a="vt-tariff" data-cat="'+cat+'" data-id="'+esc(x.id)+'">'+ic("calendar",16)+'<span>Ab '+deDate(x.gueltigAb)+': '+esc(x.anbieter||"Tarif")+'</span><b>Öffnen</b></button>';}).join("")+'</div>':"")+
-    '<div class="vact"><button class="btn sm" data-a="vt-ai" data-cat="'+cat+'">'+ic("sparkles",16)+' Aus Dokument (KI)</button><button class="btn sm soft" data-a="vt-new" data-cat="'+cat+'">Von Hand eintragen</button></div>'+
-    (past.length?pastList(cat,past):"")+'</section>';
+    '<div class="vact"><button class="btn sm" data-a="vt-ai" data-cat="'+cat+'">'+ic("sparkles",16)+' Aus Dokument (KI)</button><button class="btn sm soft" data-a="vt-new" data-cat="'+cat+'">Von Hand eintragen</button></div>'};
   var ab=abschlagForDate(cat,today),si=saldoInfo(cat),sal=si?si.saldo:0,lst=settlementsFor(cat)[0];
   var grid='<div class="kv">'+
     '<div><span>'+priceLabel(cat)+'</span><b class="num">'+priceText(cat,t)+'</b></div>'+
@@ -3183,9 +3206,14 @@ function contractCard(cat,focus){
   }
   var docs=docsFor(cat);
   var docRow=docs.length?'<div class="drow">'+docs.slice(0,3).map(docChip).join("")+(docs.length>3?'<button class="dchip more" data-a="vt-docs" data-cat="'+cat+'">Alle '+docs.length+'</button>':"")+'</div>':"";
-  return '<section class="card vcard'+(focus?" focus":"")+'" id="vt_'+cat+'">'+head+grid+(lines?'<div class="vlines">'+lines+'</div>':"")+docRow+
-    '<div class="vact"><button class="btn sm soft" data-a="vt-new-choice" data-cat="'+cat+'">Neuer Tarif</button><button class="btn sm soft" data-a="vt-ab" data-cat="'+cat+'">Abschlag</button><a class="btn sm soft" href="#/abrechnung?cat='+cat+'">Jahresabrechnung</a><button class="btn sm soft" data-a="vt-docs" data-cat="'+cat+'">Dokumente'+(docs.length?" ("+docs.length+")":"")+'</button></div>'+
-    (past.length?pastList(cat,past):"")+'</section>';
+  return {t:t,head:head,grid:grid,lines:lines,docRow:docRow,docs:docs,past:vorige};
+}
+function contractCard(cat,focus){
+  var v=vertragTeile(cat),auf='<section class="card vcard'+(focus?" focus":"")+'" id="vt_'+cat+'">'+v.head;
+  if(!v.t)return auf+v.leer+v.past+'</section>';
+  return auf+v.grid+(v.lines?'<div class="vlines">'+v.lines+'</div>':"")+v.docRow+
+    '<div class="vact"><button class="btn sm soft" data-a="vt-new-choice" data-cat="'+cat+'">Neuer Tarif</button><button class="btn sm soft" data-a="vt-ab" data-cat="'+cat+'">Abschlag</button><a class="btn sm soft" href="#/abrechnung?cat='+cat+'">Jahresabrechnung</a><button class="btn sm soft" data-a="vt-docs" data-cat="'+cat+'">Dokumente'+(v.docs.length?" ("+v.docs.length+")":"")+'</button></div>'+
+    v.past+'</section>';
 }
 function pastList(cat,past){
   var open=!!VT.open[cat];
@@ -4559,6 +4587,7 @@ function authMsg(t,kind){var m=$("#amsg");if(m){m.textContent=t||"";m.className=
 /* ---- Zeichnen ---- */
 function render(){
   var root=$("#root");
+  if(!BOOTED||!currentUser||AUTH_MODE==="reset"||FREIGABE==="offen"||FREIGABE==="gesperrt"||appUpdatePflicht())hausWeg();
   if(!BOOTED){root.innerHTML='<div class="auth"><div class="sk" style="width:58px;height:58px;border-radius:var(--r-lg)"></div></div>';return;}
   if(appUpdatePflicht()){root.innerHTML=appPflichtHtml();return;}
   if(!currentUser||AUTH_MODE==="reset"){root.innerHTML=screenAuth();return;}
@@ -4569,6 +4598,7 @@ function render(){
   var tf=$("#tariffForm");
   if(tf&&VT.form)readTariffForm();
   if(r.name==="tarif"&&tf&&VT.form&&!VT.form.neu&&tarifPasst(r.params)&&tf.getAttribute("data-k")===tarifKey(VT.form))return;
+  if(hausRender())return;
   if(r.name==="start")c=screenStart();
   else if(r.name==="verlauf")c=screenVerlauf(r.params);
   else if(r.name==="ablesen")c=screenAblesen(r.params);
@@ -4581,6 +4611,80 @@ function render(){
   if(r.name==="tarif")tarifBereit();
   if(r.name==="start")saldoPassend();
 }
+
+/* ================= Haus-Design (8.0.0) =================
+   Zweite Oberfläche in haus.js/haus.css: das Haus als Bühne, Zimmer statt Seiten, Zählwerk beim Ablesen. Geladen wird sie nur,
+   wenn der Haushalt sie eingeschaltet hat (households.design) und ich nicht abgewählt habe (user_prefs.design = klassisch).
+   Gerechnet und gespeichert wird weiter nur hier. Klappt Laden oder Zeichnen nicht, kommt sofort das bisherige Design. */
+var HAUS=null,HAUS_LAEDT=false,HAUS_AUS=false,HAUS_T=null;
+function hausMerk(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
+function hausHaushalt(){return HOUSEHOLDS.find(function(h){return h.id===activeHousehold;})||null;}
+/* solange die Haushalte noch laden (oder offline fehlen), gilt der Stand vom letzten Mal */
+function hausGewuenscht(){
+  if(HAUS_AUS||hausMerk("vt_haus_fehler")===APP_VERSION)return false;
+  var h=hausHaushalt(),an;
+  if(!h)return hausMerk("vt_haus")==="1";
+  an=h.design==="haus"&&!(USER_PREFS&&USER_PREFS.design==="klassisch");
+  hausMerk("vt_haus",an?"1":null);
+  return an;
+}
+function hausAktiv(){return !!(HAUS&&HAUS.HX.an);}
+function hausWeg(){if(!hausAktiv())return;HAUS.weg();applyTheme(themeWahl()==="auto"?systemDunkel():themeWahl()==="dark");}
+function hausLaden(){
+  if(HAUS||HAUS_LAEDT)return;HAUS_LAEDT=true;
+  var offen=2,l=document.createElement("link"),s=document.createElement("script");
+  function da(){if(--offen||!HAUS_LAEDT)return;clearTimeout(HAUS_T);HAUS_LAEDT=false;try{HAUS=window.AllTrackHaus(hausBruecke());}catch(e){hausFehler(e);}render();}
+  function nicht(){if(!HAUS_LAEDT)return;clearTimeout(HAUS_T);HAUS_LAEDT=false;HAUS_AUS=true;l.remove();s.remove();if(currentUser)toast("Das Haus-Design ließ sich nicht laden – hier ist das bisherige.",true);render();}
+  l.rel="stylesheet";l.href=APP_PATH+"haus.css?v="+APP_VERSION;l.onload=da;l.onerror=nicht;
+  s.src=APP_PATH+"haus.js?v="+APP_VERSION;s.onload=da;s.onerror=nicht;
+  HAUS_T=setTimeout(nicht,7000);
+  document.head.appendChild(l);document.head.appendChild(s);
+}
+/* zeichnet das Haus-Design; false = das bisherige ist dran */
+function hausRender(){
+  if(!hausGewuenscht()){hausWeg();return false;}
+  if(!HAUS){hausLaden();if(!HAUS_LAEDT)return false;$("#root").innerHTML='<div class="auth"><div class="sk" style="width:58px;height:58px;border-radius:var(--r-lg)"></div></div>';return true;}
+  try{HAUS.zeichne();return true;}catch(e){hausFehler(e);return false;}
+}
+function hausFehler(e){
+  try{console.error("Haus-Design:",e);}catch(x){}
+  hausMerk("vt_haus_fehler",APP_VERSION);
+  try{if(HAUS)HAUS.weg();}catch(x){}
+  applyTheme(themeWahl()==="auto"?systemDunkel():themeWahl()==="dark");
+  toast("Im Haus-Design ist etwas schiefgelaufen – hier ist das bisherige.",true);
+}
+async function hausSchalten(){
+  var h=hausHaushalt();if(!h||!IAM_ADMIN)return;
+  var an=h.design!=="haus";
+  try{
+    var r=await sbPub.from("households").update({design:an?"haus":null}).eq("id",h.id).select("id");
+    if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("Nur ein Verwalter kann umschalten.");
+    h.design=an?"haus":null;HAUS_AUS=false;if(an)hausMerk("vt_haus_fehler",null);
+    if(an&&USER_PREFS&&USER_PREFS.design==="klassisch")await saveUserPref({design:null});
+    closeSheet();go("#/start");toastOk(an?"Haus-Design ist an":"Bisheriges Design ist an");
+  }catch(e){toast("Umschalten fehlgeschlagen: "+errMsg(e),true);}
+}
+async function hausIch(an){
+  var alt=(USER_PREFS&&USER_PREFS.design)||null;
+  if(!await saveUserPref({design:an?null:"klassisch"})){USER_PREFS.design=alt;return;}
+  hausMerk("vt_haus_gesehen","1");closeSheet();go("#/start");toastOk(an?"Haus-Design ist bei dir an":"Bei dir ist das bisherige Design an");
+}
+/* alles, was haus.js von hier braucht: Funktionen fest, veränderliche Zustände als Leser */
+function hausBruecke(){return {
+  ic:ic,esc:esc,eur:eur,signed:signed,zf:zf,fmtVal:fmtVal,fmtVerb:fmtVerb,deDate:deDate,monthName:monthName,mShort:mShort,MN:MN,CATS:CATS,catBadge:catBadge,icZurueck:icZurueck,
+  todayISO:todayISO,addDays:addDays,billKey:billKey,billISO:billISO,billIndex:billIndex,keyAdd:keyAdd,rowsByKey:rowsByKey,catRows:catRows,chartData:chartData,forecastRows:forecastRows,nextBillForecast:nextBillForecast,prognoseGesamt:prognoseGesamt,
+  saldoInfo:saldoInfo,alteSalden:alteSalden,totalSaldo:totalSaldo,compute:compute,expectedMeter:expectedMeter,lastReadingBefore:lastReadingBefore,parseMeterVal:parseMeterVal,abschlagForDate:abschlagForDate,tariffForDate:tariffForDate,
+  householdCats:householdCats,householdZiel:householdZiel,householdMeter:householdMeter,hasData:hasData,readingsDue:readingsDue,dueOrFresh:dueOrFresh,naechsteAblesung:naechsteAblesung,smartOn:smartOn,activeHouseholdName:activeHouseholdName,
+  dataChecks:dataChecks,buildSuggestions:buildSuggestions,sugCard:sugCard,monthList:monthList,yearCompare:yearCompare,yearsOf:yearsOf,settlementsFor:settlementsFor,settlementErgebnisText:settlementErgebnisText,abrVonHand:abrVonHand,
+  docsFor:docsFor,docChip:docChip,vertragTeile:vertragTeile,ensureDocs:ensureDocs,dokumente:function(f){if(VT.docsHH!==activeHousehold)ensureDocs(false).then(f);},
+  screenMehr:screenMehr,screenAbrechnung:screenAbrechnung,screenTarif:screenTarif,screenEinrichtung:screenEinrichtung,screenAblesen:screenAblesen,tarifBereit:tarifBereit,
+  startFlow:startFlow,flowKey:flowKey,flowHead:flowHead,flowSummary:flowSummary,hintEl:hintEl,refreshHint:refreshHint,dateLine:dateLine,
+  appKarten:appKarten,updBarHtml:updBarHtml,netBarHtml:netBarHtml,zuAllHomeLink:zuAllHomeLink,loadFailedNote:loadFailedNote,openSheet:openSheet,eingabeOffen:eingabeOffen,switchHousehold:switchHousehold,
+  route:route,go:go,render:render,themeWahl:themeWahl,applyTheme:applyTheme,isDark:isDark,systemLeisten:systemLeisten,istApp:istApp,
+  get STATE(){return STATE;},get HOUSEHOLDS(){return HOUSEHOLDS;},get activeHousehold(){return activeHousehold;},get LOADING(){return LOADING;},get LOAD_FAILED(){return LOAD_FAILED;},get FLOW(){return FLOW;},get VL(){return VL;},
+  get ABR(){return ABR;},get UPD(){return UPD;},get SETTLEMENTS(){return SETTLEMENTS;},get IAM_ADMIN(){return IAM_ADMIN;},get APP(){return APP;}
+};}
+/* Ende Brücke */
 
 /* Passt der Saldo nicht in die Karte (große Systemschrift, schmales Handy, fünfstelliger Betrag), wird er kleiner statt abgeschnitten (7.17.0).
    --k ist ein reiner Faktor: Die Android-App vergrößert Schrift zusätzlich zum CSS, gerechnet wird deshalb nur mit gemessenen Breiten. */
@@ -4607,7 +4711,7 @@ function einmal(k,b,fn){
 }
 var EINMAL_A={"schluss-ok":1,"mem-admin":1,"mem-remove-yes":1,"inv-new":1,"cat-toggle":1,"hh-leave-yes":1,"smart":1,"notif-del-yes":1,"notif-clear-yes":1,"bk-now":1,"bk-restore-yes":1,"imp-json-yes":1,"imp-csv-yes":1,
   "vt-abdel-yes":1,"doc-del-yes":1,"vt-tdel-yes":1,"abr-save":1,"abr-save-replace":1,"abr-fix":1,"abr-del-yes":1,"vl-del-yes":1,"geteilt-ja":1,"doc-laden":1,"ansicht-laden":1,
-  "sp-ok":1,"doc-teilen":1,"doc-view":1,"ger-weg-yes":1,"ger-alle-yes":1,"logout":1};
+  "sp-ok":1,"haus-schalten":1,"haus-ich":1,"haus-klassisch":1,"doc-teilen":1,"doc-view":1,"ger-weg-yes":1,"ger-alle-yes":1,"logout":1};
 function onAction(e){
   var b0=e.target.closest("[data-a]");
   if(b0&&EINMAL_A[b0.getAttribute("data-a")]&&!b0.__einmal){var k0=b0.getAttribute("data-a");if(k0==="abr-save-replace")k0="abr-save";
@@ -4630,6 +4734,11 @@ function onActionRun(e,b){
   else if(a==="retry"){retryLoad();}
   else if(a==="darst-blatt"){darstellungSheet();}
   else if(a==="theme-set"){themeSetzen(wert);closeSheet();render();}
+  else if(a==="haus-schalten"){return hausSchalten();}
+  else if(a==="haus-ich"){return hausIch(!!(USER_PREFS&&USER_PREFS.design==="klassisch"));}
+  else if(a==="haus-klassisch"){return hausIch(false);}
+  else if(a==="haus-nochmal"){hausMerk("vt_haus_fehler",null);HAUS_AUS=false;closeSheet();render();}
+  else if(a==="haus-fuehlen"||a==="haus-extras"){var hk=a.replace("haus-","vt_haus_");hausMerk(hk,hausMerk(hk)==="0"?null:"0");render();darstellungSheet();}
   else if(a==="zu-allhome"){if(istApp()){e.preventDefault();zuAllHome();}}
   else if(a==="logout"){(b.querySelector("b")||b).textContent="Wird abgemeldet …";return authLogout();}
   else if(a==="sheet-close"){closeSheet();}
@@ -4946,13 +5055,14 @@ function appWiederDa(){
 /* Statusleiste passend zu Hell/Dunkel der App (nicht des Handys) */
 function systemLeisten(){
   var S=appP("SystemBars");if(!S||!istApp())return;
-  try{S.setStyle({style:isDark()?"DARK":"LIGHT"});}catch(e){}
+  try{S.setStyle({style:(hausAktiv()?HAUS.leisteDunkel():isDark())?"DARK":"LIGHT"});}catch(e){}
 }
 
 /* Zurück-Taste: erst Ansicht/Blatt schließen, dann eine Seite zurück, auf der Startseite minimieren */
 function appZurueck(){
   if(APP_ANSICHT){ansichtZu();return;}
   if(sheetEl){closeSheet();return;}
+  if(hausAktiv()&&HAUS.zurueck())return;
   if(currentUser&&route().name!=="start"){if(window.history.length>1)window.history.back();else go("#/start");return;}
   var Ap=appP("App");if(Ap&&Ap.minimizeApp)Ap.minimizeApp();
 }
@@ -5560,6 +5670,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0&&location
   navigator.serviceWorker.register(APP_PATH+"sw.js",{scope:APP_PATH}).catch(function(){});
 }
 if(window.top!==window.self)throw new Error("AllTrack startet nicht in einem fremden Rahmen.");
+if(hausGewuenscht())hausLaden();
 render();
 appStart();
 sb.auth.onAuthStateChange(function(evt,session){

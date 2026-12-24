@@ -3,6 +3,26 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 8.0.0 – 24.12.2026
+
+**Ein zweites Design zum Einschalten: das Haus.**
+- Unter *Mehr → Darstellung* schaltet ein Verwalter das *Haus-Design* für den ganzen Haushalt ein. Wer lieber beim bisherigen
+  bleibt, stellt das dort nur für sich ab. Ohne Einschalten ändert sich nichts.
+- **Das Haus ist die Startseite.** Lampe, Badewanne und Ofen zeigen, ob ihr mehr oder weniger verbraucht als im selben Monat des
+  Vorjahres. Das Wetter zeigt die Prognose zur Abrechnung. Die Zahlen stehen immer darunter.
+- **Zimmer statt Seiten.** Ein Tipp aufs Zimmer zeigt Saldo, Prognose und Verlauf. Mit dem Finger über die Balken geht es durch die
+  Monate, Licht und Fenster gehen mit. Darunter liegen Monate, Vertrag, Abrechnungen und Dokumente in einer Kommode.
+- **Unter dem Dach** stehen Saldo, Abschlag und Anbieter je Bereich, dazu das Jahresalbum mit einer Karte je Monat.
+- **Ablesen mit Zählwerk.** Der erwartete Stand ist blass voreingestellt: Walzen drehen, tippen, Foto oder *Stimmt genau*. Kosten
+  und Licht reagieren sofort.
+- **Briefkasten** für Hinweise. Das Wichtigste zu Geld und Fristen steht immer sichtbar unter dem Haus.
+- Die ganze App nimmt die Farbe des Himmels an: Morgen, Tag, Abend und Nacht. *Hell* und *Dunkel* lassen sich weiter fest wählen.
+- Am Rechner und am quer gehaltenen Handy steht das Haus links, die Seite rechts.
+- Klappt das neue Design auf einem Gerät nicht, erscheint sofort das bisherige.
+
+**Neues App-Symbol.** In der Android-App kommt es mit der nächsten App-Version, auf dem iPhone nach erneutem Hinzufügen zum
+Startbildschirm.
+
 ## 7.17.1 – 24.12.2026
 
 - *Abmelden* gilt nur noch für das Gerät, an dem du gerade bist. Bisher waren danach alle Geräte abgemeldet, auch in All-Home.
