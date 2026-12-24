@@ -3,6 +3,36 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.17.0 – 24.12.2026
+
+**Die Prognose steht fest auf der Startseite.**
+- Unter dem Saldo steht jetzt immer *Prognose zur Abrechnung*, in der Aufteilung darunter je Bereich mit dem Monat der
+  Abrechnung. Bisher war die Prognose ein Hinweis, der nach dem Wegwischen fehlte.
+- Sie bleibt auch in den Monaten rund um die Abrechnung und direkt nach einem Anbieterwechsel stehen.
+- Als Hinweis meldet sich nur noch eine drohende Nachzahlung ab 10 €.
+
+**Abgerechnet ohne Beleg.**
+- Unter *Jahresabrechnung* gibt es *Ohne Beleg eintragen*: Ende des Zeitraums, auf Wunsch das Ergebnis. Der Saldo zählt ab dem
+  Tag danach neu. Gedacht vor allem für Wasser. Kommt der Beleg später, ersetzt er den Eintrag.
+- Die Frage nach der Jahresabrechnung kommt jedes Jahr wieder.
+
+**Auffälliger Verbrauch erst ab 10 €.**
+- Kleinere Abweichungen melden sich nicht mehr. Der Betrag steht im Text.
+
+**Korrekturen**
+- Ein Schreiben behält seinen Tarif, wenn ein gelöschter Tarif mit *Rückgängig* zurückkommt oder eine Sicherung geladen wird.
+- Cloud-Backup und Komplett-Sicherung enthalten jetzt auch die Jahresabrechnungen. Beim Laden kommen fehlende dazu, vorhandene
+  bleiben. Ältere Sicherungen lassen sich weiter laden.
+- Eine Ablesung, die während der Übertragung der Offline-Ablesungen eingetragen wird, geht nicht mehr verloren.
+- Lässt sich ein Dokument nicht ablegen oder zuordnen, sagt die App das. Bisher blieb das still.
+- Große Systemschrift: Abschlag und Saldo passen in ihre Karten, Stand und Datum im Verlauf bleiben auf dem Handy zusammen.
+- PDF-Bericht mit Arbeitspreis, überall dasselbe Minuszeichen.
+- Gas: Nach einem Zählerwechsel mit fehlenden Monaten zählen die berechneten Zwischenstände vom neuen Zähler.
+
+**Code aufgeräumt, ohne sichtbare Änderung.**
+- Unbenutztes entfernt, Doppeltes zusammengefasst: Die Monatskosten werden nur noch an einer Stelle gerechnet statt an fünf.
+- Zahlenformate werden nur einmal angelegt.
+
 ## 7.16.1 – 23.12.2026
 
 **Das Blatt zum abweichenden Preis fragt jetzt eindeutig nach dem bisherigen Preis.**
