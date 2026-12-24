@@ -21,6 +21,8 @@ import android.os.Build;
 import android.os.Environment;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
 import android.provider.OpenableColumns;
@@ -89,6 +91,7 @@ import java.util.function.Consumer;
  * Dateien       – „Speichern unter“ (Android-Dialog) und „Öffnen mit / Teilen“ über eine private Kopie
  * Drucken       – Bericht über den Android-Druckdialog (auch „Als PDF speichern“)
  * PDF-Ansicht   – Seiten mit Androids eigenem PDF-Renderer als JPEG, ohne Kopie in „Downloads“
+ * Fühlen        – kurzes Klicken beim Drehen am Zählwerk, kräftigeres nach dem Speichern
  * Update        – APK nur aus dem Release von slizex/verbrauchs-tracker, Prüfsumme + gleiche Signatur, dann Android-Installer
  */
 @CapacitorPlugin(name = "AllTrack")
@@ -189,6 +192,23 @@ public class AllTrackPlugin extends Plugin {
     @PluginMethod
     public void eingerichtet(PluginCall call) {
         prefs.edit().putBoolean(K_EINGERICHTET, true).apply();
+        call.resolve();
+    }
+
+    /** Ganz kurzes Klicken („tick“) oder kräftigeres („fertig“). Geräte ohne Vibrator bleiben still; Fehler stören die App nie. */
+    @PluginMethod
+    public void fuehlen(PluginCall call) {
+        boolean fertig = "fertig".equals(call.getString("art", "tick"));
+        try {
+            Vibrator v = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+            if (v != null && v.hasVibrator()) {
+                if (Build.VERSION.SDK_INT >= 29) v.vibrate(VibrationEffect.createPredefined(fertig ? VibrationEffect.EFFECT_HEAVY_CLICK : VibrationEffect.EFFECT_TICK));
+                else if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createOneShot(fertig ? 35 : 10, VibrationEffect.DEFAULT_AMPLITUDE));
+                else v.vibrate(fertig ? 35 : 10);
+            }
+        } catch (Exception e) {
+            // still
+        }
         call.resolve();
     }
 
