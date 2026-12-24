@@ -3,6 +3,13 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 7.17.1 – 24.12.2026
+
+- *Abmelden* gilt nur noch für das Gerät, an dem du gerade bist. Bisher waren danach alle Geräte abgemeldet, auch in All-Home.
+  Andere Geräte meldest du unter *Mehr → Angemeldete Geräte* ab. Im selben Browser teilen sich AllTrack und All-Home weiterhin
+  eine Anmeldung.
+- *Abmelden* klappt auch ohne Internet, wenn die letzte Verbindung länger als eine Stunde her ist. Bisher passierte dann nichts.
+
 ## 7.17.0 – 24.12.2026
 
 **Die Prognose steht fest auf der Startseite.**

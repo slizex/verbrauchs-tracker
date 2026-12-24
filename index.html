@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-fU6shaaU8HL5hSJHB7VhDqP4YcaxDHdsK+B+XlW04e8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-MT09yhSKUmnXQCJICSxCtKwzT03RdaYzaxjQbPV/nWs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -674,7 +674,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="7.17.0";
+var APP_VERSION="7.17.1";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -1471,10 +1471,14 @@ async function authCodeNeu(email){
     return {ok:"Neuer Code ist unterwegs."};
   }catch(e){return {err:loginErrorText(e)};}
 }
+/* Nur dieses Gerät (7.17.1) – ohne „local“ beendet Supabase alle Anmeldungen des Kontos, auch All-Home. Andere: Mehr → Angemeldete Geräte.
+   Offline mit abgelaufener Anmeldung (nach einer Stunde) bricht die Bibliothek ab, ohne abzumelden. Dann die Anmeldung hier selbst
+   löschen und neu laden, sonst schriebe ein noch laufender Versuch sie zurück. */
 async function authLogout(){
   try{await appAbmelden();}catch(e){}
   try{unsubscribeRealtime();}catch(e){}
-  try{await sb.auth.signOut();}catch(e){}
+  try{await Promise.race([sb.auth.signOut({scope:"local"}),new Promise(function(r){setTimeout(r,5000);})]);}catch(e){}
+  try{var k=sb.auth.storageKey;if(k&&localStorage.getItem(k)){localStorage.removeItem(k);location.reload();}}catch(e){}
 }
 /* Bei einem Technikfehler nicht aussperren – die Datenbank schützt ohnehin */
 async function meineFreigabe(){
@@ -4603,7 +4607,7 @@ function einmal(k,b,fn){
 }
 var EINMAL_A={"schluss-ok":1,"mem-admin":1,"mem-remove-yes":1,"inv-new":1,"cat-toggle":1,"hh-leave-yes":1,"smart":1,"notif-del-yes":1,"notif-clear-yes":1,"bk-now":1,"bk-restore-yes":1,"imp-json-yes":1,"imp-csv-yes":1,
   "vt-abdel-yes":1,"doc-del-yes":1,"vt-tdel-yes":1,"abr-save":1,"abr-save-replace":1,"abr-fix":1,"abr-del-yes":1,"vl-del-yes":1,"geteilt-ja":1,"doc-laden":1,"ansicht-laden":1,
-  "sp-ok":1,"doc-teilen":1,"doc-view":1,"ger-weg-yes":1,"ger-alle-yes":1};
+  "sp-ok":1,"doc-teilen":1,"doc-view":1,"ger-weg-yes":1,"ger-alle-yes":1,"logout":1};
 function onAction(e){
   var b0=e.target.closest("[data-a]");
   if(b0&&EINMAL_A[b0.getAttribute("data-a")]&&!b0.__einmal){var k0=b0.getAttribute("data-a");if(k0==="abr-save-replace")k0="abr-save";
@@ -4627,7 +4631,7 @@ function onActionRun(e,b){
   else if(a==="darst-blatt"){darstellungSheet();}
   else if(a==="theme-set"){themeSetzen(wert);closeSheet();render();}
   else if(a==="zu-allhome"){if(istApp()){e.preventDefault();zuAllHome();}}
-  else if(a==="logout"){authLogout();}
+  else if(a==="logout"){(b.querySelector("b")||b).textContent="Wird abgemeldet …";return authLogout();}
   else if(a==="sheet-close"){closeSheet();}
   else if(a==="ai-level"){aiLevelSheet();}
   else if(a==="ai-set"){var lv=wert;if(eigen(AI_LEVELS,lv)){try{localStorage.setItem("vt_ai_level",lv);}catch(x){}saveUserPref({ai_level:lv});closeSheet();render();toastOk("Genauigkeit: "+AI_LEVELS[lv].name);}}
