@@ -209,24 +209,33 @@ function kette(){
   for(i=0;i<15;i++){x=72.6+i*18.2;y=174.6+(i%2?1:0);o+=k(x.toFixed(1),y,2.5,f[i%4],' class="hx-lk'+(i%2)+'"');}
   return '<svg class="hx-kette" width="400" height="440" viewBox="0 0 400 440" aria-hidden="true">'+strich("M63.5 171"+Array.from({length:15},function(_,j){return "q9.1 "+(j%2?5:3)+" 18.2 0";}).join(""),"#3b2740",.9)+o+'</svg>';
 }
+/* Postgelb, weil Rot am Dach und Grün in der Landschaft schon vergeben sind; der helle Rand hebt ihn zu jeder Tageszeit ab */
 function kasten(){
-  return '<svg width="44" height="70" viewBox="0 0 44 70" aria-hidden="true"><g transform="translate(3.08 9.8) scale(.86)">'+r(19.5,30,5,40,"#5b3d33",1)+lage("M4 34V21Q4 8 17 8h10Q40 8 40 21v13Z","#c4532d",2)+p("M4 34V21Q4 8 17 8t13 13v13Z","#dd7549")+r(9,20,16,3,"#7e2f16",1.5)+
-    '<g class="hx-fahne">'+r(34.5,3,2.6,21,"#fffaf2",1)+p("M37 3h11l-3 4 3 4H37Z","#ffc24d")+'</g></g></svg>';
+  var form="M8 47V25Q8 9 22 9H44Q58 9 58 25V47Z";
+  return '<svg width="54" height="78" viewBox="0 0 64 92.4" aria-hidden="true"><ellipse cx="32.5" cy="88.5" rx="16" ry="3" fill="#2b1830" opacity=".3"/>'+
+    r(28,44,9,45,"#6b4630",1.5)+r(28,44,3,45,"#8f6447",1.5)+
+    '<g class="hx-fahne">'+r(50.5,2,3.2,28,"#fffaf2",1.6)+p("M53.7 2.500h15.500l-4.200 5.200 4.200 5.200H53.7Z","#d8442a")+'</g>'+
+    '<path d="'+form+'" fill="#2b1830" opacity=".2" transform="translate(0 3)" stroke="#2b1830" stroke-width="4" stroke-linejoin="round"/>'+
+    '<path d="'+form+'" fill="#f4ab1d" stroke="#fffaf2" stroke-width="4.500" stroke-linejoin="round" paint-order="stroke"/>'+
+    p("M8 47V25Q8 9 21 9T34 25V47Z","#ffcf4d")+p("M8 42.500h50V47H8Z","#8a4a08",' opacity=".22"')+
+    r(13,28,16,3.6,"#6b3a0c",1.8)+
+    /* Umschlag auf der Seite: daran erkennt man ihn auch klein */
+    r(37,23.500,18,13,"#fffaf2",1.6)+strich("M38.300 25.300l7.700 6 7.700-6","#8a4a08",1.800)+
+    '<g class="hx-schnee">'+p("M9.500 18Q12 5.500 22 5.500H44Q54 5.500 56.500 18q-4 1.500-8-2.500-5 3.500-10 0-5.500 3.500-10.500 0-5 4-9.500 1-4 2.500-9 1.500Z","var(--hx-dsch)")+'</g></svg>';
 }
 function katze(schlaeft){
   return schlaeft?'<svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">'+p("M3 13q-3-9 8-10 12-1 13 8 0 2-2 2Z","#35263c")+p("M4 8L3 3l4 2 4-2 1 5q0 4-4 4T4 8Z","#46354d")+strich("M23 11q3-3-1-6","#35263c",2)+strich("M5.5 8.5h1.5M9 8.5h1.5","#ffcf7a",.8)+'</svg>'
     :'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">'+p("M7 23q-2-9 3-13 7-1 8 6 1 5-1 7Z","#1b1426")+p("M4 10L3 3l4 2.5L11 3l0 7q0 3-3.5 3T4 10Z","#1b1426")+strich("M17 21q6-1 4-8","#1b1426",2.2)+k(6,8.5,.8,"#ffd27a")+k(9,8.5,.8,"#ffd27a")+'</svg>';
 }
 function wolke(kl2){return '<svg class="hx-wolke '+kl2+'" viewBox="0 0 120 52" aria-hidden="true"><path d="M20 50Q4 48 6 36t16-12Q26 6 44 8q12 1 17 11 8-8 20-5 12 3 13 14 18 0 20 11 0 11-14 11Z" fill="#2b1830" opacity=".1" transform="translate(0 2.5)"/><path d="M20 48Q4 46 6 34t16-12Q26 4 44 6q12 1 17 11 8-8 20-5 12 3 13 14 18 0 20 11 0 11-14 11Z" fill="var(--hx-wolke)"/></svg>';}
-/* Hügel in zwei Tiefen; bei mehreren Haushalten stehen die Nachbarhäuser auf dem vorderen */
+/* Hügel in zwei Tiefen */
 function huegel(){
   var h1="M-900 280C-820 280 -710 248 -620 248C-530 248 -410 288 -320 288C-230 288 -105 240 -25 240C55 240 140 300 200 300C260 300 345 240 425 240C505 240 630 288 720 288C810 288 930 248 1020 248C1110 248 1220 280 1300 280V1200H-900Z",h2="M-900 350C-820 350 -660 312 -560 312C-460 312 -320 344 -230 344C-140 344 -25 318 35 318C95 318 150 345 200 345C250 345 305 318 365 318C425 318 540 344 630 344C720 344 860 312 960 312C1060 312 1220 350 1300 350V1200H-900Z";
   return '<svg class="hx-h1" width="400" height="440" viewBox="0 0 400 440" aria-hidden="true">'+p(h1,"var(--hx-h1)")+
       '<g fill="var(--hx-h1d)">'+[[27,253],[13,249],[-57,245],[-73,247],[-129,258],[359,253],[373,249],[443,245],[459,247],[515,258]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'l7-24 7 24Z"/>';}).join("")+'</g></svg>'+
     '<svg class="hx-h2" width="400" height="440" viewBox="0 0 400 440" aria-hidden="true">'+p(h2,"#2b1830",' opacity=".12" transform="translate(0 -3)"')+p(h2,"var(--hx-h2)")+
-      '<g class="hx-schnee"><clipPath id="hxh2"><path d="'+h2+'"/></clipPath><path d="'+h2+'" clip-path="url(#hxh2)" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="22"/></g><g class="hx-nachbarn"></g></svg>';
+      '<g class="hx-schnee"><clipPath id="hxh2"><path d="'+h2+'"/></clipPath><path d="'+h2+'" clip-path="url(#hxh2)" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="22"/></g></svg>';
 }
-function nachbar(x,y,s,f){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0v-26h34V0Z" fill="#fffaf2" opacity=".92"/><path d="M-5-25L17-44 39-25Z" fill="'+f+'"/><rect x="6" y="-19" width="8" height="8" rx="1" class="hx-nl"/><rect x="20" y="-19" width="8" height="8" rx="1" class="hx-nl"/><rect x="13" y="-9" width="8" height="9" rx="1" fill="#a5642c"/></g>';}
 
 /* ================= 3. Bühne und Kamera ================= */
 var HX={an:false,blick:"haus",cat:null,dach:false,papier:null,lade:{},licht:{},cats:[],hoehe:0,breite:0,erst:true,feier:0,reise:null,spiel:null,ton:0};
@@ -254,7 +263,7 @@ function szeneHtml(cats){
   cats.forEach(function(c){if(LEBEN[c]&&pl[c])w+=LEBEN[c](pl[c]);});
   /* Dachboden-Zugang, Zimmer, Tür, Briefkasten: echte Knöpfe über der Zeichnung */
   cats.forEach(function(c){var z=pl[c],q=ZIMMER[z];if(z)w+='<a class="hx-tuer" href="#/verlauf?cat='+c+'" data-zi="'+c+'" style="left:'+q.x+'px;top:'+q.y+'px;width:'+q.w+'px;height:'+q.h+'px"><span class="sr"></span></a>';});
-  w+='<button class="hx-kasten" type="button" data-h="post" style="left:28px;top:314px;width:44px;height:70px">'+kasten()+'<span class="hx-kzahl" hidden></span></button>';
+  w+='<button class="hx-kasten" type="button" data-h="post" style="left:17px;top:303px;width:54px;height:78px">'+kasten()+'<span class="hx-kzahl" hidden></span></button>';
   w+='<div class="hx-rauch" aria-hidden="true"><i></i><i></i><i></i></div>';
   w+='<div class="hx-dach">'+dachSvg()+kette()+'<span class="hx-katze-nacht">'+katze(false)+'</span><button class="hx-dachknopf" type="button" data-h="dach" aria-expanded="false" aria-label="Dach anheben: Beträge und Jahresalbum"></button></div>';
   return '<div class="hx-himmel"></div><div class="hx-sterne"></div><div class="hx-raketen" aria-hidden="true"><i></i><i></i><i></i></div><div class="hx-gestirn"></div>'+wolke("w1")+wolke("w2")+wolke("w3")+
@@ -272,8 +281,6 @@ function buehneBauen(cats){
   var h=document.createElement("div");h.innerHTML=huegel();
   bild.querySelector(".hx-land1").appendChild(h.firstChild);bild.querySelector(".hx-land2").appendChild(h.firstChild);
   welt=bild.querySelector(".hx-welt");
-  /* mehrere Haushalte: Nachbarhäuser an der Straße – wischen führt hinüber */
-  if(A.HOUSEHOLDS.length>1)bild.querySelector(".hx-nachbarn").innerHTML=nachbar(51.7,322.1,.78,"#3f7fa3")+(A.HOUSEHOLDS.length>2?nachbar(316.5,323.2,.62,"#c98a2b"):"");
 }
 
 /* ---- Kamera ---- */

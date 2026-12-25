@@ -91,8 +91,6 @@ html[data-hxst=abend] .hx-buehne[data-w=regen],html[data-hxst=morgen] .hx-buehne
 .hx-buehne[data-fz=winter] .hx-fschnee{opacity:1}
 .hx-buehne[data-jz=winter] .hx-laub{display:none}
 .hx-welt-svg path,.hx-welt-svg rect,.hx-land1 path,.hx-land2 path{transition:fill .5s}
-.hx-nl{fill:#7a5a4a}
-html[data-hxst=nacht] .hx-nl,html[data-hxst=abend] .hx-nl{fill:#ffcf7a}
 
 /* ================= 3. Zimmer ================= */
 .hx-welt>*{position:absolute}
@@ -153,10 +151,10 @@ html[data-hxst=nacht] .hx-extras .hx-katze-nacht{display:block}
 .hx-buehne[data-dach=auf] .hx-rauch{opacity:0}
 .hx-kasten{border-radius:8px}
 .hx-kasten svg{position:static!important;overflow:visible}
-.hx-kasten::after{content:"";position:absolute;inset:-4px -8px}
-.hx-fahne{transform:rotate(90deg);transform-box:fill-box;transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,1.600,.5,1)}
+.hx-kasten::after{content:"";position:absolute;inset:-4px -6px}
+.hx-fahne{transform:rotate(-90deg);transform-box:fill-box;transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,1.600,.5,1)}
 .hx-kasten.voll .hx-fahne{transform:none}
-.hx-kzahl{position:absolute;left:-4px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fffaf2;color:#8d2a14;font-size:12px;line-height:20px;font-weight:var(--fw-strong);text-align:center;box-shadow:0 1.500px 3px rgba(43,24,48,.35)}
+.hx-kzahl{position:absolute;left:0;top:-1px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c62f1c;color:#fff;font-size:12px;line-height:20px;font-weight:var(--fw-strong);text-align:center;box-shadow:0 0 0 2px #fffaf2,0 2px 5px rgba(43,24,48,.45)}
 .hx-buehne:not([data-blick=haus]) .hx-kasten{pointer-events:none}
 /* Feuerwerk an Silvester und Neujahr */
 .hx-raketen{display:none;inset:0 0 45% 0}
@@ -219,7 +217,7 @@ html.haus #toast.top{bottom:auto}
 .hx-papier .btn:active{transform:translateY(1px)}
 /* Prognose: Hauptzahl auf dem Papier, ohne Kasten */
 .hx-papier :is(.pt,.mgrp,.sect){margin-left:0;margin-right:0;padding-left:0;padding-right:0}
-.hx{--hx-i:14px}/* ein Innenrand für alle Karten */
+html.haus{--hx-i:14px}/* ein Innenrand für alle Karten – am Wurzelelement, weil Blätter außerhalb von .hx liegen */
 .hx-prog{display:grid;gap:12px}
 .hx-pk{display:block;width:100%;text-align:left;padding:2px 0;border-radius:var(--r)}
 .hx-pk .lbl{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
@@ -244,6 +242,7 @@ html.haus #toast.top{bottom:auto}
 /* Briefe */
 .hx-brief .sug{position:relative;border:0;border-radius:6px 6px var(--r) var(--r);background:var(--surface);box-shadow:0 1px 0 rgba(43,24,48,.06),0 10px 22px -14px rgba(43,24,48,.5);padding:20px calc(var(--hx-i) + 1px) calc(var(--hx-i) + 1px)}
 .hx-brief .sug::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(135deg,#d8552f 0 9px,var(--surface) 9px 16px,#2f7fae 16px 25px,var(--surface) 25px 32px)}
+.hx-brief .sa{margin-right:-40px}/* die Knöpfe dürfen unter das Kreuz */
 .hx-mehrpost{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0;color:var(--text);font-weight:var(--fw-label);font-size:var(--fs3);text-align:left}
 .hx-mehrpost .ico{margin-left:auto}.hx-bb{flex:none}
 .hx-blaettern{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;color:var(--muted);font-weight:var(--fw-label);font-size:var(--fs3)}
@@ -325,6 +324,7 @@ html.haus.dark .hx-front .pos-t{color:var(--pos)}html.haus.dark .hx-front .neg-t
 .hx-lade.offen .hx-front{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,250,242,.6),0 0 0 rgba(56,32,15,0)}
 .hx-fach{overflow:hidden;container:hxfach/inline-size}
 /* Monatszeile in der schmalen Schublade: Monat + Saldo, Verbrauch · Kosten, Stand – statt drei gequetschter Spalten */
+@container hxfach (max-width:290px){.vch{gap:8px}.vch .vkn{gap:4px}.vch .vkn .ibtn{width:40px}}
 @container hxfach (max-width:400px){
   .hx-fach .vrow2{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px}.hx-fach .vrow2 .vm{display:contents}
   .hx-fach .vrow2 .vm>b{grid-area:1/1;align-self:center}.hx-fach .vrow2>.pill{grid-area:1/2}
@@ -410,7 +410,7 @@ html.haus.dark .hx-platte{background:linear-gradient(#0f1330,#0a0d22);box-shadow
 
 /* ================= 10. Rechner: Haus links, Papier rechts ================= */
 @media (min-width:900px),(min-width:640px) and (max-height:480px){
-  .hx{--hx-l:46vw;--hx-i:18px;padding-left:var(--hx-l)}
+  html.haus{--hx-i:18px}.hx{--hx-l:46vw;padding-left:var(--hx-l)}
   .hx-buehne{position:fixed;left:0;top:0;width:calc(var(--hx-l) + 30px);height:100vh}
   .hx-papier{--hx-r:40px}
   .hx-papier.main{margin:0;padding:34px var(--hx-r) 64px;min-height:100vh;border-radius:30px 0 0 30px;box-shadow:-10px 0 30px -12px rgba(43,24,48,.45)}
@@ -444,7 +444,7 @@ html.haus.dark .hx-platte{background:linear-gradient(#0f1330,#0a0d22);box-shadow
 @media (max-width:350px){.hx-rk{flex-wrap:wrap}.hx-rk .seg{flex:1 1 100%}.hx-rk .seg button{flex:1}.hx-ah{display:none}.hx-leiste a{min-width:66px;padding:0 10px}.hx-info{flex-wrap:wrap}.hx-faellig .dots .cb:nth-child(n+2){display:none}}
 /* Handy quer: zwei Spalten wie am Rechner, alles eine Nummer kleiner */
 @media (min-width:640px) and (max-height:480px){
-  .hx{--hx-i:14px}
+  html.haus{--hx-i:14px}
   .hx-papier{--hx-r:22px}
   .hx-papier.main{padding:18px var(--hx-r) 40px;border-radius:22px 0 0 22px}.hx-papier.main::before{border-radius:20px 0 0 20px}
   html.hx-ohne .hx-papier.main:not(.m-form){padding-bottom:30px}

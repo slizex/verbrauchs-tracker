@@ -3,6 +3,13 @@
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
 Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
 
+## 8.0.1 – 25.12.2026
+
+- *Haus-Design:* Der Briefkasten ist größer und postgelb, mit Briefumschlag und roter Zahl. So fällt er zu jeder Tages- und
+  Jahreszeit auf.
+- Briefe im geöffneten Briefkasten haben wieder Abstand zum Rand. Text und Streifen berührten sich fast.
+- Ohne neue Post ist die Fahne eingeklappt. Die kleinen Nachbarhäuser im Hintergrund sind weg.
+
 ## 8.0.0 – 24.12.2026
 
 **Ein zweites Design zum Einschalten: das Haus.**
