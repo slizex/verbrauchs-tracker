@@ -221,6 +221,7 @@ html.haus{--hx-i:14px}/* ein Innenrand für alle Karten – am Wurzelelement, we
 .hx-prog{display:grid;gap:12px}
 .hx-pk{display:block;width:100%;text-align:left;padding:2px 0;border-radius:var(--r)}
 .hx-pk .lbl{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
+.hx-pk .big small{font-size:var(--fs5);font-weight:var(--fw-label);letter-spacing:0}
 .hx-pk .big{display:block;font-size:calc(2.75rem*var(--k,1));line-height:1.12;font-weight:850;letter-spacing:-.03em;white-space:nowrap}
 .hx-wt{display:flex;align-items:center;gap:8px;min-height:26px;color:var(--text);font-weight:var(--fw-label);font-size:var(--fs3)}
 .hx-wb{flex:none;overflow:visible}
@@ -256,6 +257,16 @@ html.haus{--hx-i:14px}/* ein Innenrand für alle Karten – am Wurzelelement, we
 .hx-zv{text-align:right;line-height:1.3}.hx-zv b{display:block}
 .hx-tr{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label);white-space:nowrap}
 .hx-tr.mehr{color:var(--neg)}.hx-tr.wen{color:var(--pos)}
+/* Heizen (8.1.0) */
+.hx-wt small{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta)}
+.hx-heiz{display:grid;gap:12px;width:100%;margin-top:12px;padding:14px var(--hx-i);text-align:left;color:var(--text)}
+.hx-hk{display:flex;align-items:baseline;gap:8px}.hx-hk small,.hx-hu small{color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta)}.hx-hk .num{margin-left:auto}
+.hx-hb{display:flex;gap:3px;height:12px}.hx-hb i{display:block;border-radius:6px;background:var(--c);min-width:12px}.hx-hb i:last-child{flex:1}
+.hx-hl{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs2);font-weight:var(--fw-meta);color:var(--muted)}.hx-hl>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.hx-hl b{color:var(--text);font-weight:var(--fw-label)}
+.hx-hu{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}.hx-hu>span{flex:1;min-width:0}.hx-hu b,.hx-hu small{display:block}.hx-hu .ico{color:var(--muted)}
+.hx-hs{display:grid;gap:12px}.hx-hs .big{font-size:var(--fs7);font-weight:850;letter-spacing:-.02em;line-height:1.1}.hx-hs .hx-hz{margin:0 0 -8px;color:var(--muted);font-weight:var(--fw-meta)}
+.hx-ht{width:100%;border-collapse:collapse;margin-top:4px}.hx-ht th,.hx-ht td{padding:10px 4px;text-align:right;border-bottom:1px solid var(--line);font-weight:var(--fw-meta)}.hx-ht th:first-child{text-align:left;padding-left:0}.hx-ht thead th{color:var(--muted);font-size:var(--fs2)}.hx-ht .best{color:var(--pos);font-weight:var(--fw-strong)}
+.hx-hq{margin:0;padding-left:18px;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta);display:grid;gap:6px}
 .hx-fuss{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 4px;font-size:var(--fs2);color:var(--muted);font-weight:var(--fw-meta)}
 .hx-fuss span{flex:1;min-width:0}.hx-fuss .ico{color:var(--pos)}
 
@@ -275,6 +286,7 @@ html.haus{--hx-i:14px}/* ein Innenrand für alle Karten – am Wurzelelement, we
 .hx-paar{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hx-paar>div{padding:10px var(--hx-i);border-radius:var(--r);background:var(--surface);border:1px solid var(--line);min-width:0}
 .hx-paar span{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta)}
+.hx-paar small{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta);white-space:nowrap}
 .hx-paar b{font-size:var(--fs5);font-weight:var(--fw-strong);white-space:nowrap}
 .hx-reise{padding:var(--hx-i)}
 .hx-rk{display:flex;align-items:center;gap:8px}

@@ -365,27 +365,26 @@ function zustand(cat,key){
   var m=A.rowsByKey(cat),ks=Object.keys(m).filter(function(x){return isFinite(m[x].verbrauch);}).sort();
   if(!ks.length)return null;
   var kk=key&&m[key]?key:ks[ks.length-1],z=m[kk],v=m[A.keyAdd(kk,-12)],vj=v&&isFinite(v.verbrauch)&&v.verbrauch>0?v.verbrauch:null;
-  return {key:kk,row:z,vj:vj,proz:vj?Math.round((z.verbrauch-vj)/vj*100):null};
+  /* 8.1.0: Erklärt das Wetter den Verbrauch, zählt der Vergleich bei gleichem Wetter */
+  var w=vj?A.vorjahr(cat,kk):null;
+  return {key:kk,row:z,vj:vj,proz:w?w.proz:vj?Math.round((z.verbrauch-vj)/vj*100):null,wetter:!!(w&&w.wetter)};
 }
 function lichtVon(proz){return proz==null?.55:kl(.62+proz/100*1.25,.16,1.1);}
 function vergleich(z,cat){
   var vj=A.monthName(A.keyAdd(z.key,-12)),was=cat?CATS[cat].label+" ":"";
   if(z.proz==null)return A.monthName(z.key)+", noch ohne Vorjahr";
-  if(Math.abs(z.proz)<2)return "So viel "+was+"wie im "+vj;
-  return Math.abs(z.proz)+"\u00a0% "+(z.proz>0?"mehr ":"weniger ")+was+"als im "+vj;
+  if(Math.abs(z.proz)<2)return (z.wetter?"Bei gleichem Wetter so viel ":"So viel ")+was+"wie im "+vj;
+  return (z.wetter?"Bei gleichem Wetter ":"")+Math.abs(z.proz)+"\u00a0% "+(z.proz>0?"mehr ":"weniger ")+was+"als im "+vj;
 }
-function trend(proz){
+function trend(proz,wetter){
   if(proz==null)return "";
   var g=Math.abs(proz)<2;
-  return '<span class="hx-tr '+(g?"":proz>0?"mehr":"wen")+'" title="gegenüber dem Vorjahr">'+(g?"± ":ic(proz>0?"trendUp":"trendDown",14))+Math.abs(proz)+' %</span>';
+  return '<span class="hx-tr '+(g?"":proz>0?"mehr":"wen")+'" title="gegenüber dem Vorjahr'+(wetter?", bei gleichem Wetter":"")+'">'+(g?"± ":ic(proz>0?"trendUp":"trendDown",14))+Math.abs(proz)+' %</span>';
 }
 function betrag(n,kls){return '<b class="num '+(n>=0?"pos-t":"neg-t")+(kls?" "+kls:"")+'">'+signed(n)+'</b>';}
-/* Hinweise: Unstimmigkeiten zuerst, dann Geld und Fristen nach Dringlichkeit, zuletzt der Rest */
-function briefe(){
-  var c=A.dataChecks(),s=A.buildSuggestions();
-  function rang(x,p){return x.tone==="bad"?0:p?1:x.tone==="warn"?2:3;}
-  return c.map(function(x){return {s:x,r:rang(x,true)};}).concat(s.map(function(x){return {s:x,r:rang(x,false)};})).sort(function(a,b){return a.r-b.r;});
-}
+/* höchstens drei Hinweise, das Dringendste zuerst (8.1.0) */
+function briefe(){return A.wichtigeHinweise();}
+function pruefend(x){return x.s.group==="pruefen";}
 function brief(s){return A.sugCard(s).replace(/href="#\/verlauf\?cat=(\w+)"/g,'href="#/verlauf?cat=$1&amp;lade=monate"');}
 function knopfKopf(){
   var mehrere=A.HOUSEHOLDS.length>1,name=A.activeHouseholdName()||"AllTrack";
@@ -407,23 +406,51 @@ function seiteHaus(){
   var dachK='<button class="hx-saldo" type="button" data-h="dach"><span>Saldo heute</span>'+(rows?betrag(tot):'<b class="num">–</b>')+ic("right",16)+'</button>';
   if(pg){
     var w=wetterArt(pg.summe),namen=pg.fehlt?pg.fcs.map(function(f){return CATS[f.cat].label;}).join(" + "):"";
-    out+='<section class="hx-prog"><button class="hx-pk" type="button" data-h="wetter" aria-label="Wettervorhersage: '+signed(pg.summe)+' zur Abrechnung"><span class="lbl">Prognose zur Abrechnung'+(namen?" "+namen:"")+'</span>'+
-      '<span class="big num '+(pg.summe>=0?"pos-t":"neg-t")+'">'+signed(pg.summe)+'</span><span class="hx-wt w-'+w+'">'+wetterBild(w)+WETTER_TEXT[w]+'</span></button>'+dachK+'</section>';
+    out+='<section class="hx-prog"><button class="hx-pk" type="button" data-h="wetter" aria-label="Wettervorhersage: rund '+A.rundEur(pg.summe)+' zur Abrechnung"><span class="lbl">Prognose zur Abrechnung'+(namen?" "+namen:"")+'</span>'+
+      '<span class="big num '+(pg.summe>=0?"pos-t":"neg-t")+'"><small>rund </small>'+A.rundEur(pg.summe)+'</span><span class="hx-wt w-'+w+'">'+wetterBild(w)+'<span>'+WETTER_TEXT[w]+(A.prognoseSpanne(pg)?'<small class="num">'+A.prognoseSpanne(pg)+'</small>':"")+'</span></span></button>'+dachK+'</section>';
   }else out+='<section class="hx-prog ohne"><button class="hx-pk" type="button" data-h="dach"><span class="lbl">Saldo heute</span><span class="big num '+(!rows?"":tot>=0?"pos-t":"neg-t")+'">'+(rows?signed(tot):"–")+'</span><span class="hx-wt">'+(rows?(tot>=0?"Guthaben":"Nachzahlung"):"Erste Auswertung nach der nächsten Ablesung")+'</span></button></section>';
   var due=A.dueOrFresh(),du;
   if(due.length)du='<a class="hx-faellig" href="#/ablesen"><span class="dots">'+due.map(function(c){return A.catBadge(c);}).join("")+'</span><span class="dt"><b>'+due.length+' Zähler fällig</b><small>'+(A.readingsDue().length?"für "+A.monthName(A.billKey(A.todayISO())):"Startwert eintragen")+'</small></span><span class="go">Ablesen'+ic("arrow",17)+'</span></a>';
   else du='<div class="hx-erledigt">'+ic("check",18)+'<span>Alles abgelesen</span><small>wieder ab '+deDate(A.naechsteAblesung())+'</small></div>';
   var br=briefe(),wichtig=br.filter(function(b){return b.r<=2;})[0],post="";
-  if(wichtig)post='<div class="hx-brief sugs'+(wichtig.r===1?" pruef":"")+'">'+brief(wichtig.s)+'</div>';
+  if(wichtig)post='<div class="hx-brief sugs'+(pruefend(wichtig)?" pruef":"")+'">'+brief(wichtig.s)+'</div>';
   if(br.length>(wichtig?1:0))post+='<button class="hx-mehrpost" type="button" data-h="post">'+briefBild()+(wichtig?(br.length-1)+(br.length===2?" weiterer Brief":" weitere Briefe"):br.length+(br.length===1?" Brief":" Briefe"))+' im Kasten'+ic("right",16)+'</button>';
   var liste='<section class="hx-karte hx-liste">'+cats.map(function(c){
     var z=zustand(c);
     if(!z)return '<a class="hx-zeile" href="#/verlauf?cat='+c+'">'+A.catBadge(c)+'<span class="hx-zt"><b>'+CATS[c].label+'</b><small>Noch keine Auswertung</small></span>'+ic("right",18)+'</a>';
     var ziel=A.householdZiel(c),p100=ziel?Math.round(z.row.verbrauch/ziel*100):null;
     return '<a class="hx-zeile" href="#/verlauf?cat='+c+'">'+A.catBadge(c)+'<span class="hx-zt"><b>'+CATS[c].label+'</b><small>'+A.mShort(z.key)+' · '+fmtVerb(c,z.row.verbrauch)+' '+CATS[c].billUnit+(p100!=null?' · <span class="'+(p100>100?"neg-t":"pos-t")+'">Ziel '+p100+' %</span>':"")+'</small></span>'+
-      '<span class="hx-zv"><b class="num">'+(isFinite(z.row.gesamtkosten)?eur(z.row.gesamtkosten):"–")+'</b>'+trend(z.proz)+'</span></a>';
+      '<span class="hx-zv"><b class="num">'+(isFinite(z.row.gesamtkosten)?eur(z.row.gesamtkosten):"–")+'</b>'+trend(z.proz,z.wetter)+'</span></a>';
   }).join("")+'</section>';
-  return '<h1 class="sr">Haus</h1><div class="hx-spalten"><div>'+gz+oben+out+du+post+'</div><div>'+liste+letzteAbrechnung()+'</div></div>';
+  return '<h1 class="sr">Haus</h1><div class="hx-spalten"><div>'+gz+oben+out+du+post+'</div><div>'+liste+heizKarte()+letzteAbrechnung()+'</div></div>';
+}
+/* Heizen (8.1.0): Strom und Gas zusammen und was gerade günstiger ist */
+function heizKarte(){
+  var h=A.heizen();if(!h)return "";
+  return '<button class="hx-karte hx-heiz" type="button" data-h="heizen"><span class="hx-hk"><b>Heizen</b><small>letzte 12 Monate</small><b class="num">'+glatt(h.strom+h.gas)+'</b></span>'+heizBalken(h)+
+    (h.jetzt?'<span class="hx-hu">'+heizUrteil(h)+ic("right",16)+'</span>':"")+'</button>';
+}
+function glatt(n){return A.zf(n,0,0)+"\u00a0€";}   /* gerechnet, nicht abgelesen: ohne Cent */
+function heizBalken(h){
+  var p=h.strom/(h.strom+h.gas)*100;
+  return '<span class="hx-hb" aria-hidden="true"><i style="width:'+p.toFixed(1)+'%;--c:var(--strom)"></i><i style="--c:var(--gas)"></i></span>'+
+    '<span class="hx-hl"><span>'+ic("strom",15)+'Strom <b class="num">'+glatt(h.strom)+'</b></span><span>'+ic("gas",15)+'Gas <b class="num">'+glatt(h.gas)+'</b></span></span>';
+}
+var HEIZ_ART={gas:"Mit Gas",strom:"Mit Strom",gleich:""};
+function heizGeld(x){return A.rundEur(x.jahr).slice(1);}
+function heizUrteil(h){
+  var j=h.jetzt,d=h.dann;
+  if(j.art==="gleich")return '<span><b>Strom und Gas kosten gerade gleich viel</b>'+(d&&d.art!=="gleich"?'<small>Ab '+deDate(d.ab)+' spart '+(d.art==="gas"?"Gas":"Strom")+' rund '+heizGeld(d)+' im Jahr</small>':"")+'</span>';
+  return '<span><b>'+(j.art==="gas"?"Gas":"Strom")+' ist gerade günstiger</b><small>'+(j.jahr>=20?"Spart rund "+heizGeld(j)+" im Jahr":"")+(d?(j.jahr>=20?", ab ":"Ab ")+deDate(d.ab)+(d.art===j.art?" rund "+heizGeld(d):d.art==="gleich"?" gleich teuer":" ist "+(d.art==="gas"?"Gas":"Strom")+" günstiger"):"")+'</small></span>';
+}
+function heizBlatt(){
+  var h=A.heizen();if(!h)return;
+  function ct(n){return A.zf(n*100,1,1)+"\u00a0ct";}
+  function reihe(t,x){return '<tr><th scope="row">'+t+'</th><td class="num'+(x.art==="strom"?" best":"")+'">'+ct(x.strom)+'</td><td class="num'+(x.art==="gas"?" best":"")+'">'+ct(x.gas)+'</td></tr>';}
+  A.openSheet('<h3>Heizen mit Strom oder Gas</h3><div class="hx-hs"><p class="hx-hz">'+A.mShort(h.von)+' bis '+A.mShort(h.bis)+'</p><b class="big num">'+glatt(h.strom+h.gas)+'</b>'+heizBalken(h)+
+    (h.jetzt?'<table class="hx-ht"><thead><tr><th scope="col">Eine kWh Wärme kostet</th><th scope="col">Strom</th><th scope="col">Gas</th></tr></thead><tbody>'+reihe("heute",h.jetzt)+(h.dann?reihe("ab "+deDate(h.dann.ab),h.dann):"")+'</tbody></table>':"")+
+    '<ul class="hx-hq"><li>Beim Strom zählt nur, was mit der Kälte steigt: '+fmtVerb("strom",Math.round(h.kwh/10)*10)+' kWh. Gas zählt ganz, mit Kochen und Grundpreis.</li>'+
+    (h.ersatz?'<li>1 kWh Strom ersetzt bei euch '+A.zf(h.ersatz,1,1)+' kWh Gas, gemessen vor und nach dem Umstieg.</li>':"")+'<li>Wetter: Deutscher Wetterdienst</li></ul></div>');
 }
 function letzteAbrechnung(){
   var l=A.SETTLEMENTS.slice().sort(function(a,b){return a.period_to<b.period_to?1:-1;})[0];if(!l)return "";
@@ -454,7 +481,8 @@ function seiteZimmer(cat){
   var c=CATS[cat],z=zustand(cat),items=A.chartData(cat),VL=A.VL,out;
   out='<div class="hx-zimmerkopf"><h1>'+c.label+'</h1><p id="hxSatz">'+(z?vergleich(z,cat):A.STATE[cat].tariffs.length?"Noch keine Auswertung":"Noch kein Tarif")+'</p></div>';
   var si=A.saldoInfo(cat),fc=null;if(si)try{fc=A.nextBillForecast(cat);}catch(e){}
-  if(si&&(si.rows.length||fc))out+='<div class="hx-paar"><div><span>Saldo '+(si.kind==="abrechnung"?"seit Abrechnung":"heute")+'</span>'+betrag(si.saldo)+'</div><div><span>'+(fc?"Prognose "+A.mShort(fc.endKey):"Prognose")+'</span>'+(fc?betrag(fc.proj):'<b class="num mut-t">noch offen</b>')+'</div></div>';
+  if(si&&(si.rows.length||fc))out+='<div class="hx-paar"><div><span>Saldo '+(si.kind==="abrechnung"?"seit Abrechnung":"heute")+'</span>'+betrag(si.saldo)+(fc&&A.prognoseSpanne(fc)?'<small>'+(si.saldo>=0?"Guthaben":"Nachzahlung")+'</small>':"")+'</div><div><span>'+(fc?"Prognose "+A.mShort(fc.endKey):"Prognose")+'</span>'+
+    (fc?'<b class="num '+(fc.proj>=0?"pos-t":"neg-t")+'">'+A.rundEur(fc.proj)+'</b>'+(A.prognoseSpanne(fc)?'<small class="num">'+A.prognoseSpanne(fc).replace(/^je nach \S+ /,"")+'</small>':""):'<b class="num mut-t">noch offen</b>')+'</div></div>';
   var links=items?reiseHtml(cat,items):'<section class="hx-karte hx-leer"><p>Nach der zweiten Ablesung erscheinen hier Verbrauch und Kosten.</p>'+(A.STATE[cat].tariffs.length?'<a class="btn" href="#/ablesen?cat='+cat+'">'+c.label+' ablesen</a>':"")+'</section>';
   return '<div class="hx-spalten zimmer"><div>'+out+links+'</div><div>'+kommode(cat)+'</div></div><input type="file" id="vtFile" accept="application/pdf,image/*" hidden>';
 }
@@ -540,12 +568,13 @@ function zimmerLicht(cat,items){
   if(!it){buehne.classList.remove("hx-reist");fensterZeit(HX.jzFest||jahreszeit(monatHeute()));var o={};o[cat]=lichtVon(z?z.proz:null);lichtSetzen(o);if(satz&&z)satz.textContent=vergleich(z,cat);return;}
   var m=A.rowsByKey(cat),rw=m[it.key],vj=m[A.keyAdd(it.key,-12)],v=rw?rw.verbrauch:null,o2={},proz=null;
   if(it.fc){var f=A.forecastRows(cat,3).filter(function(x){return A.billKey(x.reading.datum)===it.key;})[0];v=f?f.verbrauch:null;}
-  if(v!=null&&isFinite(v)&&vj&&vj.verbrauch>0)proz=Math.round((v-vj.verbrauch)/vj.verbrauch*100);
+  var wv=!it.fc&&rw?A.vorjahr(cat,it.key):null;
+  if(wv)proz=wv.proz;else if(v!=null&&isFinite(v)&&vj&&vj.verbrauch>0)proz=Math.round((v-vj.verbrauch)/vj.verbrauch*100);
   /* ohne Vorjahr zählt der Durchschnitt der Reihe – das Zimmer soll sich auch dann regen */
   if(proz==null&&v!=null){var vs=Object.keys(m).map(function(x){return m[x].verbrauch;}).filter(isFinite),av=vs.reduce(function(s,x){return s+x;},0)/(vs.length||1);o2[cat]=lichtVon(av?kl((v/av-1)*60,-40,40):null);}
   else o2[cat]=v==null?.1:lichtVon(proz);
   lichtSetzen(o2);buehne.classList.add("hx-reist");fensterZeit(jahreszeit(Number(it.key.slice(5,7))));
-  if(satz)satz.textContent=it.fc?"Prognose für "+A.monthName(it.key):v==null?"Keine Ablesung im "+A.monthName(it.key):vergleich({key:it.key,proz:proz},cat);
+  if(satz)satz.textContent=it.fc?"Prognose für "+A.monthName(it.key):v==null?"Keine Ablesung im "+A.monthName(it.key):vergleich({key:it.key,proz:proz,wetter:!!(wv&&wv.wetter)},cat);
 }
 function spielen(){
   if(HX.spiel){clearInterval(HX.spiel);HX.spiel=null;spielKnopf(false);return;}
@@ -667,8 +696,7 @@ function fertigSeite(){
 function kartenDaten(key){
   var o={key:key,cats:[],kosten:0,diff:0,hatK:false};
   A.householdCats().forEach(function(c){var rw=A.rowsByKey(c)[key];if(!rw||!isFinite(rw.verbrauch))return;
-    var v=A.rowsByKey(c)[A.keyAdd(key,-12)],vj=v&&v.verbrauch>0?v.verbrauch:null;
-    o.cats.push({cat:c,row:rw,proz:vj?Math.round((rw.verbrauch-vj)/vj*100):null});
+    var w=A.vorjahr(c,key);o.cats.push({cat:c,row:rw,proz:w?w.proz:null,wetter:!!(w&&w.wetter)});
     if(isFinite(rw.gesamtkosten)&&rw.gesamtkosten!=null){o.kosten+=rw.gesamtkosten;o.hatK=true;}if(isFinite(rw.differenz)&&rw.differenz!=null)o.diff+=rw.differenz;});
   return o.cats.length?o:null;
 }
@@ -707,13 +735,13 @@ function seiteAlbum(){
 function karteBlatt(key){
   var d=kartenDaten(key);if(!d)return;
   A.openSheet('<h3>'+A.monthName(key)+'</h3><div class="hx-kbl">'+karteSvg(d)+'<div class="hx-kz">'+d.cats.map(function(c){
-      return '<a class="hx-zeile" href="#/verlauf?cat='+c.cat+'&amp;monat='+key+'">'+A.catBadge(c.cat,true)+'<span class="hx-zt"><b>'+CATS[c.cat].label+'</b><small>'+fmtVerb(c.cat,c.row.verbrauch)+' '+CATS[c.cat].billUnit+(c.row.synthetic?" · geschätzt":"")+'</small></span><span class="hx-zv"><b class="num">'+(isFinite(c.row.gesamtkosten)&&c.row.gesamtkosten!=null?eur(c.row.gesamtkosten):"–")+'</b>'+trend(c.proz)+'</span></a>';}).join("")+
+      return '<a class="hx-zeile" href="#/verlauf?cat='+c.cat+'&amp;monat='+key+'">'+A.catBadge(c.cat,true)+'<span class="hx-zt"><b>'+CATS[c.cat].label+'</b><small>'+fmtVerb(c.cat,c.row.verbrauch)+' '+CATS[c.cat].billUnit+(c.row.synthetic?" · geschätzt":"")+'</small></span><span class="hx-zv"><b class="num">'+(isFinite(c.row.gesamtkosten)&&c.row.gesamtkosten!=null?eur(c.row.gesamtkosten):"–")+'</b>'+trend(c.proz,c.wetter)+'</span></a>';}).join("")+
     (d.hatK?'<div class="hx-summe"><span>gegenüber den Abschlägen</span>'+betrag(d.diff)+'</div>':"")+'</div></div>');
 }
 function jahrBlatt(y){
   var k0,ks=0,ds=0,best=null,teuer=null,z=A.householdCats().map(function(c){
-    var m=A.rowsByKey(c),s=0,v=0,n=0,nv=0,g=0;for(k0=1;k0<=12;k0++){var key=y+"-"+String(k0).padStart(2,"0"),a=m[key],b=m[A.keyAdd(key,-12)];if(a&&isFinite(a.verbrauch)){s+=a.verbrauch;n++;if(isFinite(a.gesamtkosten)&&a.gesamtkosten!=null)g+=a.gesamtkosten;}if(b&&isFinite(b.verbrauch)){v+=b.verbrauch;nv++;}}
-    return n?{c:c,s:s,g:g,p:n===12&&nv===12&&v>0?Math.round((s-v)/v*100):null}:null;}).filter(Boolean);
+    var m=A.rowsByKey(c),s=0,n=0,g=0;for(k0=1;k0<=12;k0++){var key=y+"-"+String(k0).padStart(2,"0"),a=m[key];if(a&&isFinite(a.verbrauch)){s+=a.verbrauch;n++;if(isFinite(a.gesamtkosten)&&a.gesamtkosten!=null)g+=a.gesamtkosten;}}
+    return n?{c:c,s:s,g:g,p:n===12?A.vorjahrJahr(c,y):null}:null;}).filter(Boolean);
   for(k0=1;k0<=12;k0++){var d=kartenDaten(y+"-"+String(k0).padStart(2,"0"));if(!d||!d.hatK)continue;ks+=d.kosten;ds+=d.diff;if(!best||d.kosten<best.kosten)best=d;if(!teuer||d.kosten>teuer.kosten)teuer=d;}
   A.openSheet('<h3>Jahresrückblick '+y+'</h3><div class="hx-jb"><div class="hx-jz"><span>Kosten im Jahr</span><b class="num">'+eur(ks)+'</b><small>'+signed(ds)+' gegenüber den Abschlägen</small></div>'+
     (best&&teuer&&best!==teuer?'<div class="hx-jk"><figure>'+karteSvg(best)+'<figcaption>am günstigsten</figcaption></figure><figure>'+karteSvg(teuer)+'<figcaption>am teuersten</figcaption></figure></div>':"")+
@@ -725,7 +753,7 @@ function postBlatt(){
   var b=briefe();
   if(!b.length){A.openSheet('<h3>Briefkasten</h3><p class="hx-nix">Keine Post.</p>'+einwurf());return;}
   HX.brief=kl(HX.brief||0,0,b.length-1);var i=HX.brief,x=b[i];
-  A.openSheet('<h3>Briefkasten</h3><div class="hx-post"><div class="hx-brief sugs'+(x.r===1?" pruef":"")+'">'+brief(x.s)+'</div>'+
+  A.openSheet('<h3>Briefkasten</h3><div class="hx-post"><div class="hx-brief sugs'+(pruefend(x)?" pruef":"")+'">'+brief(x.s)+'</div>'+
     (b.length>1?'<div class="hx-blaettern"><button class="ibtn" type="button" data-h="brief" data-v="-1" aria-label="Vorheriger Brief"'+(i?"":" disabled")+'>'+ic("right",20)+'</button><span>'+(i+1)+' von '+b.length+'</span><button class="ibtn" type="button" data-h="brief" data-v="1" aria-label="Nächster Brief"'+(i<b.length-1?"":" disabled")+'>'+ic("right",20)+'</button></div>':"")+'</div>'+einwurf());
 }
 function einwurf(){return '<div class="factions"><button class="btn soft full" type="button" data-a="da-start">'+ic("sparkles",18)+' Dokument einwerfen</button></div>';}
@@ -738,20 +766,20 @@ function wetterLage(){
     var si=A.saldoInfo(f.cat),ab=si&&!si.rows.length?(si.settlement?si.settlement.period_to:A.addDays(si.supplierStart,-1)):null;
     A.forecastRows(f.cat,Math.min(24,n)).forEach(function(x){if(ab&&A.billISO(x.reading.datum)<=ab)return;if(isFinite(x.verbrauchskosten))vk+=x.verbrauchskosten;});
   });
-  return {summe:pg.summe,vk:vk};
+  return {summe:pg.summe,vk:vk,plus:pg.plus,winter:pg.winter};
   function idx(q){return Number(q.slice(0,4))*12+Number(q.slice(5,7));}
 }
 function wetterBlatt(){
   var l=wetterLage();if(!l)return;
   HX.lage=l;window.scrollTo(0,0);
-  A.openSheet('<h3>Wettervorhersage</h3><div class="hx-wv"><div class="hx-wz"><span class="big num" id="hxWv"></span><span id="hxWt"></span></div>'+
+  A.openSheet('<h3>Wettervorhersage</h3><div class="hx-wv"><div class="hx-wz"><span class="big num" id="hxWv"></span><span id="hxWt"></span><small class="num" id="hxWs"></small></div>'+
     (l.vk>0?'<label for="hxWr">Verbrauch ab heute <b id="hxWp"></b></label><input type="range" id="hxWr" min="-30" max="30" step="1" value="0"><div class="hx-ws"><span>−30 %</span><span>wie erwartet</span><span>+30 %</span></div><p id="hxWk"></p>':"")+'</div>');
   var s=document.querySelector(".scrim:last-of-type")||document.querySelector(".scrim");if(s)s.classList.add("hx-klar");
   wetterRechne(0);
 }
 function wetterRechne(x){
   var l=HX.lage,s=l.summe-l.vk*x/100,w=wetterArt(s),e=$("#hxWv");if(!e)return;
-  e.textContent=signed(s);e.className="big num "+(s>=0?"pos-t":"neg-t");$("#hxWt").innerHTML=wetterBild(w)+WETTER_TEXT[w];
+  e.textContent="rund "+A.rundEur(s);$("#hxWs").textContent=A.prognoseSpanne({summe:s,plus:l.plus,winter:l.winter});e.className="big num "+(s>=0?"pos-t":"neg-t");$("#hxWt").innerHTML=wetterBild(w)+WETTER_TEXT[w];
   var pr=$("#hxWp");if(pr)pr.textContent=x?(x>0?"+":"−")+Math.abs(x)+" %":"wie erwartet";
   var kp=$("#hxWk");if(kp){var g=l.summe/l.vk*100;kp.textContent=Math.abs(g)>=100?"":g>=0?"Bis "+Math.floor(g)+" % Mehrverbrauch bleibt es beim Guthaben.":"Ab "+Math.ceil(-g)+" % weniger Verbrauch gibt es keine Nachzahlung.";}
   buehne.setAttribute("data-w",w);
@@ -939,12 +967,13 @@ document.addEventListener("click",function(e){
   if(!HX.an)return;
   var b=e.target.closest&&e.target.closest("[data-h]");
   if(HX.dach&&!e.target.closest(".hx-zettel")&&!(b&&b.getAttribute("data-h")==="dach")&&buehne.contains(e.target)){dachSchalten(false);e.preventDefault();return;}
-  if(!b){var ds=e.target.closest&&e.target.closest('.hx-post [data-a="dismiss"]');if(ds)setTimeout(function(){if(HX.an&&briefe().length)postBlatt();},320);return;}
+  if(!b){var ds=e.target.closest&&e.target.closest('.hx-post [data-a="dismiss"]');if(ds&&!ds.getAttribute("data-datum"))setTimeout(function(){if(HX.an&&briefe().length)postBlatt();},320);return;}   /* mit Frist fragt erst ein Blatt nach */
   var a=b.getAttribute("data-h"),v=b.getAttribute("data-v");
   if(a==="dach")dachSchalten();
   else if(a==="post"){HX.brief=0;postBlatt();}
   else if(a==="brief"){HX.brief=(HX.brief||0)+Number(v);postBlatt();}
   else if(a==="wetter")wetterBlatt();
+  else if(a==="heizen")heizBlatt();
   else if(a==="lade")lade(b);
   else if(a==="spiel")spielen();
   else if(a==="karte")karteBlatt(v);

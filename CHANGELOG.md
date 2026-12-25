@@ -1,7 +1,48 @@
 # Änderungen an AllTrack
 
 Versionsnummer: **Hauptzahl** = großer Umbau · **Mitte** = neue Funktionen · **hinten** = Korrekturen.
-Die aktuelle Nummer steht in der App unter *Mehr → Rechenweg und Version* (`APP_VERSION` in `index.html`).
+Die aktuelle Nummer steht in der App unter *Mehr → Über AllTrack* (`APP_VERSION` in `index.html`).
+
+## 8.1.0 – 25.12.2026
+
+**Das Haus-Design ist ab Werk an.**
+- Ausschalten geht unter *Mehr → Darstellung*: ein Verwalter für den ganzen Haushalt, jeder für sich.
+- Wer es für sich schon abgestellt hatte, bleibt beim bisherigen Design.
+
+**Vergleich mit dem Vorjahr bei gleichem Wetter.**
+- Ein kalter Monat zählt nicht mehr als Mehrverbrauch: *Bei gleichem Wetter 8 % mehr Strom als im Januar 2026*. Auch das Licht
+  in den Zimmern, das Album und die Warnung bei hohem Verbrauch richten sich danach.
+- Die Monatswerte kommen vom Deutschen Wetterdienst, je Bundesland. Die Datenbank holt sie für alle Länder auf einmal; aus dem
+  Haushalt geht dabei nichts nach außen.
+- Umgerechnet wird nur, wo der Verbrauch wirklich am Wetter hängt, und nur in Monaten mit Heizbedarf. Sonst bleibt der einfache
+  Vergleich.
+
+**Heizen mit Strom oder Gas.**
+- Wer mit beidem heizt, sieht im Haus eine Karte mit den Heizkosten der letzten zwölf Monate und was gerade günstiger ist. Ein
+  Tipp zeigt, was eine kWh Wärme heute und nach der nächsten Preisänderung kostet.
+
+**Prognose mit Spanne.**
+- *Rund +150 €, je nach Winter 50 bis 250 €* statt eines Betrags auf den Cent. Die Spanne kommt daraus, wie weit frühere
+  Prognosen danebenlagen.
+- Grundlage ist derselbe Monat des letzten Jahres. Das ältere Jahr lag rückblickend oft daneben.
+
+**Weniger Hinweise.**
+- Höchstens drei auf einmal, das Dringendste zuerst. Beobachtungen wie *weniger als sonst* stehen nur noch im Zimmer.
+- Einen Hinweis mit Frist blendet erst eine Rückfrage aus.
+
+**Vertrags-Check.**
+- Laufzeit, Kündigungsfrist und Beginn in drei kurzen Fragen, auch per Foto vom Vertrag. Danach erinnert AllTrack rechtzeitig.
+  Ist die Frist unbekannt, rechnet AllTrack vorsichtig mit einem Monat und sagt das.
+
+**„Mehr“ ist kürzer.**
+- Acht Einträge statt fünfzehn. *Konto* zeigt E-Mail, Abmelden und die angemeldeten Geräte. Haushalt wechseln, Mitglieder und
+  Bereiche stehen unter dem Haushalt.
+- Die Genauigkeit der KI stellt niemand mehr ein. Fehlt nach dem Lesen etwas Wichtiges, liest AllTrack von selbst genauer nach.
+
+**Im Hintergrund**
+- Fehler in der App landen im Fehlerprotokoll, auch vom Handy.
+- Wird ein Konto gelöscht, bleiben die Ablesungen, die es im Haushalt eingetragen hat.
+- Die monatliche Sicherung enthält auch den Aufbau der Datenbank.
 
 ## 8.0.1 – 25.12.2026
 

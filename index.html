@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-ayRu5lZDzWQ1/rbPVyV9nXBZMQNe3IMgdkoXc9hWA6U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i3tDUKkGm/q8HMXZ6zumg8+KJ23jTo79qsexX8aBZIY=' 'sha256-U9Uz3thUbkKe12Ot1YdJjtkGD9n5E+NJ++5lzlhe+Fg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -154,6 +154,7 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .hero.pos .big{color:var(--pos)}.hero.neg .big{color:var(--neg)}
 .hero .state{font-weight:var(--fw-label)}
 .hero .sub{color:var(--muted);font-size:var(--fs2);margin-top:4px}
+.hspanne{margin-top:2px;text-align:right;font-size:var(--fs2);color:var(--muted);font-weight:var(--fw-meta)}
 .hero .tog{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-weight:var(--fw-label);font-size:var(--fs2);color:var(--muted)}
 .hbreak{margin-top:12px;display:grid;gap:8px}
 .hrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r);background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line)}
@@ -372,6 +373,10 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .vrow2 .vv{display:grid;justify-items:end;font-weight:var(--fw-label);font-size:var(--fs3)}
 .vrow2.syn{background:transparent;border-style:dashed}
 .tag{display:inline-block;padding:0 7px;border-radius:var(--r-xs);background:var(--surface-2);color:var(--muted);font-weight:var(--fw-label);font-size:var(--fs1)}
+.vck,.vcz{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.vck>div,.vcz>div{flex:1;min-width:0}.vck b,.vck small,.vcz b,.vcz small{display:block}.vck small,.vcz small,.vck>span{color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta)}
+.vcz{align-items:flex-start;padding:12px 0;margin:0;border-bottom:1px solid var(--line)}.vcz .vline{margin:8px 0 4px}
+.vcw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vcw .btn{min-height:56px;padding:8px 10px}
 .dl{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
 .dl span{color:var(--muted);font-weight:var(--fw-meta)}
 /* Zeile mit Knopf am Ende (Bisherige Abschläge): Betrag rechtsbündig wie darüber, alles mittig zur Tippfläche (7.14.1) */
@@ -408,18 +413,6 @@ button.hsw:hover{background:var(--surface-2);color:var(--text)}
 .kknopf{background:var(--surface);border:1px solid var(--line);color:var(--text)}
 #toast .tok{display:grid;place-items:center;flex:none;margin-right:-4px}
 #toast button{flex:none;min-height:var(--tap);margin:-12px -8px -12px 0;padding:0 8px;color:inherit;font-size:inherit}
-.kizeile{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--tap);margin:12px 0 0;padding:8px 12px;border-radius:var(--r);font-size:var(--fs3);color:var(--muted);text-align:left}
-.kizeile:hover{background:var(--surface-2)}
-.kizeile>span{flex:1;min-width:0}
-.kizeile b{color:var(--text);font-weight:var(--fw-title)}
-.kizeile>svg{flex:none}
-.kizeile>svg:last-child{transition:transform .15s}
-.kizeile[aria-expanded="true"]>svg:last-child{transform:rotate(90deg)}
-.kiw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 8px}
-.kib{display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:10px 6px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);text-align:center;min-width:0}
-.kib b{font-weight:var(--fw-title);font-size:var(--fs3)}
-.kib.on{border-color:var(--ink);background:var(--surface-2)}
-.kih{margin:0 4px;font-weight:var(--fw-meta);font-size:var(--fs2)}
 .genauer{display:inline-flex;align-items:center;min-height:var(--tap);margin:2px 0 -6px}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .kv>div{background:var(--surface-2);border-radius:var(--r);padding:10px 12px;display:grid;gap:2px;min-width:0;align-content:space-between}
@@ -566,8 +559,7 @@ a.vsep.abr span{color:var(--text)}
 .sect{margin:var(--sect) 4px 12px}
 .mgrp{margin:var(--sect) 6px 10px}
 .mcols{display:grid;column-gap:var(--gap)}
-.mcols>div{display:contents}
-.mg-hh{order:1}.mg-pers{order:2}.mg-app{order:3}.mg-daten{order:4}.mg-verw{order:5}.mg-info{order:6}.mg-konto{order:7}
+.mcols>section:first-child>.mgrp{margin-top:0}
 .ycard{padding:10px;overflow-x:auto}
 .ytab{border-spacing:3px;font-size:var(--fs2)}
 .ytab th,.ytab td{padding:8px 6px}
@@ -598,8 +590,7 @@ a.vsep.abr span{color:var(--text)}
   .vcard{padding:24px}
   .kv{gap:12px}.kv>div{padding:12px 14px}
   .mcols{grid-template-columns:1fr 1fr;align-items:start}
-  .mcols>div{display:block}
-  .mcols>div>.mg:first-child>.mgrp{margin-top:0}
+  .mcols>section>.mgrp{margin-top:0}
   .mrow2{padding:14px 18px;min-height:64px}
   .msub{max-width:860px}
   .flow{max-width:640px}
@@ -670,7 +661,7 @@ body.ansicht-open{overflow:hidden}
      3. Sitzung, Laden, Speichern (ohne Oberfläche)
      4. Intelligente Vorschläge
      5. Oberfläche
-   Zweites Design „Haus“ (ab 8.0.0): haus.js + haus.css, nur geladen, wenn der Haushalt es eingeschaltet hat;
+   Zweites Design „Haus“ (ab 8.0.0): haus.js + haus.css, ab Werk an (8.1.0), abschaltbar unter Mehr › Darstellung;
    Andockstelle: hausRender() und hausBruecke().
    Achtung: function history(cat) aus der Rechenlogik verdeckt window.history –
    für den Browser-Verlauf immer window.history bzw. location.hash benutzen.
@@ -681,7 +672,7 @@ var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
 var SB_KEY="sb_publishable_HwDaZdyk-HcYjBLcJvsVnQ_gHCAcprm";
 /* Versionsnummer: Hauptzahl = großer Umbau, Mitte = neue Funktionen, hinten = Korrekturen.
    Änderungen stehen in CHANGELOG.md. */
-var APP_VERSION="8.0.1";
+var APP_VERSION="8.1.0";
 /* Pfad der App (Scope des Service Workers) */
 var APP_PATH=location.pathname.replace(/[^\/]*$/,"");
 var DB_SCHEMA="public";
@@ -717,7 +708,7 @@ var CATS={
 };
 var STATE=defaults();
 var KF_LABEL={"keine":"jederzeit / monatlich","2wochen":"2 Wochen","4wochen":"4 Wochen","6wochen":"6 Wochen","1monat":"1 Monat","3monate":"3 Monate"};
-var _histMemo=null;
+var _histMemo=null,_wtMemo=null;
 var _tgMemo=null;
 var DISMISSED_NOTIFS=[];
 var documentsCache=[];
@@ -943,7 +934,7 @@ function calcRow(cat,datum,meter,verbrauch,o){
   return mitKosten(row,cat,datum);
 }
 /* Nach jeder Änderung an Ablesungen, Tarifen, Abschlägen oder Umrechnung */
-function memoWeg(){_histMemo=null;_tgMemo=null;}
+function memoWeg(){_histMemo=null;_tgMemo=null;_wtMemo=null;}
 function datenGeaendert(){memoWeg();appPlanSpaeter();}
 function history(cat){
   if(_histMemo&&_histMemo[cat])return _histMemo[cat];
@@ -1038,8 +1029,10 @@ function forecastRows(cat,count){
   var out=[];
   for(var k=1;k<=count;k++){
     var idx=lastIdx+k,m=((idx%12)+12)%12,datum=billIndexToReadDatum(idx);
-    var same=hist.filter(function(r){var bi=billIndex(r.reading.datum);return bi%12===m&&bi>=idx-24;}); /* nur die letzten 2 Jahre: alte Heizung/Haushalt verzerrt sonst */
-    var projVerb=same.length?same.reduce(function(s,r){return s+r.verbrauch;},0)/same.length:recentAvg;
+    /* 8.1.0: derselbe Monat im letzten Jahr statt des Mittels aus zwei. Rückblickend lag das beim Heizen halb so weit daneben:
+       Nach einer neuen Heizung zog das ältere Jahr die Schätzung lange nach unten. */
+    var same=hist.filter(function(r){var bi=billIndex(r.reading.datum);return bi%12===m&&bi>=idx-24;});
+    var projVerb=same.length?same[same.length-1].verbrauch:recentAvg;
     out.push(mitKosten({reading:{datum:datum},tariff:tarifFuerMonat(cat,datum),verbrauch:projVerb,seasonal:same.length>0},cat,datum));
   }
   return out;
@@ -1089,6 +1082,171 @@ function spaeterWahl(datum){
   }
   return o;
 }
+/* ---- Wetter (8.1.0) ----
+   Monatsmittel des Deutschen Wetterdienstes je Bundesland (public.wetter_monate, holt die Datenbank selbst). Damit vergleicht die App
+   zwei Winter bei gleichem Wetter. Nur wenn das Wetter den Verbrauch wirklich erklärt (R² ab 0,7), sonst bleibt der einfache Vergleich. */
+var WETTER={region:"",am:"",m:{}};
+var HEIZGRENZE=15;
+var DWD_PLZ={"01 02 04 08 09":"Sachsen","03 15 16":"Brandenburg","06 39":"Sachsen-Anhalt","07 98 99":"Thueringen","10 11 12 13 14":"Brandenburg/Berlin","17 18 19":"Mecklenburg-Vorpommern",
+  "20 21 22 27 28":"Niedersachsen/Hamburg/Bremen","23 24 25":"Schleswig-Holstein","26 29 30 31 37 38 49":"Niedersachsen","32 33 40 41 42 44 45 46 47 48 50 51 52 53 57 58 59":"Nordrhein-Westfalen",
+  "34 35 36 60 61 63 64 65":"Hessen","54 55 56 67":"Rheinland-Pfalz","66":"Saarland","68 69 70 71 72 73 74 75 76 77 78 79 88 89":"Baden-Wuerttemberg","80 81 82 83 84 85 86 87 90 91 92 93 94 95 96 97":"Bayern"};
+function wetterRegion(){
+  var h=HOUSEHOLDS.find(function(x){return x.id===activeHousehold;}),p=String(h&&h.adresse||"").match(/\b(\d{2})\d{3}\b/);
+  if(p)for(var k in DWD_PLZ)if((" "+k+" ").indexOf(" "+p[1]+" ")>=0)return DWD_PLZ[k];
+  return "Deutschland";
+}
+/* Aus dem Zwischenspeicher sofort, aus der Datenbank höchstens einmal am Tag */
+async function wetterLaden(){
+  var r=wetterRegion(),k="vt_wetter",c=null;
+  try{c=JSON.parse(localStorage.getItem(k)||"null");}catch(e){}
+  if(c&&c.region===r&&c.m&&typeof c.m==="object"){if(WETTER.region!==r){WETTER=c;memoWeg();}if(c.am===todayISO())return;}
+  else if(WETTER.region!==r)WETTER={region:r,am:"",m:{}};
+  try{
+    var q=await sbPub.from("wetter_monate").select("jahr,monat,tm").eq("region",r).gte("jahr",Number(todayISO().slice(0,4))-6);
+    if(q.error)throw q.error;
+    var m={};(q.data||[]).forEach(function(z){var t=Number(z.tm);if(isFinite(t))m[z.jahr+"-"+two(z.monat)]=t;});
+    if(!Object.keys(m).length||wetterRegion()!==r)return;
+    var neu=JSON.stringify(m)!==JSON.stringify(WETTER.m);
+    WETTER={region:r,am:todayISO(),m:m};
+    try{localStorage.setItem(k,JSON.stringify(WETTER));}catch(e){}
+    if(neu){memoWeg();if(["start","verlauf"].indexOf(route().name)>=0&&!eingabeOffen())render();}
+  }catch(e){fehlerMelden("Wetter",e);}
+}
+/* Gradtage von (ohne) bis (mit): je Tag die Grade unter 15 °C; null, solange ein Monat fehlt */
+function gradtage(von,bis){
+  var s=0,d=addDays(von,1);
+  while(d<=bis){
+    var k=d.slice(0,7),e=monatsEnde(k),t=WETTER.m[k];
+    if(e>bis)e=bis;
+    /* am 1. abgelesen: Den neuen Monat gibt es beim Wetterdienst erst in vier Wochen. Für die paar Tage gilt solange der Monat davor. */
+    if(t==null&&daysBetween(d,e)<5)t=WETTER.m[addDays(k+"-01",-1).slice(0,7)];
+    if(t==null)return null;
+    s+=Math.max(0,HEIZGRENZE-t)*(daysBetween(d,e)+1);d=addDays(e,1);
+  }
+  return s;
+}
+/* Je Monat Tage, Verbrauch und Gradtage zwischen den echten Ablesetagen; geschätzte Monate zählen als voller Kalendermonat */
+function wetterReihe(cat){
+  if(_wtMemo&&_wtMemo[cat])return _wtMemo[cat];
+  var all=history(cat),o={};
+  all.forEach(function(r,i){
+    if(r.baseline||!isFinite(r.verbrauch))return;
+    var k=billKey(r.reading.datum),bis=monatsEnde(k),von=addDays(k+"-01",-1);
+    if(!r.estimated&&i>0){bis=r.reading.datum;von=all[i-1].reading.datum;}
+    var t=daysBetween(von,bis);if(!(t>0))return;
+    o[k]={key:k,t:t,v:r.verbrauch,g:gradtage(von,bis),est:!!r.estimated,row:r};
+  });
+  if(!_wtMemo){_wtMemo={};Promise.resolve().then(function(){_wtMemo=null;});}
+  _wtMemo[cat]=o;return o;
+}
+/* Gerade durch Verbrauch und Gradtage je Tag: a = Grundlast je Tag, b = Mehrverbrauch je Gradtag */
+function wetterGerade(p){
+  var n=p.length;if(!n)return null;
+  var mx=0,my=0,a=0,b=0,c=0;p.forEach(function(x){mx+=x.g/x.t/n;my+=x.v/x.t/n;});
+  p.forEach(function(x){var u=x.g/x.t-mx,w=x.v/x.t-my;a+=u*w;b+=u*u;c+=w*w;});
+  if(!(b>0)||!(c>0))return null;
+  return {b:a/b,a:my-a/b*mx,r2:a*a/b/c,n:n};
+}
+/* 26 Monate bis „bis“, sonst die letzten; darin mindestens zwölf volle Monate */
+function wetterModell(cat,bis){
+  var o=wetterReihe(cat),ks=Object.keys(o).sort(),e=bis||ks[ks.length-1],ab=e?keyAdd(e,-25):"";
+  var p=ks.filter(function(k){return k>=ab&&k<=e&&!o[k].est&&o[k].g!=null&&vollerMonat(o[k]);}).map(function(k){return o[k];});
+  if(p.length<12)return null;
+  var m=wetterGerade(p);return m&&m.r2>=0.7&&m.b>0?m:null;
+}
+function vollerMonat(x){return x.t>=26&&x.t<=35;}
+/* Verbrauch aus x, umgerechnet auf Tage und Wetter von z. Nur volle Monate (nach einer Ablesung mitten im Monat stimmt das Monatsmittel
+   nicht) und nur in der Heizzeit (ab 90 Gradtagen) – sonst null, dann bleibt der einfache Vergleich */
+function wieWetter(cat,x,z){
+  if(x.g==null||z.g==null||!vollerMonat(x)||!vollerMonat(z)||Math.max(x.g,z.g)<90)return null;
+  /* Zwei Zeitfenster enthalten beide Monate; das passendere zählt. Liegt eine neue Heizung dazwischen, passt keines. */
+  var a=x.key<z.key?x.key:z.key,b=x.key<z.key?z.key:x.key,m=wetterModell(cat,b),n=wetterModell(cat,keyAdd(a,25));
+  if(n&&(!m||n.r2>m.r2))m=n;
+  var v=m?z.t*(x.v/x.t+m.b*(z.g/z.t-x.g/x.t)):0;
+  return v>x.v*0.2?v:null;
+}
+/* Ein Monat gegen denselben im Vorjahr → {proz, roh, wetter: true = Wetter herausgerechnet} */
+function vorjahr(cat,key){
+  var o=wetterReihe(cat),z=o[key],v=o[keyAdd(key,-12)];if(!z||!v||!(v.v>0))return null;
+  var roh=(z.v/v.v-1)*100,w=wieWetter(cat,v,z);
+  return {proz:Math.round(w?(z.v/w-1)*100:roh),roh:Math.round(roh),wetter:!!w};
+}
+/* Ein ganzes Jahr gegen das davor; nur wenn alle Monate da sind */
+function vorjahrJahr(cat,y){
+  var o=wetterReihe(cat),a=0,b=0;
+  for(var i=1;i<=12;i++){var z=o[y+"-"+two(i)],v=z&&o[keyAdd(z.key,-12)];if(!z||!v)return null;a+=z.v;b+=wieWetter(cat,v,z)||v.v;}
+  return b>0?Math.round((a/b-1)*100):null;
+}
+
+/* ---- Heizen mit Strom oder Gas (8.1.0) ----
+   Beides zusammen über zwölf Monate und was gerade günstiger ist. Wie viel Gas eine Kilowattstunde Strom ersetzt, liest die App aus den
+   eigenen Zahlen: der Zeit vor und nach dem Umstieg (Steigung je Gradtag). Fehlt das, bleiben die Kosten ohne Urteil. */
+function heizErsatz(){
+  var s=wetterReihe("strom"),g=wetterReihe("gas"),ks=Object.keys(s).filter(function(k){return g[k]&&s[k].g!=null&&g[k].g!=null;}).sort(),f=[];
+  for(var i=0;i+10<=ks.length;i++){
+    var t=ks.slice(i,i+10),a=wetterGerade(t.map(function(k){return s[k];})),b=wetterGerade(t.map(function(k){return g[k];}));
+    if(a&&b)f.push({s:a.b,g:b.b,r:Math.max(a.r2,b.r2)});
+  }
+  if(f.length<8)return null;
+  var jetzt=wetterModell("strom"),gj=wetterGerade(ks.slice(-24).map(function(k){return g[k];})),alt=f.filter(function(x){return x.r>=0.7;}).sort(function(x,y){return x.s-y.s;})[0];
+  if(!jetzt||!gj||!alt||jetzt.b-alt.s<0.5||alt.g-gj.b<1)return null;
+  var q=(alt.g-gj.b)/(jetzt.b-alt.s);
+  return q>=1.8&&q<=5?q:null;
+}
+function heizen(){
+  var c=householdCats();if(c.indexOf("strom")<0||c.indexOf("gas")<0)return null;
+  var m=wetterModell("strom"),s=wetterReihe("strom"),g=catRows("gas"),ks=Object.keys(s).sort().slice(-12);
+  if(!m||ks.length<12||g.length<12)return null;
+  var kwh=0,es=0,eg=0,gm={};g.forEach(function(r){gm[billKey(r.reading.datum)]=r;});
+  for(var i=0;i<12;i++){
+    var x=s[ks[i]],r=gm[ks[i]],h=x.g===0?0:Math.max(0,x.v-m.a*x.t);if(!r||!isFinite(r.gesamtkosten))return null;
+    kwh+=h;es+=h*(x.row.tariff?tariffPrice("strom",x.row.tariff):0);eg+=r.gesamtkosten;
+  }
+  if(!(es>=50))return null;
+  var out={strom:es,gas:eg,kwh:kwh,von:ks[0],bis:ks[11],ersatz:heizErsatz(),jetzt:null,dann:null},q=out.ersatz,heute=todayISO();
+  function preis(tag){
+    var ts=tariffForDate("strom",tag),tg=tariffForDate("gas",tag);if(!ts||!tg||!q)return null;
+    var a=tariffPrice("strom",ts)/q,b=tariffPrice("gas",tg);if(!(a>0)||!(b>0))return null;
+    return {ab:tag,strom:a,gas:b,art:Math.abs(a-b)<0.07*Math.max(a,b)?"gleich":a>b?"gas":"strom",
+      /* Ersparnis vorsichtig: Das Ersatzverhältnis ist gemessen, aber nur auf etwa 6 % genau */
+      jahr:a>b?Math.max(0,kwh*(tariffPrice("strom",ts)-q*1.06*b)):Math.max(0,eg*(1-a*1.06/b))};
+  }
+  out.jetzt=preis(heute);
+  var naechst=STATE.strom.tariffs.concat(STATE.gas.tariffs).map(function(t){return t.gueltigAb;}).filter(function(d){return d>heute&&d<=addDays(heute,120);}).sort()[0];
+  if(naechst&&out.jetzt){var d=preis(naechst);if(d&&Math.abs(d.jahr-out.jetzt.jahr)>=20)out.dann=d;}
+  return out;
+}
+
+/* ---- Prognose mit Spanne (8.1.0) ----
+   Wie weit lag dieselbe Regel in den letzten zwei Jahren daneben? Daraus kommt die Spanne, nicht aus einer Annahme. */
+function prognoseFehler(cat,monate,preis){
+  var o={},is=[],f=[];history(cat).forEach(function(r){if(!r.baseline&&isFinite(r.verbrauch)){var i=billIndex(r.reading.datum);o[i]=r.verbrauch;is.push(i);}});
+  var letzt=is[is.length-1];
+  for(var s=letzt-monate;s>=letzt-monate-17&&s>=is[0]+11;s--){
+    var d=0,ok=true;
+    for(var h=1;h<=monate;h++){var v=o[s+h-12]!=null&&s+h-12<=s?o[s+h-12]:o[s+h-24];if(v==null||o[s+h]==null){ok=false;break;}d+=o[s+h]-v;}
+    if(ok)f.push(Math.abs(d)*preis);
+  }
+  if(f.length<4)return null;
+  f.sort(function(a,b){return a-b;});return f[Math.min(f.length-1,Math.ceil(f.length*0.8)-1)];
+}
+/* Beträge einer Schätzung: glatt gerundet, ohne Cent */
+function rundEur(n){var a=Math.abs(n),s=a>=1000?50:a>=95?10:5,v=Math.round(a/s)*s;return (v?n>0?"+":"−":"")+zf(v,0,0)+"\u00a0€";}
+/* „je nach Winter 100 bis 440 €“; gemischte oder negative Spannen mit Vorzeichen */
+function prognoseSpanne(p){
+  if(!(p.plus>=10))return "";
+  var a=p.summe-p.plus,b=p.summe+p.plus,l=rundEur(a),h=rundEur(b);if(l===h)return "";
+  if(a>=2.5){l=l.slice(1);h=h.slice(1);}
+  return "je nach "+(p.winter?"Winter ":"Verbrauch ")+l.replace(/\s?€$/,"")+" bis "+h;
+}
+/* Spanne einer Vorschau: aus den eigenen Fehlern, ohne genug Verlauf 15 % der Verbrauchskosten, die noch kommen */
+function mitSpanne(cat,p,fc){
+  var e=fc.length?prognoseFehler(cat,fc.length,tariffPrice(cat,tariffForDate(cat,todayISO()))||0):0;
+  p.plus=e!=null?e:fc.reduce(function(s,r){return s+(isFinite(r.verbrauchskosten)?r.verbrauchskosten:0);},0)*.15;
+  p.winter=cat!=="wasser"&&fc.some(function(r){var m=Number(billKey(r.reading.datum).slice(5,7));return m>=10||m<=4;});
+  p.summe=p.proj;return p;
+}
+
 function consumptionAnomalies(){
   var t0=todayISO(),curIdx=Number(t0.slice(0,4))*12+Number(t0.slice(5,7))-1; /* laufender Kalendermonat = unfertig */
   return householdCats().map(function(c){
@@ -1108,16 +1266,19 @@ function consumptionAnomalies(){
     var seasonal=idx.length>0;
     if(!seasonal)for(var j=Math.max(0,li-12);j<li;j++)idx.push(j);
     if(!idx.length)return null;
-    var base=idx.reduce(function(s,i){return s+hist[i].verbrauch;},0)/idx.length,baseR=idx.reduce(function(s,i){return s+rate[i];},0)/idx.length;
+    /* 8.1.0: gleiche Monate zählen so, als wäre das Wetter dasselbe gewesen – ein kalter November ist kein Befund */
+    var wr=seasonal?wetterReihe(c):{},wz=wr[billKey(last.reading.datum)],wetter=false;
+    var vgl=idx.map(function(i){var v=wz&&wr[billKey(hist[i].reading.datum)],w=v?wieWetter(c,v,wz):null;if(w)wetter=true;return w||hist[i].verbrauch;});
+    var base=vgl.reduce(function(s,v){return s+v;},0)/idx.length,baseR=idx.reduce(function(s,i){return s+rate[i];},0)/idx.length;
     if(!(base>0)||!(baseR>0))return null;
-    var pct=(last.verbrauch-base)/base*100,pctR=(rate[li]-baseR)/baseR*100;
+    var pct=(last.verbrauch-base)/base*100,pctR=wetter?pct:(rate[li]-baseR)/baseR*100;
     /* Ein Stand ein paar Tage neben dem Monatswechsel verschiebt Verbrauch in den Nachbarmonat (z. B. Stand der
        Jahresabrechnung am 09.09. zählt zum August). Gemeldet wird nur, wenn auch der Verbrauch je Tag deutlich abweicht. */
     if(Math.abs(pct)<25||Math.abs(pctR)<25||(pct>0)!==(pctR>0))return null;
     /* 7.17.0: Unter 10 € Unterschied lohnt kein Hinweis (Gas nur fürs Kochen schwankt stark und kostet wenig) */
     var t=last.tariff,eu=t?CATS[c].verbrauchskosten(t,last.verbrauch)-CATS[c].verbrauchskosten(t,base):NaN;
     if(Math.abs(eu)<10)return null;
-    return {cat:c,euro:eu,pct:Math.round(pct),dir:pct>0?"up":"down",month:last.reading.datum,verbrauch:last.verbrauch,base:base,seasonal:seasonal};
+    return {cat:c,euro:eu,pct:Math.round(pct),dir:pct>0?"up":"down",month:last.reading.datum,verbrauch:last.verbrauch,base:base,seasonal:seasonal,wetter:wetter};
   }).filter(Boolean);
 }
 function annualVerbrauchEst(cat){
@@ -1168,9 +1329,15 @@ async function loadDocs(){
   documentsCache=(r&&!r.error&&r.data)?r.data:[];
   if(r&&r.error)console.warn("Dokumente laden:",r.error);
 }
-async function recognizeMeterB64(cat,b64,mime){
-  var data=await aiInvoke(aiBody({fileBase64:b64,mimeType:mime||"image/jpeg",category:cat,mode:"zaehler"}));
-  return data.zaehler||{};
+async function recognizeMeterB64(cat,b64,mime,iso){
+  var o={fileBase64:b64,mimeType:mime||"image/jpeg",category:cat,mode:"zaehler"},z=(await aiInvoke(aiBody(o))).zaehler||{};
+  function unklar(x){
+    if(x.zaehlerstand==null||x.zaehlerstand===""||!isFinite(Number(x.zaehlerstand)))return true;
+    var m=meterCheck(cat,iso||todayISO(),Number(x.zaehlerstand),NaN);return !!m&&m.level==="red";
+  }
+  /* Kein oder ein unmöglicher Wert (8.1.0): einmal genauer hinsehen */
+  if(unklar(z))try{var y=(await aiInvoke(aiBody(Object.assign({level:"max"},o)))).zaehler||{};if(!unklar(y)||z.zaehlerstand==null)z=y;}catch(e){}
+  return z;
 }
 function fileToBase64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var s=String(r.result||"");var i=s.indexOf(",");res(i>=0?s.slice(i+1):s);};r.onerror=function(){rej(new Error("Datei konnte nicht gelesen werden."));};r.readAsDataURL(file);});}
 /* KI-Stufen – müssen zur Edge Function tarif-extract passen (dort wird das Modell fest zugeordnet).
@@ -1179,24 +1346,12 @@ function fileToBase64(file){return new Promise(function(res,rej){var r=new FileR
    die rote Nachkommastelle als ganze Ziffer. Seit 30.10.2026 ist „Schnell“ Haiku 5.5 (ein Zehntel des Preises,
    denkt vor der Antwort mit); foto dort geschätzt, bis ai_calls einen echten Wert liefert. */
 var AI_LEVELS={
-  basic:{name:"Schnell",model:"Claude Haiku 5.5",inp:0.1,out:0.5,foto:0.05,sub:"Klare Fotos und einfache Belege"},
-  advanced:{name:"Gründlich",model:"Claude Sonnet 5.5",inp:2,out:10,foto:0.8,sub:"Mehrseitige Verträge, schwierige Fotos"},
-  max:{name:"Maximal",model:"Claude Opus 5.5",inp:4,out:20,foto:1.6,sub:"Für knifflige Abrechnungen, dauert länger"}
+  basic:{name:"Schnell",model:"Claude Haiku 5.5"},
+  advanced:{name:"Gründlich",model:"Claude Sonnet 5.5"},
+  max:{name:"Maximal",model:"Claude Opus 5.5"}
 };
-function aiLevel(){var v=null;try{v=localStorage.getItem("vt_ai_level");}catch(e){}return eigen(AI_LEVELS,v)?v:"advanced";}
 /* Schlüssel nur aus dem Objekt selbst – „constructor“ & Co. aus dem Prototyp zählen nicht (7.12.0, wie All-Home 1.31.0) */
 function eigen(o,k){return k!=null&&Object.prototype.hasOwnProperty.call(o,k);}
-/* Dokumente und Abrechnungen lesen mindestens „Gründlich“ – „Schnell“ ist für lange PDFs zu ungenau */
-function stufeDok(){return aiLevel()==="max"?"max":"advanced";}
-/* Genauigkeit nur für diesmal (7.12.0, wie All-Home 1.29.0): die Zeile klappt die Wahl auf, gemerkt wird nichts */
-function kiEinmal(st,offen,z){
-  var anders=st!==stufeDok();
-  return '<button class="kizeile" type="button" data-a="ki-einmal" data-z="'+z+'" aria-expanded="'+(offen?"true":"false")+'">'+ic("sparkles",16)+
-    '<span>Genauigkeit: <b>'+AI_LEVELS[st].name+'</b>'+(anders?" · nur diesmal":"")+'</span>'+ic("right",16)+'</button>'+
-    (offen?'<div class="kiw" role="radiogroup" aria-label="Genauigkeit">'+Object.keys(ABR_LEVELS).map(function(k){var on=k===st;
-      return '<button class="kib'+(on?" on":"")+'" type="button" role="radio" aria-checked="'+on+'" data-a="ki-einmal-set" data-z="'+z+'" data-v="'+k+'"><b>'+AI_LEVELS[k].name+'</b></button>';}).join("")+
-      '</div><p class="mut-t kih">'+AI_LEVELS[st].sub+'</p>':"");
-}
 /* KI-Aufruf; bei Fehlern die verständliche Meldung der Edge Function statt „non-2xx“ weitergeben. */
 async function aiInvoke(body){
   var resp=await sb.functions.invoke("tarif-extract",{body:body});
@@ -1208,7 +1363,7 @@ async function aiInvoke(body){
   return data;
 }
 /* Jeder KI-Aufruf trägt Stufe, Haushalt und Umgebung – die Edge Function protokolliert damit die Kosten. */
-function aiBody(o){MH.ki=null;return Object.assign({level:aiLevel(),household_id:activeHousehold,env:"live"},o);}
+function aiBody(o){MH.ki=null;return Object.assign({level:"advanced",household_id:activeHousehold,env:"live"},o);}
 function abrNum(v){return (v==null||v===""||!isFinite(Number(v)))?null:Number(v);}
 function backupPeriod(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
 function deDateTime(iso){try{var d=new Date(iso);return d.toLocaleDateString("de-DE")+", "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" Uhr";}catch(e){return iso;}}
@@ -1272,7 +1427,7 @@ function hhKey(){return "vt_active_hh_"+(currentUser?currentUser.id:"anon");}
 function loadActiveHousehold(){try{return localStorage.getItem(hhKey());}catch(e){return null;}}
 function saveActiveHousehold(){try{if(activeHousehold)localStorage.setItem(hhKey(),activeHousehold);}catch(e){}}
 function activeHouseholdName(){var h=HOUSEHOLDS.find(function(x){return x.id===activeHousehold;});return h?h.name:"";}
-async function fetchHouseholds(strict){var r=await sbPub.from("households").select("id,name,created_at,category_config,design").order("created_at",{ascending:true});if(!r||r.error||!r.data){if(strict)throw (r&&r.error)||new Error("Haushalte konnten nicht geladen werden.");return;}HOUSEHOLDS=r.data;}
+async function fetchHouseholds(strict){var r=await sbPub.from("households").select("id,name,created_at,category_config,design,adresse").order("created_at",{ascending:true});if(!r||r.error||!r.data){if(strict)throw (r&&r.error)||new Error("Haushalte konnten nicht geladen werden.");return;}HOUSEHOLDS=r.data;}
 async function loadHouseholds(){
   /* Nur wenn die Liste WIRKLICH geladen wurde und leer ist, wird unten ein Haushalt angelegt –
      ein Ladefehler darf nie zu einem neuen, leeren Haushalt führen. */
@@ -1301,7 +1456,7 @@ function two(n){return String(n).padStart(2,"0");}
 
 /* ================= 3. Sitzung, Laden, Speichern (ohne Oberfläche) ================= */
 var USER_PREFS=null;
-var SMART_GROUPS=["ablesen","geld","vertraege","auffaellig","pruefen","sicherung"];
+var SMART_GROUPS=["ablesen","geld","vertraege","auffaellig","pruefen"];
 var pendingRecovery=(/type=recovery/i.test(location.hash)||/[?&]type=recovery/i.test(location.search));
 var rtChannel=null,rtHousehold=null,rtTimer=null,rtBatch=[];
 var BOOTED=false;              /* true, sobald die erste Anmeldung verarbeitet ist */
@@ -1332,11 +1487,10 @@ async function loadFromDB(){
 }
 async function fetchUserPrefs(){
   if(!currentUser){USER_PREFS=null;return;}
-  var r=await sb.from("user_prefs").select("ai_level,theme,notif,smart,last_export,design").eq("user_id",currentUser.id).maybeSingle();
+  var r=await sb.from("user_prefs").select("theme,notif,smart,last_export,design").eq("user_id",currentUser.id).maybeSingle();
   if(r.error)return;
   USER_PREFS=r.data||{};
   if(USER_PREFS.theme==="dark"||USER_PREFS.theme==="light"){try{localStorage.setItem("vtV2Theme",USER_PREFS.theme);}catch(e){}applyTheme(USER_PREFS.theme==="dark");}
-  if(eigen(AI_LEVELS,USER_PREFS.ai_level)){try{localStorage.setItem("vt_ai_level",USER_PREFS.ai_level);}catch(e){}}
 }
 /* Liefert true, wenn gespeichert. */
 function saveUserPref(patch){
@@ -1392,6 +1546,7 @@ async function loadAll(){
 async function afterDataLoaded(){
   try{await fetchMembers();}catch(e){}
   render(); /* Mitglieder/Admin-Status sind jetzt bekannt */
+  wetterLaden();
   appNachLaden();
   try{await maybeAutoBackup();}catch(e){}
   try{flushQueue();}catch(e){}
@@ -1416,7 +1571,7 @@ async function switchHousehold(hid){
   activeHousehold=hid;saveActiveHousehold();
   try{await loadFromDB();LOAD_FAILED=false;}catch(e){LOAD_FAILED=true;}
   render();
-  if(!LOAD_FAILED){toast("Haushalt: "+activeHouseholdName());try{await fetchMembers();}catch(e){}}
+  if(!LOAD_FAILED){toast("Haushalt: "+activeHouseholdName());wetterLaden();try{await fetchMembers();}catch(e){}}
 }
 
 /* ---- Anmeldung ---- */
@@ -1500,7 +1655,7 @@ async function freigabePruefen(){
 /* Beim Wechsel von Haushalt oder Konto: nichts Halbfertiges in den neuen Haushalt mitnehmen – ein angefangener
    Ablese-Durchgang würde sonst dort gespeichert, ein Einladungs-Code gälte für den alten Haushalt. */
 function uiZuruecksetzen(){
-  FLOW=null;ABR=null;DA=null;PR=null;SETUP.step=1;
+  FLOW=null;ABR=null;DA=null;PR=null;VC=null;SETUP.step=1;
   VT.open={};VT.form=null;VT.pick=null;VT.docsHH=null;VT.abDel=null;VT.tDel=null;VT.docDel=null;VT.docVon=null;VT.abPrefill=null;
   VL.sel=null;VL.period="12";VL.limit=18;VL.edit=null;VL.delAsk=null;
   MH.invite=null;MH.memAsk=null;MH.leaveAsk=false;MH.restoreAsk=null;MH.notifAsk=null;MH.clearAsk=false;MH.imp=null;MH.impData=null;MH.impCsv=null;MH.bkHH=null;MH.ki=null;MH.ger=null;MH.gerAsk=null;MH.gerAlleAsk=false;
@@ -1541,6 +1696,14 @@ async function dismissSug(key,text){
     if(r.error)throw r.error;
     notifKennung(key,hh,r.data);
   }catch(e){toast("Konnte nicht gespeichert werden – erscheint beim nächsten Start evtl. wieder.",true);}
+}
+/* Hinter dem Hinweis steht eine Frist (8.1.0): nicht mit einem Tipp wegwerfen */
+function fristBlatt(key,titel,datum){
+  var sp=spaeterWahl(datum).length,k=' data-key="'+esc(key)+'" data-text="'+esc(titel)+'" data-datum="'+esc(datum)+'"';
+  openSheet('<h3>Frist am '+deDate(datum)+'</h3><p class="mut-t" style="font-weight:var(--fw-meta);margin:0">'+esc(titel)+'</p><div class="factions">'+
+    (sp?'<button class="btn full" type="button" data-a="sp-blatt"'+k+'>'+ic("clock",18)+' Später zeigen</button>':"")+
+    '<button class="btn '+(sp?"soft ":"")+'full" type="button" data-a="sheet-close">Behalten</button>'+
+    '<button class="btn soft full" type="button" data-a="dismiss" data-ja="1"'+k+'>Nicht mehr zeigen</button></div>');
 }
 /* Eine Zeile je Hinweis und Haushalt – die neue ersetzt die alte (wie der eindeutige Index in der Datenbank) */
 function notifMerken(key,hh,zeile){
@@ -1938,7 +2101,7 @@ function nextBillForecast(cat){
   var rows=si.rows,n=rows.length%12,alle=catRows(cat),weg=0;
   if(rows.length>=12&&n<=2){
     var jahr=rows.slice(rows.length-n-12,rows.length-n);
-    return {cat:cat,proj:summeDiff(jahr),endKey:billKey(jahr[11].reading.datum)};
+    return mitSpanne(cat,{cat:cat,proj:summeDiff(jahr),endKey:billKey(jahr[11].reading.datum)},[]);
   }
   if(rows.length<2&&alle.length<12)return null;
   if(!rows.length){
@@ -1948,13 +2111,15 @@ function nextBillForecast(cat){
   }
   var cur=rows.slice(rows.length-n),rest=12-n,fc=forecastRows(cat,rest+weg).slice(weg);
   if(fc.length<rest||fc.some(function(r){return !isFinite(r.differenz);}))return null;
-  return {cat:cat,proj:summeDiff(cur.concat(fc)),endKey:billKey(fc[fc.length-1].reading.datum)};
+  return mitSpanne(cat,{cat:cat,proj:summeDiff(cur.concat(fc)),endKey:billKey(fc[fc.length-1].reading.datum)},fc);
 }
 /* über alle Bereiche, offene Schlussrechnungen zählen mit; fehlt: Bereiche ohne Prognose */
 function prognoseGesamt(){
   var cats=householdCats().filter(function(c){return saldoInfo(c);}),fcs=cats.map(nextBillForecast).filter(Boolean);if(!fcs.length)return null;
   var alt=cats.reduce(function(s,c){return s+alteSalden(c).reduce(function(x,a){return x+a.saldo;},0);},0);
-  return {summe:fcs.reduce(function(s,f){return s+f.proj;},alt),fcs:fcs,fehlt:cats.length-fcs.length};
+  /* Die Bereiche irren sich unabhängig voneinander: Spannen quadratisch zusammen, nicht einfach addiert */
+  return {summe:fcs.reduce(function(s,f){return s+f.proj;},alt),fcs:fcs,fehlt:cats.length-fcs.length,
+    plus:Math.sqrt(fcs.reduce(function(s,f){return s+f.plus*f.plus;},0)),winter:fcs.some(function(f){return f.winter;})};
 }
 function yearCostWith(t,cat){var v=annualVerbrauchEst(cat);if(v==null||!t)return null;return t.grundpreisJahr+CATS[cat].verbrauchskosten(t,v);}
 
@@ -2052,9 +2217,9 @@ function buildSuggestions(){
     });
     /* Die Prognose steht seit 7.17.0 fest unter dem Saldo; als Hinweis kommt nur noch die drohende Nachzahlung */
     var pg=prognoseGesamt();
-    if(pg&&pg.summe<=-10)add({key:"s:prognose|"+prevBillKey()+"|nach",group:"geld",prio:75,tone:"bad",icon:"trendDown",
+    if(pg&&pg.summe<=-Math.max(10,pg.plus/3))add({key:"s:prognose|"+prevBillKey()+"|nach",group:"geld",prio:75,tone:"bad",icon:"trendDown",
       title:"Nachzahlung zeichnet sich ab",
-      text:"Voraussichtlich "+eur(Math.abs(pg.summe))+" – "+pg.fcs.map(function(f){return CATS[f.cat].label+" "+signed(f.proj)+" nach "+monthName(f.endKey);}).join(", ")+".",
+      text:"Voraussichtlich rund "+rundEur(Math.abs(pg.summe)).slice(1)+": "+pg.fcs.map(function(f){return CATS[f.cat].label+" "+rundEur(f.proj)+" nach "+monthName(f.endKey);}).join(", ")+".",
       action:{label:"Verträge ansehen",route:"#/vertraege"}});
   }
 
@@ -2075,16 +2240,6 @@ function buildSuggestions(){
           title:name+"-Vertrag kündbar bis "+deDate(ki.deadline),
           text:(ki.days===0?"Heute ist der letzte Tag.":"Noch "+ki.days+" Tag"+(ki.days===1?"":"e")+".")+" Danach verlängert er sich.",
           action:zumVertrag(cat)});
-      else if(ki&&ki.kind==="fixed"&&ki.ended)
-        add({key:"s:ended|"+cat+"|"+cur.id,group:"vertraege",prio:25,tone:"info",icon:"calendar",cat:cat,
-          title:name+": jetzt monatlich kündbar",
-          text:"Die Mindestlaufzeit ist vorbei – ein guter Moment für einen Tarifvergleich.",
-          action:zumVertrag(cat)});
-      else if(ki&&ki.kind==="fixed-nostart")
-        add({key:"s:nostart|"+cat+"|"+cur.id,group:"vertraege",prio:20,tone:"info",icon:"calendar",cat:cat,
-          title:name+": Vertragsbeginn fehlt",
-          text:"Mit dem Vertragsbeginn kann ich dich an die Kündigungsfrist erinnern.",
-          action:{label:"Ergänzen",route:"#/vertraege?cat="+cat}});
       /* Preiserhöhung steht an (bis 120 Tage voraus), selber Anbieter: Sonderkündigungsrecht */
       tariffsAsc(cat).filter(function(t){return t.gueltigAb>today&&t.gueltigAb<=addDays(today,120);}).forEach(function(t){
         var eff=tariffForDate(cat,t.gueltigAb);if(!eff||eff.id!==t.id)return;   /* nur der Tarif, der an dem Tag wirklich gilt */
@@ -2099,48 +2254,33 @@ function buildSuggestions(){
           text:"+"+eur(b-a)+" pro Jahr bei "+(t.anbieter||"deinem Anbieter")+". Sonderkündigung bis "+deDate(skBis)+" möglich.",
           action:{label:"Wechsel prüfen",a:"vt-wechsel",cat:cat}});
       });
-      /* Preisänderung: neuer Tarif seit höchstens 90 Tagen */
-      var ts=tariffsAsc(cat),i=ts.findIndex(function(t){return t.id===cur.id;});
-      if(i>0&&cur.gueltigAb&&cur.gueltigAb>addDays(today,-90)){
-        var a=yearCostWith(ts[i-1],cat),b=yearCostWith(cur,cat);
-        if(a!=null&&b!=null&&Math.abs(b-a)>=10){
-          var up=b>a;
-          add({key:"s:preis|"+cat+"|"+cur.id,group:"vertraege",prio:up?55:35,tone:up?"warn":"good",icon:up?"trendUp":"trendDown",cat:cat,
-            title:"Neuer "+name+"-Tarif seit "+deDate(cur.gueltigAb),
-            text:"Bei gleichem Verbrauch "+(up?"+":"−")+eur(Math.abs(b-a))+" pro Jahr gegenüber dem vorherigen Tarif.",
-            action:zumVertrag(cat)});
-        }
-      }
     });
+    /* Vertrags-Check (8.1.0): ohne Laufzeit und Frist kann niemand an die Kündigung erinnern */
+    var vc=vcOffen();
+    if(vc.length)add({key:"s:check|"+vc.join("+"),group:"vertraege",prio:50,rang:2,tone:"info",icon:"calendar",
+      title:"Vertrags-Check",text:"Für "+vc.map(function(c){return CATS[c].label;}).join(" und ")+" fehlen Laufzeit und Frist. Ein paar kurze Fragen, dann kommt die Erinnerung vor der Kündigungsfrist.",
+      action:{label:"Starten",a:"vc-start"}});
   }
 
   if(smartOn("auffaellig")){
+    /* nur nach oben: Weniger als sonst steht im Zimmer, dafür braucht es keinen Brief (8.1.0) */
     consumptionAnomalies().forEach(function(a){
-      var c=CATS[a.cat],u=c.billUnit,mk=billKey(a.month),up=a.dir==="up";
-      add({key:"s:anom|"+anomalyKey(a),group:"auffaellig",prio:up?70:30,tone:up?"warn":"good",icon:up?"trendUp":"trendDown",cat:a.cat,
-        title:c.label+" im "+monthName(mk)+" "+(up?"+":"−")+Math.abs(a.pct)+" %",
-        text:fmtVerb(a.cat,a.verbrauch)+" statt Ø "+fmtVerb(a.cat,a.base)+" "+u+(a.seasonal?" im selben Monat der letzten zwei Jahre":" der letzten Monate")+(isFinite(a.euro)?", rund "+Math.round(Math.abs(a.euro))+" € "+(up?"mehr":"weniger"):"")+".",
+      if(a.dir!=="up")return;
+      var c=CATS[a.cat],mk=billKey(a.month);
+      add({key:"s:anom|"+anomalyKey(a),group:"auffaellig",prio:70,tone:"warn",icon:"trendUp",cat:a.cat,
+        title:c.label+" im "+monthName(mk)+" +"+a.pct+" %",
+        text:fmtVerb(a.cat,a.verbrauch)+" statt Ø "+fmtVerb(a.cat,a.base)+" "+c.billUnit+(a.wetter?" bei gleichem Wetter":a.seasonal?" im selben Monat der letzten zwei Jahre":" der letzten Monate")+", rund "+Math.round(a.euro)+" € mehr.",
         action:{label:"Verlauf ansehen",route:"#/verlauf?cat="+a.cat}});
     });
-    var cut=billIndex(today)-12;
-    cats.forEach(function(cat){
-      var syn=history(cat).filter(function(r){return r.synthetic&&billIndex(r.reading.datum)>=cut;});
-      if(!syn.length)return;
-      var months=syn.map(function(r){return monthName(billKey(r.reading.datum)).split(" ")[0];});
-      add({key:"s:luecke|"+cat+"|"+billKey(syn[0].reading.datum),group:"auffaellig",prio:15,tone:"info",icon:"info",cat:cat,
-        title:CATS[cat].label+": "+syn.length+" Monat"+(syn.length===1?"":"e")+" geschätzt",
-        text:"Für "+months.join(", ")+" fehlt eine Ablesung – die Werte sind gleichmäßig verteilt.",
-        action:{label:"Im Verlauf ansehen",route:"#/verlauf?cat="+cat}});
-    });
-  }
-  /* Sicherung außerhalb der Cloud: alle 90 Tage an eine Komplett-Sicherung aufs Gerät erinnern */
-  if(smartOn("sicherung")&&USER_PREFS&&cats.some(function(c){return STATE[c].readings.length>0;})){
-    var le=USER_PREFS.last_export?String(USER_PREFS.last_export).slice(0,10):null,age=le?Math.round((Date.parse(today)-Date.parse(le))/864e5):null;
-    if(age==null||age>=90)add({key:"s:export|"+(le||"nie"),group:"sicherung",prio:12,tone:"info",icon:"doc",
-      title:"Sicherung aufs Gerät",text:le?"Deine letzte Komplett-Sicherung ist "+age+" Tage alt.":"Eine Kopie auf dem eigenen Gerät schützt, falls mit der Cloud etwas schiefgeht.",
-      action:{label:"Jetzt sichern",route:"#/mehr?p=daten"}});
   }
   return out.sort(function(a,b){return b.prio-a.prio;});
+}
+/* Was davon jetzt gezeigt wird (8.1.0): höchstens drei, das Dringendste zuerst; der Rest rückt nach, sobald etwas erledigt ist.
+   Rang 0 = drohende Nachzahlung oder Termin in den nächsten 14 Tagen (kommt immer), 1 = Unstimmigkeit, 2 = Geld und Fristen, 3 = Rest */
+function wichtigeHinweise(){
+  var bald=addDays(todayISO(),14);
+  function r(x){return x.tone==="bad"||(x.datum&&x.datum<=bald)?0:x.group==="pruefen"?1:x.datum||x.tone==="warn"?2:x.rang||3;}
+  return dataChecks().concat(buildSuggestions()).map(function(s){return {s:s,r:r(s)};}).sort(function(a,b){return a.r-b.r;}).filter(function(x,i){return i<3||!x.r;});
 }
 /* Unstimmigkeiten in den Daten → Startseite „Bitte prüfen“ und Vertragskarte.
    A: Abschlag bis 3 Monate nach Tarifbeginn auf einen anderen Betrag geändert (welcher stimmt?).
@@ -2269,7 +2409,7 @@ function darstellungSheet(){
 /* Haus-Design (8.0.0): Ein Verwalter schaltet es für den Haushalt, jeder darf für sich beim bisherigen bleiben.
    Vibration und kleine Überraschungen gelten je Gerät. */
 function hausSchalterHtml(){
-  var h=hausHaushalt(),an=!!(h&&h.design==="haus"),ich=!(USER_PREFS&&USER_PREFS.design==="klassisch"),out="";
+  var h=hausHaushalt(),an=!!h&&h.design!=="klassisch",ich=!(USER_PREFS&&USER_PREFS.design==="klassisch"),out="";
   function zeile(t,s,on,a,l){return '<div class="dzeile"><span class="db"><span class="dn">'+t+'</span>'+(s?'<span class="dm">'+s+'</span>':"")+'</span>'+sw(on,a,l||t)+'</div>';}
   if(!h||LOAD_FAILED||(!IAM_ADMIN&&!an))return "";
   if(IAM_ADMIN)out+=zeile("Haus-Design","für den ganzen Haushalt",an,"haus-schalten");
@@ -2282,9 +2422,31 @@ function hausSchalterHtml(){
   return '<div class="dhaus">'+(an&&ich?"":'<img class="dbild" src="haus-vorschau.svg" alt="Vorschau: ein Haus im Papierschnitt" width="400" height="366">')+out+'</div>';
 }
 
+/* ---- Fehler melden (8.1.0, wie All-Home 1.34.0) ----
+   Unerwartete Fehler vom Gerät landen gedrosselt in butler.error_log (RLS: nur in den eigenen Haushalt), sonst erführe niemand davon.
+   Gemeldet werden Ort, Ansicht, Version, Gerät und die technische Meldung – keine Eingaben. Erwartetes und Netzausfall zählen nicht. */
+var FEHLER_GEMELDET={},FEHLER_ANZAHL=0;
+var FEHLER_ERWARTET=/last_admin|last_household|not_admin|cannot_remove_self|invalid_or_expired|not.a.member|invalid login|email not confirmed|already (been )?registered|rate limit|too many|failed to fetch|networkerror|load failed|network request failed|abort|nur ein verwalter|zu groß|^bitte|script error/i;
+function fehlerMelden(ort,e){
+  try{
+    if(!currentUser||!activeHousehold||navigator.onLine===false||!e)return;
+    var m=errMsg(e).replace(/\s+/g," ").trim(),k=ort+"|"+m.slice(0,160);
+    if(!m||FEHLER_ERWARTET.test(m)||FEHLER_GEMELDET[k]||FEHLER_ANZAHL>=10)return;
+    FEHLER_GEMELDET[k]=1;FEHLER_ANZAHL++;
+    var ua=navigator.userAgent||"",st=String(e.stack||""),zl=st.match(/:(\d+):\d+/),fn=st.match(/at ([\w$.]+) \(|^([\w$.]+)@/m);
+    /* bewusst ohne eigene Meldung, wenn das Melden selbst scheitert – sonst Schleife */
+    sb.schema("butler").from("error_log").insert({household_id:activeHousehold,user_email:currentUser.email||null,message:m.slice(0,500),
+      context:("AllTrack · "+ort+" · "+route().name+" · "+APP_VERSION+(hausAktiv()?" Haus":"")+" · "+geraetName(ua)+(zl?" · "+((fn&&(fn[1]||fn[2]))||"?")+":"+zl[1]:"")).slice(0,200)
+    }).then(function(){},function(){});
+  }catch(x){}
+}
+window.addEventListener("error",function(ev){if(ev&&ev.error)fehlerMelden("Ausnahme",ev.error);});
+window.addEventListener("unhandledrejection",function(ev){fehlerMelden("Ausnahme",ev&&ev.reason);});
+
 /* ---- Rückmeldungen ---- */
 var toastT=null;
 function toast(msg,err,undo,ok){
+  if(err&&/fehlgeschlagen|konnte nicht|ließ sich nicht/i.test(msg))fehlerMelden("Meldung",msg);
   var t=$("#toast");t.innerHTML="";
   if(ok&&!err){var hk=document.createElement("span");hk.className="tok";hk.innerHTML=ic("check",18);t.appendChild(hk);}
   var s=document.createElement("span");s.textContent=msg;t.appendChild(s);
@@ -2369,7 +2531,7 @@ function sugCard(s){
   var sp=s.fertig?'<button class="btn sm line" type="button" data-a="dismiss" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'">'+ic("check",16)+esc(s.fertig)+'</button>':spaeterWahl(s.datum).length?'<button class="btn sm line" type="button" data-a="sp-blatt" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'"'+(s.datum?' data-datum="'+esc(s.datum)+'"':"")+'>'+ic("clock",16)+'Später</button>':"";
   return '<div class="sug '+s.tone+'"><span class="si">'+ic(s.icon)+'</span><div class="sb2"><div class="st">'+esc(s.title)+'</div><div class="sx">'+esc(s.text)+'</div>'+
     (akt||sp?'<div class="sa">'+akt+sp+'</div>':"")+
-    '</div><button class="dis" data-a="dismiss" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'" aria-label="Ausblenden">'+ic("x",18)+'</button></div>';
+    '</div><button class="dis" data-a="dismiss" data-key="'+esc(s.key)+'" data-text="'+esc(s.title)+'"'+(s.datum&&s.datum>=todayISO()?' data-datum="'+esc(s.datum)+'"':"")+' aria-label="Ausblenden">'+ic("x",18)+'</button></div>';
 }
 function loadFailedNote(){
   var off=navigator.onLine===false;
@@ -2411,7 +2573,7 @@ function screenStart(){
   var hlast=lastSt?'<a class="hlast" href="#/abrechnung?id='+esc(lastSt.id)+'">'+ic("check",15)+'<span>Letzte Abrechnung '+(eigen(CATS,lastSt.category)?CATS[lastSt.category].label+" ":"")+'bis '+deDate(lastSt.period_to)+(settlementErgebnisText(lastSt)?': <b class="num">'+settlementErgebnisText(lastSt)+'</b>':"")+'</span></a>':"";
   /* Prognose (7.17.0): was die Abrechnungen am Ende voraussichtlich bringen – der Saldo allein ist im Herbst zu hoch und im Frühjahr zu niedrig */
   var pg=prognoseGesamt(),pj={};if(pg)pg.fcs.forEach(function(f){pj[f.cat]=f;});
-  var hprog=pg?'<div class="hprog"><span>Prognose zur Abrechnung'+(pg.fehlt?" "+pg.fcs.map(function(f){return CATS[f.cat].label;}).join(" + "):"")+'</span><b class="num '+(pg.summe>=0?"pos-t":"neg-t")+'">'+signed(pg.summe)+'</b></div>':"";
+  var hprog=pg?'<div class="hprog"><span>Prognose zur Abrechnung'+(pg.fehlt?" "+pg.fcs.map(function(f){return CATS[f.cat].label;}).join(" + "):"")+'</span><b class="num '+(pg.summe>=0?"pos-t":"neg-t")+'">rund '+rundEur(pg.summe)+'</b></div>'+(prognoseSpanne(pg)?'<div class="hspanne num">'+prognoseSpanne(pg)+'</div>':""):"";
   var hero=!cats.some(function(c){return catRows(c).length>0;})?
     '<section class="hero"><div class="lbl">Offener Saldo</div><div class="big num" style="color:var(--muted)">–</div><div class="sub">Erste Auswertung nach der nächsten Ablesung</div></section>':
     '<section class="hero '+(openRows?(pos?"pos":"neg"):"")+'"><div class="lbl">Offener Saldo</div>'+
@@ -2420,7 +2582,7 @@ function screenStart(){
     '<button class="tog" data-a="hero-toggle" aria-expanded="'+HERO_OPEN+'">'+(HERO_OPEN?"Weniger":"Aufteilung")+ic(HERO_OPEN?"down":"right",16)+'</button>'+
     (HERO_OPEN?'<div class="hbreak">'+cats.map(function(c){
       var si=saldoInfo(c),t=si&&si.tariff,s=si?si.saldo:0;
-      return '<div class="hrow">'+catBadge(c,true)+'<div class="ht"><div style="font-weight:var(--fw-title)">'+CATS[c].label+'</div><div class="mut-t" style="font-size:var(--fs2);font-weight:var(--fw-meta)">'+(t?esc(t.anbieter||"Tarif")+" · "+saldoSince(si):"kein laufender Tarif")+'</div></div><span class="v num '+(s>=0?"pos-t":"neg-t")+'">'+signed(s)+'</span>'+(pj[c]?'<div class="hpz"><span>Prognose nach '+monthName(pj[c].endKey)+'</span><b class="num '+(pj[c].proj>=0?"pos-t":"neg-t")+'">'+signed(pj[c].proj)+'</b></div>':"")+'</div>'+
+      return '<div class="hrow">'+catBadge(c,true)+'<div class="ht"><div style="font-weight:var(--fw-title)">'+CATS[c].label+'</div><div class="mut-t" style="font-size:var(--fs2);font-weight:var(--fw-meta)">'+(t?esc(t.anbieter||"Tarif")+" · "+saldoSince(si):"kein laufender Tarif")+'</div></div><span class="v num '+(s>=0?"pos-t":"neg-t")+'">'+signed(s)+'</span>'+(pj[c]?'<div class="hpz"><span>Prognose nach '+monthName(pj[c].endKey)+'</span><b class="num '+(pj[c].proj>=0?"pos-t":"neg-t")+'">'+rundEur(pj[c].proj)+'</b></div>':"")+'</div>'+
         alt.filter(function(a){return a.cat===c;}).map(function(a){return '<button class="hrow" type="button" data-a="schluss" data-cat="'+c+'" data-d="'+a.ende+'">'+catBadge(c,true)+'<span class="ht"><b>Schluss&shy;rechnung offen</b><small>'+esc(a.anbieter)+' · bis '+deDate(a.ende)+'</small></span><span class="v num '+(a.saldo>=0?"pos-t":"neg-t")+'">'+signed(a.saldo)+'</span></button>';}).join("");
     }).join("")+'</div>':"")+
   '</section>';
@@ -2448,12 +2610,10 @@ function screenStart(){
       '<div class="foot"><span>Saldo <b class="num '+(s>=0?"pos-t":"neg-t")+'">'+signed(s)+'</b></span>'+(zl||'<span>'+(L.estimated?"geschätzt":"abgelesen "+deDate(L.reading.datum))+'</span>')+'</div></a>';
   }).join("")+'</div>';
 
-  /* Bitte prüfen (Unstimmigkeiten, max. 3) und Für dich */
-  var chk=dataChecks(),sugs=buildSuggestions(),sugHtml="";
-  if(chk.length)sugHtml+='<div class="sect"><span>Bitte prüfen ('+chk.length+')</span>'+(chk.length>3?'<button class="more" data-a="chk-all">Alle</button>':"")+'</div><div class="sugs pruef">'+chk.slice(0,3).map(sugCard).join("")+'</div>';
-  if(sugs.length){
-    sugHtml+='<div class="sect"><span>Für dich</span>'+(sugs.length>2?'<button class="more" data-a="sugs-all">Alle ('+sugs.length+')</button>':"")+'</div><div class="sugs">'+sugs.slice(0,2).map(sugCard).join("")+'</div>';
-  }
+  /* Bitte prüfen (Unstimmigkeiten) und Für dich, zusammen höchstens drei (8.1.0) */
+  var hw=wichtigeHinweise().map(function(x){return x.s;}),chk=hw.filter(function(s){return s.group==="pruefen";}),sugs=hw.filter(function(s){return s.group!=="pruefen";}),sugHtml="";
+  if(chk.length)sugHtml+='<div class="sect"><span>Bitte prüfen</span></div><div class="sugs pruef">'+chk.map(sugCard).join("")+'</div>';
+  if(sugs.length)sugHtml+='<div class="sect"><span>Für dich</span></div><div class="sugs">'+sugs.map(sugCard).join("")+'</div>';
 
   return top+'<div class="grid grid-2"><div class="grid">'+hero+dueHtml+'</div><div>'+sugHtml.replace('class="sect"','class="sect" style="margin-top:0"')+'</div></div>'+
     '<div class="sect"><span>Bereiche</span></div>'+tiles;
@@ -2643,7 +2803,7 @@ async function onPhoto(cat,file){
   var v=FLOW&&FLOW.v[cat];if(!v||!file)return;
   v.cam=true;render();
   try{
-    var p=await photoB64(file),z=await recognizeMeterB64(cat,p.b64,p.mime),val=z.zaehlerstand;
+    var p=await photoB64(file),z=await recognizeMeterB64(cat,p.b64,p.mime,FLOW&&FLOW.iso),val=z.zaehlerstand;
     if(val==null||val===""||!isFinite(Number(val)))toast("Keine Zahl erkannt – bitte eintippen oder neu fotografieren.",true);
     else if(FLOW&&FLOW.v[cat]===v){v.z=String(val).replace(".",",");v.ai=z.hinweise||"";delete FLOW.err[cat];}
   }catch(e){toast("Foto-Erkennung fehlgeschlagen: "+errMsg(e),true);}
@@ -3136,8 +3296,7 @@ async function aiExtract(cat,file){
   try{docId=(await docAblegen(cat,file,"tarif")).id;VT.docsHH=null;}
   catch(e){toast("Das Dokument wird gelesen, ließ sich aber nicht ablegen: "+errMsg(e),true);}
   var p=await aiPayload(file);
-  /* Verträge sind Dokumente: mindestens Gründlich (7.12.0, wie All-Home) */
-  var out=(await aiInvoke(aiBody({fileBase64:p.b64,mimeType:p.mime,category:cat,level:stufeDok()}))).tarif||{};
+  var out=(await aiInvoke(aiBody({fileBase64:p.b64,mimeType:p.mime,category:cat}))).tarif||{};
   if(docId)docVermerk(docId,{extracted:out});
   return {data:out,docId:docId};
 }
@@ -3146,7 +3305,7 @@ async function aiExtract(cat,file){
 function kuendigungLine(cat,t){
   var ki=kuendigungInfo(t);
   /* 7.12.0 wie All-Home „Laufzeit ergänzen“: ohne Laufzeit und Frist kennt auch All-Home keinen Kündigungstag (Wasser hat keine) */
-  if(!ki)return t&&cat!=="wasser"?'<button class="vline info" type="button" data-a="vt-edit" data-fokus="laufzeit" data-cat="'+cat+'" data-id="'+esc(t.id)+'">'+ic("calendar",16)+'<span>Laufzeit und Frist fehlen</span><b>Ergänzen</b></button>':"";
+  if(!ki)return t&&cat!=="wasser"?'<button class="vline info" type="button" data-a="vc-start" data-cat="'+cat+'">'+ic("calendar",16)+'<span>Laufzeit und Frist fehlen</span><b>Ergänzen</b></button>':"";
   var cls="info",icon="calendar",txt;
   if(ki.kind==="fixed"){
     if(ki.ended){cls="good";icon="check";txt="Mindestlaufzeit vorbei – monatlich kündbar";}
@@ -3158,6 +3317,83 @@ function kuendigungLine(cat,t){
   else if(ki.kind==="flex"){cls="good";icon="check";txt="Monatlich kündbar"+(ki.frist&&ki.frist!=="keine"?" · Frist "+kfLabel(ki.frist):"");}
   else txt="Kündigungsfrist "+kfLabel(ki.frist);
   return '<div class="vline '+cls+'">'+ic(icon,16)+'<span>'+esc(txt)+'</span></div>';
+}
+/* ---- Vertrags-Check (8.1.0) ----
+   Einmal durch die Verträge: Laufzeit, Frist, Beginn – je Frage ein Tipp, auf Wunsch liest die KI den Vertrag vom Foto.
+   Gespeichert wird bei jedem Bereich sofort, für den laufenden und alle schon eingetragenen Tarife desselben Anbieters. */
+var VC=null;
+var VC_FRAGEN={laufzeit:"Wie lange ist der Vertrag fest?",frist:"Welche Kündigungsfrist gilt?",start:"Seit wann läuft der Vertrag?"};
+function vcOffen(){return householdCats().filter(function(c){var t=c!=="wasser"&&tariffForDate(c,todayISO());return !!t&&!kuendigungInfo(t);});}
+function vcStart(cat){
+  var cs=cat?[cat]:vcOffen();if(!cs.length||!tariffForDate(cs[0],todayISO()))return;
+  VC={cats:cs,i:-1,fertig:[]};vcWeiter();
+}
+function vcWeiter(){
+  if(++VC.i>=VC.cats.length){VC.schritt="ende";vcDraw();return;}
+  var c=VC.cats[VC.i],ts=tariffsAsc(c),t=tariffForDate(c,todayISO()),i=ts.indexOf(t);
+  Object.assign(VC,{cat:c,t:t,ab:ts.slice(i).filter(function(x){return sameSupplier(x,t);}),schritt:"laufzeit",err:null,busy:false,angenommen:false,
+    v:{laufzeit:t.laufzeit||"",frist:t.kuendigungsfrist||"",start:t.vertragsstart||ts[anbieterAb(ts,i)].gueltigAb}});
+  vcDraw();
+}
+function vcDraw(){
+  var R=VC;if(!R)return;
+  var n=R.cats.length,c=R.cat,html;
+  function wahl(f,o){return '<div class="vcw">'+o.map(function(x){return '<button class="btn line" type="button" data-a="vc-wahl" data-f="'+f+'" data-v="'+x[0]+'">'+esc(x[1])+'</button>';}).join("")+'</div>';}
+  if(R.schritt==="ende"){
+    html='<h3>Verträge geprüft</h3>'+R.cats.map(function(k){var t=tariffForDate(k,todayISO()),x=R.fertig.filter(function(f){return f.cat===k;})[0];
+      return '<div class="vcz">'+catBadge(k)+'<div><b>'+CATS[k].label+'</b><small>'+esc(t.anbieter||"Tarif")+'</small>'+
+        (x?kuendigungLine(k,t)+(x.angenommen?'<small>Frist unbekannt, vorsichtig mit 1 Monat gerechnet</small>':""):'<div class="vline info">'+ic("info",16)+'<span>Die Laufzeit steht im Vertrag oder auf der letzten Rechnung</span></div>')+'</div></div>';}).join("")+
+      '<div class="factions"><button class="btn full" type="button" data-a="sheet-close">Fertig</button></div>';
+  }else{
+    var kopf='<div class="vck">'+catBadge(c)+'<div><b>'+CATS[c].label+'</b><small>'+esc(R.t.anbieter||"Tarif")+'</small></div>'+(n>1?'<span>'+(R.i+1)+' von '+n+'</span>':"")+'</div>',s=R.schritt;
+    if(s==="liest"||R.busy)html='<h3>'+(R.busy?"Wird gespeichert …":"Vertrag wird gelesen …")+'</h3>'+kopf+'<div class="abrbusy"><span class="spin" style="width:44px;height:44px;border-width:4px"></span>'+(R.busy?"":'<small>Meist 10–40 Sekunden</small>')+'</div>';
+    else if(s==="pruefen")html='<h3>Stimmt das so?</h3>'+kopf+
+      [["Laufzeit",R.v.laufzeit==="flex"?"monatlich kündbar":R.v.laufzeit+" Monate"],["Kündigungsfrist",kfLabel(R.v.frist)]].concat(R.v.laufzeit==="flex"?[]:[["Vertragsbeginn",deDate(R.v.start)]]).map(function(x){return '<div class="dl"><span>'+x[0]+'</span><b class="num">'+x[1]+'</b></div>';}).join("")+
+      '<div class="factions"><button class="btn full" type="button" data-a="vc-ok">'+ic("check",18)+' Übernehmen</button><button class="btn soft full" type="button" data-a="vc-neu">Ändern</button></div>';
+    else html='<h3>'+VC_FRAGEN[s]+'</h3>'+kopf+(R.err?'<div class="ferr">'+esc(R.err)+'</div>':"")+
+      (s==="laufzeit"?wahl(s,[["flex","Monatlich kündbar"],["12","12 Monate"],["24","24 Monate"],["","Weiß ich nicht"]]):
+       s==="frist"?wahl(s,[["2wochen","2 Wochen"],["4wochen","4 Wochen"],["6wochen","6 Wochen"],["1monat","1 Monat"],["3monate","3 Monate"],["","Weiß ich nicht"]]):
+       '<form id="vcForm" novalidate><label class="fld"><span>Vertragsbeginn</span><input class="inp" type="date" id="vc_start" value="'+esc(R.v.start)+'" max="'+todayISO()+'"></label><div class="factions"><button class="btn full" type="submit">Weiter</button></div></form>')+
+      (s==="laufzeit"?'<div class="factions"><button class="btn soft full" type="button" data-a="vc-foto">'+ic("camera",18)+' Aus dem Vertrag lesen</button></div>':"");
+  }
+  daSheet(html,!sheetEl);
+  try{sheetEl.focus({preventScroll:true});}catch(e){}
+}
+function vcWahl(f,w){
+  var R=VC;if(!R||R.busy||R.schritt!==f)return;
+  if(f==="laufzeit"){
+    if(!w)return vcWeiter();   /* unbekannt: der Hinweis bleibt, bis die Angaben da sind */
+    R.v.laufzeit=w;R.schritt="frist";
+  }else if(f==="frist"){
+    R.angenommen=!w;R.v.frist=w||"1monat";
+    if(R.v.laufzeit==="flex")return vcSpeichern();
+    R.schritt="start";
+  }else{
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(w||"")||w>todayISO()){R.err="Bitte ein Datum bis heute wählen.";return vcDraw();}
+    R.v.start=w;return vcSpeichern();
+  }
+  R.err=null;vcDraw();
+}
+async function vcSpeichern(){
+  var R=VC;if(!R||R.busy)return;R.busy=true;R.err=null;vcDraw();
+  try{
+    for(var i=0;i<R.ab.length;i++)await saveTariffData(R.cat,Object.assign({},R.ab[i],{laufzeit:R.v.laufzeit,kuendigungsfrist:R.v.frist,vertragsstart:R.v.laufzeit==="flex"?R.ab[i].vertragsstart:R.v.start}),R.ab[i].id);
+    R.fertig.push({cat:R.cat,angenommen:R.angenommen});R.busy=false;render();
+    if(VC===R)vcWeiter();
+  }catch(e){R.busy=false;R.schritt="laufzeit";R.err="Konnte nicht gespeichert werden: "+errMsg(e);fehlerMelden("Vertrags-Check",e);if(VC===R)vcDraw();}
+}
+async function vcFoto(cat,file){
+  var R=VC;if(!R||R.cat!==cat||R.busy)return;
+  R.schritt="liest";R.err=null;vcDraw();
+  try{
+    var d=(await aiExtract(cat,file)).data;ensureDocs(true);if(VC!==R)return;
+    if(["flex","12","24"].indexOf(daS(d.laufzeit))>=0)R.v.laufzeit=daS(d.laufzeit);
+    if(eigen(KF_LABEL,daS(d.kuendigungsfrist)))R.v.frist=daS(d.kuendigungsfrist);
+    var st=daISO(d.vertragsstart);if(st&&st<=todayISO())R.v.start=st;
+    R.schritt=!R.v.laufzeit?"laufzeit":!R.v.frist?"frist":"pruefen";
+    if(!R.v.laufzeit)R.err="Im Dokument steht keine Laufzeit.";
+  }catch(e){if(VC!==R)return;R.schritt="laufzeit";R.err="Der Vertrag ließ sich nicht lesen: "+errMsg(e);}
+  vcDraw();
 }
 /* Vom Handy geteilte Dateien heißen oft nur nach einer Kennung – dann Art + Datum zeigen */
 function docName(d){var n=String(d&&d.filename||"");if(!n)return "Dokument";if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-/i.test(n))return n;var ext=(n.match(/\.(\w+)$/)||[])[1];return (d.kind==="abrechnung"?"Abrechnung":d.kind==="tarif"?"Tarif":d.kind==="beleg"?"Beleg":"Dokument")+(d.created_at?" "+deDate(String(d.created_at).slice(0,10)):"")+(ext?"."+ext.toLowerCase():"");}
@@ -3558,6 +3794,7 @@ function onVtFile(file){
   var p=VT.pick;VT.pick=null;if(!p||!file)return;
   if(p.purpose==="tarif")tariffFromAI(p.cat,file);
   else if(p.purpose==="analyse")daOpen(p.cat,file);
+  else if(p.purpose==="check")vcFoto(p.cat,file);
   else uploadBeleg(p.cat,file);
 }
 
@@ -3573,7 +3810,7 @@ function daOpen(cat,file){
   if(!file)return;
   if(file.size>20*1024*1024){toast("Die Datei ist zu groß (max. 20 MB).",true);return;}
   if(!/^image\//.test(file.type||"")&&file.size>6.5*1024*1024){toast("Das PDF ist zu groß für die KI (max. ca. 6 MB).",true);return;}
-  DA={cat:cat||null,file:file,level:stufeDok(),kiAuf:false,step:"modell",err:null,d:null,usage:null,art:null,kat:null,ab:null,busy:false};
+  DA={cat:cat||null,file:file,level:"advanced",step:"modell",err:null,d:null,usage:null,art:null,kat:null,ab:null,busy:false};
   daDraw(true);
 }
 /* Inhalt im offenen Fenster tauschen statt neu einblenden */
@@ -3589,10 +3826,9 @@ function daSame(a,b){a=daS(a).toLowerCase().replace(/[^a-z0-9äöüß]/g,"");b=d
 function daDocHead(){var F=DA.file;return '<div class="card abrdoc">'+ic("doc",22)+'<div><b class="ell">'+esc(F.name||"Dokument")+'</b><small>'+(F.size?Math.max(1,Math.round(F.size/1024))+" KB":"")+'</small></div></div>';}
 function daDraw(neu){
   if(!DA)return;
-  if(DA.step==="busy"){daSheet('<h3>Dokument wird gelesen …</h3><div class="abrbusy"><span class="spin" style="width:44px;height:44px;border-width:4px"></span><b>Die KI ordnet das Dokument ein</b><small>'+AI_LEVELS[DA.level].name+' · meist 10–40 Sekunden</small></div>',neu);return;}
+  if(DA.step==="busy"){daSheet('<h3>Dokument wird gelesen …</h3><div class="abrbusy"><span class="spin" style="width:44px;height:44px;border-width:4px"></span><b>'+(DA.level==="max"?"Die KI liest noch einmal genauer":"Die KI ordnet das Dokument ein")+'</b><small>Meist 10–40 Sekunden</small></div>',neu);return;}
   if(DA.step==="modell"){
     daSheet('<h3>Dokument hochladen</h3>'+daDocHead()+
-      kiEinmal(DA.level,DA.kiAuf,"da")+
       (DA.err?'<div class="ferr" style="margin-top:12px">'+esc(DA.err)+'</div>':"")+
       '<div class="factions"><button class="btn full" data-a="da-run">'+ic("sparkles",18)+' Auswerten</button>'+(DA.cat?'<button class="btn soft full" data-a="da-file">Nur ablegen</button>':"")+'<button class="btn soft full" data-a="sheet-close">Abbrechen</button></div>',neu);
     return;
@@ -3699,13 +3935,20 @@ function daRead(){
   var b=document.getElementById("da_ab_betrag"),i=document.getElementById("da_ab_iso");
   if(b)DA.ab.betrag=b.value;if(i)DA.ab.iso=i.value;
 }
+function daLuecke(d){
+  var k=daS(d.kategorie).toLowerCase(),p=daN(k==="wasser"?d.wasserKanal:d.arbeitspreis),a=d.dokumentArt;
+  if(!eigen(CATS,k))return false;   /* gehört zu keinem Bereich */
+  return a==="abschlag"?daN(d.abschlag)==null:a==="preisaenderung"?!(p>0)&&daN(d.grundpreisJahr)==null:a==="tarif"&&(!(p>0)||!d.anbieter||daN(d.grundpreisJahr)==null);
+}
 async function daRun(){
   var R=DA;if(!R||R.busy)return;
   R.busy=true;R.err=null;R.step="busy";daDraw();
   try{
     var p=await aiPayload(R.file);
-    var data=await aiInvoke(aiBody({fileBase64:p.b64,mimeType:p.mime,category:R.cat||undefined,mode:"dokument",level:R.level}));
+    var lies=function(){return aiInvoke(aiBody({fileBase64:p.b64,mimeType:p.mime,category:R.cat||undefined,mode:"dokument",level:R.level}));},data=await lies();
     if(DA!==R)return;
+    /* Fehlt das Wichtigste (8.1.0): von selbst noch einmal mit dem stärksten Modell; klappt das nicht, gilt das erste Ergebnis */
+    if(R.level!=="max"&&daLuecke(data.dokument||{})){R.level="max";daDraw();try{data=await lies();}catch(x){}if(DA!==R)return;}
     var d=data.dokument||{},cats=householdCats(),kk=daS(d.kategorie).toLowerCase();
     R.d=d;R.usage=data.usage||null;
     R.art=DA_ARTEN.some(function(a){return a[0]===d.dokumentArt;})?d.dokumentArt:"sonstiges";
@@ -3752,12 +3995,11 @@ async function daAbrechnung(b){
 }
 
 /* ---- Seite „Jahresabrechnung“: Beleg → Modell → Analyse → Bericht → übernehmen ---- */
-var ABR_LEVELS={advanced:1,max:1}; /* Stufen für Dokumente und Abrechnungen – Kosten stehen nur unter KI-Kosten */
 var ABR=null;
 function abrKey(p){return [p.cat||"",p.doc||"",p.id||""].join("|");}
 function abrStart(p){
   var cats=householdCats().filter(function(c){return STATE[c].tariffs.length>0;});
-  ABR={key:abrKey(p),level:stufeDok(),kiAuf:false,busy:false,err:null,v:null,raw:null,usage:null,done:null,fixed:{},editOpen:false,delAsk:false};
+  ABR={key:abrKey(p),level:"advanced",busy:false,err:null,v:null,raw:null,usage:null,done:null,fixed:{},editOpen:false,delAsk:false};
   if(p.id){var s=SETTLEMENTS.find(function(x){return String(x.id)===String(p.id);});
     if(s){ABR.saved=s;ABR.cat=s.category;ABR.step="bericht";ABR.docId=s.document_id||null;ABR.v=(s.details&&s.details.v)||abrFromRow(s);ABR.raw=s.details&&s.details.raw||null;ABR.usage=s.details&&s.details.usage||null;return;}
     ABR.missing=true;}
@@ -3777,7 +4019,7 @@ function screenAbrechnung(p){
   var cat=ABR.cat,c=CATS[cat],head=abrBack()+'<h1 class="pt" style="margin-top:6px">Jahresabrechnung '+(c?c.label:"")+'</h1>';
   if(ABR.missing)return head+'<div class="card empty"><h3>Abrechnung nicht gefunden</h3><p>Sie wurde vielleicht gelöscht.</p></div>';
   if(!c)return head+'<div class="card empty"><h3>Noch kein Bereich mit Tarif</h3></div>';
-  if(ABR.busy)return head+'<div class="card abrbusy"><span class="spin" style="width:44px;height:44px;border-width:4px"></span><b>Die KI liest die Abrechnung</b><small>'+AI_LEVELS[ABR.level].name+' · meist 10–40 Sekunden</small></div>';
+  if(ABR.busy)return head+'<div class="card abrbusy"><span class="spin" style="width:44px;height:44px;border-width:4px"></span><b>'+(ABR.level==="max"?"Die KI liest noch einmal genauer":"Die KI liest die Abrechnung")+'</b><small>Meist 10–40 Sekunden</small></div>';
   if(abrVonHand(ABR.saved))return head+handBericht(cat,ABR.saved);
   if(ABR.step==="beleg")return head+abrStepBeleg(cat);
   if(ABR.step==="modell")return head+abrStepModell();
@@ -3801,7 +4043,6 @@ function abrStepModell(){
   var d=(documentsCache||[]).find(function(x){return String(x.id)===String(ABR.docId);});
   return '<div class="abrsteps"><span class="ok">1 Beleg</span><span class="on">2 Analyse</span><span>3 Bericht</span></div>'+
     '<div class="card abrdoc">'+ic("doc",22)+'<div><b class="ell">'+esc(d?docName(d):"Dokument")+'</b><small>'+(d&&d.created_at?deDate(d.created_at.slice(0,10)):"")+'</small></div><button class="linkbtn" data-a="abr-reset">ändern</button></div>'+
-    kiEinmal(ABR.level,ABR.kiAuf,"abr")+
     (ABR.err?'<div class="ferr" style="margin-top:12px">'+esc(ABR.err)+'</div>':"")+
     '<div class="factions"><button class="btn lg full" data-a="abr-run">'+ic("sparkles",20)+' Analyse starten</button></div>';
 }
@@ -3882,11 +4123,14 @@ async function abrUpload(file){
   try{var rec=await docAblegen(cat,file,"abrechnung");toastWeg();if(ABR!==R)return;documentsCache=[rec].concat(documentsCache||[]);ABR.docId=rec.id;ABR.step="modell";render();window.scrollTo(0,0);}
   catch(e){toast("Upload fehlgeschlagen: "+errMsg(e),true);}
 }
+function abrLuecke(v){return !v.bis||v.kosten==null||v.ergebnis==null||v.abschlaege==null||Math.abs(v.abschlaege-v.kosten-v.ergebnis)>1;}
 async function abrRun(){
   var cat=ABR.cat;ABR.busy=true;ABR.err=null;render();window.scrollTo(0,0);
   try{
-    var R=ABR,data=await aiInvoke(aiBody({document_id:ABR.docId,category:cat,mode:"abrechnung",level:ABR.level}));
+    var R=ABR,lies=function(){return aiInvoke(aiBody({document_id:R.docId,category:cat,mode:"abrechnung",level:R.level}));},data=await lies();
     if(ABR!==R)return;   /* Haushalt oder Abrechnung inzwischen gewechselt */
+    /* Lücken oder eine Rechnung, die nicht aufgeht (8.1.0): von selbst noch einmal genauer */
+    if(R.level!=="max"&&abrLuecke(abrNorm(data.abrechnung||{}))){R.level="max";render();try{data=await lies();}catch(x){}if(ABR!==R)return;}
     ABR.raw=data.abrechnung||{};ABR.usage=data.usage||null;ABR.v=abrNorm(ABR.raw);ABR.art=ABR.v.ergebnis!=null&&ABR.v.ergebnis<0?"nachzahlung":"guthaben";
     ABR.step="bericht";ABR.fixed={};
     docVermerk(ABR.docId,{extracted:ABR.raw});
@@ -4021,7 +4265,7 @@ async function downloadFile(filename,mime,text){
 function sw(on,action,label,extra){return '<button class="nssw'+(on?" on":"")+'" role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+esc(label)+'" data-a="'+action+'"'+(extra||"")+'></button>';}
 function mrow(icon,title,sub,right,attrs){return '<'+(attrs&&attrs.indexOf("href=")===0?"a ":"button ")+(attrs||"")+' class="mrow2">'+'<span class="mi">'+ic(icon)+'</span><span class="mt2"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':"")+'</span>'+(right||'<span class="mr">'+ic("right",18)+'</span>')+'</'+(attrs&&attrs.indexOf("href=")===0?"a":"button")+'>';}
 function ladefehler(e){return e?'<div class="note" style="margin-bottom:12px"><span class="ni">'+ic("alert")+'</span><div>Konnte nicht geladen werden: '+esc(e)+'</div></div>':"";}
-function subHead(title){return '<a class="back" href="#/mehr">'+icZurueck()+' Mehr</a><h1 class="pt" style="margin-top:6px">'+title+'</h1>';}
+function subHead(title,p,wo){return '<a class="back" href="#/mehr'+(p?"?p="+p:"")+'">'+icZurueck()+' '+(wo||"Mehr")+'</a><h1 class="pt" style="margin-top:6px">'+title+'</h1>';}
 function mehrPage(page){
   if(page==="mitglieder")return mehrMitglieder();
   if(page==="bereiche")return mehrBereiche();
@@ -4031,39 +4275,26 @@ function mehrPage(page){
   if(page==="info")return mehrInfo();
   if(page==="ki")return mehrKI();
   if(page==="app")return mehrApp();
-  if(page==="geraete")return mehrGeraete();
+  if(page==="konto"||page==="geraete")return mehrKonto();
   return subHead("Mehr")+'<div class="card empty"><h3>Seite nicht gefunden</h3></div>';
 }
 function screenMehr(p){
   if(LOADING)return '<h1 class="pt">Mehr</h1><div class="sk" style="height:300px"></div>';
   var page=p.p||"";
   if(page)return '<div class="msub">'+mehrPage(page)+'</div>';
-  var sc=smartCfg(),multi=HOUSEHOLDS.length>1,nm=activeHouseholdName()||"Haushalt";
-  var hh='<section class="mg mg-hh"><div class="mgrp">Haushalt</div><div class="mlist">'+
-      mrow("house",esc(nm),multi?HOUSEHOLDS.length+" Haushalte":"",multi?'<span class="mr">Wechseln '+ic("right",18)+'</span>':null,multi?'data-a="hh-pick"':'href="#/mehr?p=haushalt"')+
-      mrow("user","Mitglieder & Rechte",IAM_ADMIN?"Du bist Admin":"",'<span class="mr">'+(MEMBERS.length||"")+' '+ic("right",18)+'</span>','href="#/mehr?p=mitglieder"')+
-      mrow("chart","Bereiche & Zähler","Strom, Wasser, Gas · Zähler-Nr. · Ziele",null,'href="#/mehr?p=bereiche"')+
-      mrow("tool","Haushalt verwalten","Anlegen, beitreten, umbenennen, verlassen",null,'href="#/mehr?p=haushalt"')+'</div></section>';
-  var pers='<section class="mg mg-pers"><div class="mgrp">Einstellungen</div><div class="mlist">'+
-      mrow("bell","Intelligente Vorschläge",sc.on?"an":"aus",null,'href="#/mehr?p=vorschlaege"')+
-      mrow("sparkles","KI","Genauigkeit: "+AI_LEVELS[aiLevel()].name,null,'data-a="ai-level"')+
-      mrow(themeArt(themeWahl())[1],"Darstellung",themeArt(themeWahl())[2],null,'data-a="darst-blatt"')+'</div></section>';
-  /* 7.12.0 wie All-Home 1.28.0: Haushalt · Einstellungen · App · Daten · Verwaltung · Info · Konto */
-  var appZ=appMehrZeile()+(MH.installEvt&&!istApp()?mrow("home","App installieren","Als Symbol auf den Startbildschirm",null,'data-a="install"'):"");
-  var app=appZ?'<section class="mg mg-app"><div class="mgrp">App</div><div class="mlist">'+appZ+'</div></section>':"";
-  var daten='<section class="mg mg-daten"><div class="mgrp">Daten</div><div class="mlist">'+
-      mrow("doc","Sicherung & Export","Cloud-Backups, Excel, PDF, Import",null,'href="#/mehr?p=daten"')+'</div></section>';
-  var verw=IAM_ADMIN?'<section class="mg mg-verw"><div class="mgrp">Verwaltung</div><div class="mlist">'+
-      mrow("wallet","KI-Kosten","Wer, wann, wie viel",null,'href="#/mehr?p=ki"')+'</div></section>':"";
-  var info='<section class="mg mg-info"><div class="mgrp">Info</div><div class="mlist">'+
-      mrow("extern","Zu All-Home","Verträge, Dokumente und Fristen des Haushalts",null,'href="'+ALLHOME_URL+'" data-a="zu-allhome"')+
-      mrow("info","Rechenweg und Version","Version "+APP_VERSION,null,'href="#/mehr?p=info"')+'</div></section>';
-  var konto='<section class="mg mg-konto"><div class="mgrp">Konto</div><div class="mlist">'+
-      mrow("phone","Angemeldete Geräte",MH.ger&&MH.ger.rows?MH.ger.rows.length+" Gerät"+(MH.ger.rows.length===1?"":"e"):"",null,'href="#/mehr?p=geraete"')+
-      mrow("logout","Abmelden",esc(currentUser&&currentUser.email||""),'<span></span>','data-a="logout"')+'</div></section>';
-  /* Handy: Reihenfolge über order. Rechner: zwei ausgewogene Spalten. */
-  return '<h1 class="pt">Mehr</h1><div class="mcols"><div>'+hh+daten+verw+'</div><div>'+pers+app+info+konto+'</div></div>';
+  /* 8.1.0: acht Einträge statt fünfzehn; was zusammengehört, liegt dahinter */
+  var n=MEMBERS.length,app=appMehrZeile()||(MH.installEvt&&!istApp()?mrow("home","App installieren","Als Symbol auf den Startbildschirm",null,'data-a="install"'):"");
+  return '<h1 class="pt">Mehr</h1><div class="mcols"><section><div class="mgrp">Einstellungen</div><div class="mlist">'+
+      mrow("house",esc(activeHouseholdName()||"Haushalt"),(n?n+(n===1?" Person · ":" Personen · "):"")+householdCats().map(function(c){return CATS[c].label;}).join(", "),null,'href="#/mehr?p=haushalt"')+
+      mrow("bell","Hinweise",smartCfg().on?"an":"aus",null,'href="#/mehr?p=vorschlaege"')+
+      mrow(themeArt(themeWahl())[1],"Darstellung",themeArt(themeWahl())[2],null,'data-a="darst-blatt"')+app+'</div></section>'+
+    '<section><div class="mgrp">Daten und Konto</div><div class="mlist">'+
+      mrow("doc","Sicherung & Export",letzteKopie(),null,'href="#/mehr?p=daten"')+
+      mrow("extern","Zu All-Home","Verträge, Dokumente und Fristen",null,'href="'+ALLHOME_URL+'" data-a="zu-allhome"')+
+      mrow("user","Konto",esc(currentUser&&currentUser.email||""),null,'href="#/mehr?p=konto"')+
+      mrow("info","Über AllTrack","Version "+APP_VERSION,null,'href="#/mehr?p=info"')+'</div></section></div>';
 }
+function letzteKopie(){var d=USER_PREFS&&USER_PREFS.last_export;return d?"Letzte Kopie aufs Gerät am "+deDate(String(d).slice(0,10)):"Noch keine Kopie auf einem Gerät";}
 function mehrMitglieder(){
   var me=currentUser&&currentUser.id,admins=MEMBERS.filter(function(m){return m.is_admin;}).length;
   var list=MEMBERS.map(function(m){
@@ -4080,14 +4311,14 @@ function mehrMitglieder(){
       '<small>'+(m.is_admin?"Admin":"Mitglied")+(self?" · du":"")+'</small>'+acts+'</div></div>';
   }).join("");
   var inv=IAM_ADMIN?(MH.invite
-      ?'<div class="card" style="margin-top:12px"><div class="mmeta">Einladungs-Code</div><div class="invcode">'+esc(MH.invite)+'</div><p class="mut-t" style="font-weight:var(--fw-meta);font-size:var(--fs2)">Gültig 14 Tage, einmal nutzbar. Die Person trägt ihn unter „Haushalt verwalten → Beitreten“ ein.</p><button class="btn sm" data-a="inv-copy">Code kopieren</button></div>'
+      ?'<div class="card" style="margin-top:12px"><div class="mmeta">Einladungs-Code</div><div class="invcode">'+esc(MH.invite)+'</div><p class="mut-t" style="font-weight:var(--fw-meta);font-size:var(--fs2)">Gültig 14 Tage, einmal nutzbar. Die Person trägt ihn unter „Mehr → Haushalt“ ein.</p><button class="btn sm" data-a="inv-copy">Code kopieren</button></div>'
       :'<button class="btn full" data-a="inv-new" style="margin-top:12px">'+ic("user",18)+' Jemanden einladen</button>')
     :'<p class="mut-t" style="font-weight:var(--fw-meta);margin-top:12px">Einladen und Rechte ändern können nur Admins.</p>';
-  return subHead("Mitglieder & Rechte")+'<div class="grid">'+(list||'<div class="card empty">Mitglieder werden geladen …</div>')+'</div>'+inv;
+  return subHead("Mitglieder & Rechte","haushalt","Haushalt")+'<div class="grid">'+(list||'<div class="card empty">Mitglieder werden geladen …</div>')+'</div>'+inv;
 }
 function mehrBereiche(){
   var cfg=householdConfig()||{},eff=householdCats(),dis=IAM_ADMIN?"":" disabled";
-  return subHead("Bereiche & Zähler")+(IAM_ADMIN?"":'<div class="note" style="margin-bottom:12px"><span class="ni">'+ic("info")+'</span><div>Nur Admins können Bereiche, Zähler-Nr. und Ziele ändern.</div></div>')+
+  return subHead("Bereiche & Zähler","haushalt","Haushalt")+(IAM_ADMIN?"":'<div class="note" style="margin-bottom:12px"><span class="ni">'+ic("info")+'</span><div>Nur Admins können Bereiche, Zähler-Nr. und Ziele ändern.</div></div>')+
     '<div class="grid">'+KATS.map(function(c){
       var on=eff.indexOf(c)>=0,cc=cfg[c]||{},u=CATS[c].billUnit;
       return '<div class="card"><div class="vch">'+catBadge(c)+'<div><div class="nm">'+CATS[c].label+'</div><div class="mt">'+(on?"wird erfasst":"aus")+'</div></div>'+
@@ -4098,7 +4329,11 @@ function mehrBereiche(){
 }
 function mehrHaushalt(){
   var nm=activeHouseholdName()||"";
-  return subHead("Haushalt verwalten")+'<div class="grid">'+
+  return subHead("Haushalt")+'<div class="mlist" style="margin-bottom:var(--gap)">'+
+    (HOUSEHOLDS.length>1?mrow("swap","Haushalt wechseln",HOUSEHOLDS.length+" Haushalte",null,'data-a="hh-pick"'):"")+
+    mrow("user","Mitglieder & Rechte",IAM_ADMIN?"Du bist Admin":"",'<span class="mr">'+(MEMBERS.length||"")+' '+ic("right",18)+'</span>','href="#/mehr?p=mitglieder"')+
+    mrow("chart","Bereiche & Zähler","Zählernummern und Ziele",null,'href="#/mehr?p=bereiche"')+
+    (vcOffen().length?mrow("calendar","Vertrags-Check","Laufzeit und Frist fehlen: "+vcOffen().map(function(c){return CATS[c].label;}).join(", "),null,'data-a="vc-start"'):"")+'</div><div class="grid">'+
     (IAM_ADMIN?'<form class="card" id="hhRenameForm" novalidate><div class="nm" style="font-weight:var(--fw-title);margin-bottom:10px">Umbenennen</div><div class="rowin"><input class="inp" id="hh_name" value="'+esc(nm)+'" autocomplete="off" aria-label="Neuer Name des Haushalts"><button class="btn" type="submit">Speichern</button></div></form>':"")+
     '<form class="card" id="hhNewForm" novalidate><div class="nm" style="font-weight:var(--fw-title);margin-bottom:10px">Neuer Haushalt</div>'+
       '<input class="inp" id="hh_new" placeholder="Name, z. B. Ferienwohnung" autocomplete="off" aria-label="Name des neuen Haushalts">'+
@@ -4132,13 +4367,13 @@ function hhVerlassenInhalt(nm){
 }
 function mehrVorschlaege(){
   /* 7.13.1: jede Gruppe mit eigenem Symbol (wie Leiste bzw. Hinweiskarten) statt leerer Kästchen */
-  var sc=smartCfg(),G=[["ablesen","Beim Ablesen","Erwarteter Stand und Ampel beim Tippen","gauge"],["geld","Geld","Abschlag-Empfehlung und drohende Nachzahlung","wallet"],["vertraege","Verträge","Kündigungsfristen und Preisänderungen","doc"],["auffaellig","Auffälligkeiten","Ungewöhnlicher Verbrauch, fehlende Monate","chart"],["pruefen","Bitte prüfen","Preis, Abschlag oder Abrechnung passen nicht zu den Daten","alert"],["sicherung","Datensicherung","Erinnerung an eine Kopie auf deinem Gerät","download"]];
+  var sc=smartCfg(),G=[["ablesen","Beim Ablesen","Erwarteter Stand und Ampel beim Tippen","gauge"],["geld","Geld","Abschlag-Empfehlung und drohende Nachzahlung","wallet"],["vertraege","Verträge","Kündigungsfristen und Preisänderungen","doc"],["auffaellig","Hoher Verbrauch","Ein Monat war deutlich teurer als üblich","chart"],["pruefen","Bitte prüfen","Preis, Abschlag oder Abrechnung passen nicht zu den Daten","alert"]];
   /* 7.13.0: verschobene Hinweise (Später) getrennt von dauerhaft ausgeblendeten; abgelaufene zählen nicht mehr */
   var heute=todayISO(),eigene=DISMISSED_NOTIFS.filter(function(n){return n.household_id===activeHousehold;});
   var hidden=eigene.filter(function(n){return !n.bis;});
   var spaeter=eigene.filter(function(n){return n.bis&&String(n.bis).slice(0,10)>heute;}).sort(function(a,b){return String(a.bis)<String(b.bis)?-1:1;});
-  return subHead("Intelligente Vorschläge")+
-    '<div class="mlist"><div class="mrow2"><span class="mi">'+ic("sparkles")+'</span><span class="mt2"><b>Vorschläge anzeigen</b><small>Gilt für dich auf allen Geräten</small></span>'+sw(sc.on,"smart",'Vorschläge anzeigen',' data-g="on"')+'</div>'+
+  return subHead("Hinweise")+
+    '<div class="mlist"><div class="mrow2"><span class="mi">'+ic("sparkles")+'</span><span class="mt2"><b>Hinweise anzeigen</b><small>Gilt für dich auf allen Geräten</small></span>'+sw(sc.on,"smart",'Hinweise anzeigen',' data-g="on"')+'</div>'+
     G.map(function(g){return '<div class="mrow2'+(sc.on?"":" off")+'"><span class="mi">'+ic(g[3])+'</span><span class="mt2"><b>'+g[1]+'</b><small>'+g[2]+'</small></span>'+sw(sc[g[0]],"smart",g[1],' data-g="'+g[0]+'"'+(sc.on?"":" disabled"))+'</div>';}).join("")+'</div>'+
     (spaeter.length?'<div class="mgrp">Später ('+spaeter.length+')</div><div class="mlist">'+spaeter.map(function(n){var ask=MH.notifAsk===String(n.id);
       /* wie „Ausgeblendet“: erst das Symbol, dann „Wieder zeigen“; der Titel bricht um statt abgeschnitten zu werden */
@@ -4162,7 +4397,7 @@ function mehrDaten(){
     '<button class="btn full" data-a="bk-now" style="margin-top:10px">'+ic("refresh",18)+' Jetzt sichern</button>'+
     (MH.restoreAsk?'<p class="mut-t" style="font-weight:var(--fw-meta);font-size:var(--fs2);margin:8px 4px">Vor dem Ersetzen wird der aktuelle Stand automatisch gesichert.</p>':"")+
     '<div class="mgrp">Export</div><div class="mlist">'+
-      mrow("doc","Komplett-Sicherung (JSON)","Alle Bereiche, zum späteren Einspielen",'<span></span>','data-a="exp-json"')+
+      mrow("doc","Komplett-Sicherung (JSON)",letzteKopie(),'<span></span>','data-a="exp-json"')+
       cats.map(function(c){return mrow(c,"Tabelle "+CATS[c].label+" (Excel/CSV)","",'<span></span>','data-a="exp-csv" data-cat="'+c+'"');}).join("")+
       mrow("doc","PDF-Bericht","Übersicht zum Drucken oder Speichern",'<span></span>','data-a="exp-pdf"')+
     '</div>'+
@@ -4173,12 +4408,13 @@ function mehrDaten(){
 }
 function mehrInfo(){
   var ms=Date.parse(document.lastModified||""),stand=isFinite(ms)?new Date(ms).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})+" Uhr":"unbekannt";
-  return subHead("Rechenweg und Version")+
+  return subHead("Über AllTrack")+
     '<div class="card"><div class="nm" style="font-weight:var(--fw-title);margin-bottom:8px">So rechnet AllTrack</div><ul class="calc">'+
       '<li><b>Verbrauch</b> = aktueller − letzter Zählerstand</li><li><b>Grundkosten</b> = Grundpreis pro Jahr ÷ 12</li>'+
       '<li><b>Verbrauchskosten</b> = Verbrauch × Arbeitspreis (Wasser: × Wasser+Kanal)</li><li><b>Gas in kWh</b> = m³ × Wandelfaktor × Zustandszahl × Brennwert</li>'+
-      '<li><b>Differenz</b> = Abschlag − Gesamtkosten · Plus = Guthaben</li><li><b>Offener Saldo</b> = Differenzen seit der letzten übernommenen Jahresabrechnung bzw. seit Beginn beim aktuellen Anbieter. Nach einem Anbieterwechsel zählt der alte Anbieter mit, bis seine Schlussrechnung übernommen oder als erledigt markiert ist.</li><li>Eine Ablesung bis zum 15. zählt als Stand zum Ende des Vormonats, ab dem 16. zum laufenden Monat. Preis und Abschlag gelten passend zu diesem Monat.</li><li>Fehlende Monate werden gleichmäßig verteilt (geschätzt).</li><li><b>Prognose</b> = offene Monate + Vorschau mit dem Ø desselben Monats der letzten zwei Jahre</li><li><b>Empfohlener Abschlag</b> = Jahreskosten zum aktuellen Tarif (Verbrauch der letzten 12 Monate) ÷ 12. Eine Änderung in den nächsten 120 Tagen zählt schon mit.</li></ul></div>'+
-    '<div class="card" style="margin-top:12px"><div class="nm" style="font-weight:var(--fw-title);margin-bottom:6px">Version '+APP_VERSION+'</div><p class="mut-t" style="font-weight:var(--fw-meta);margin:0 0 12px">Stand dieser Fassung: '+stand+'</p><button class="btn sm soft" data-a="upd-check">Nach Updates suchen</button></div>';
+      '<li><b>Differenz</b> = Abschlag − Gesamtkosten · Plus = Guthaben</li><li><b>Offener Saldo</b> = Differenzen seit der letzten übernommenen Jahresabrechnung bzw. seit Beginn beim aktuellen Anbieter. Nach einem Anbieterwechsel zählt der alte Anbieter mit, bis seine Schlussrechnung übernommen oder als erledigt markiert ist.</li><li>Eine Ablesung bis zum 15. zählt als Stand zum Ende des Vormonats, ab dem 16. zum laufenden Monat. Preis und Abschlag gelten passend zu diesem Monat.</li><li>Fehlende Monate werden gleichmäßig verteilt (geschätzt).</li><li><b>Prognose</b> = offene Monate + Vorschau mit demselben Monat des letzten Jahres. Die Spanne zeigt, wie weit diese Rechnung in den letzten zwei Jahren daneben lag.</li><li><b>Vergleich mit dem Vorjahr</b>: Erklärt die Außentemperatur den Verbrauch gut, wird das Vorjahr auf das Wetter dieses Monats umgerechnet. Wetterdaten: Deutscher Wetterdienst, Monatsmittel des Bundeslands.</li><li><b>Empfohlener Abschlag</b> = Jahreskosten zum aktuellen Tarif (Verbrauch der letzten 12 Monate) ÷ 12. Eine Änderung in den nächsten 120 Tagen zählt schon mit.</li></ul></div>'+
+    '<div class="card" style="margin-top:12px"><div class="nm" style="font-weight:var(--fw-title);margin-bottom:6px">Version '+APP_VERSION+'</div><p class="mut-t" style="font-weight:var(--fw-meta);margin:0 0 12px">Stand dieser Fassung: '+stand+'</p><button class="btn sm soft" data-a="upd-check">Nach Updates suchen</button></div>'+
+    (IAM_ADMIN?'<div class="mlist" style="margin-top:12px">'+mrow("wallet","KI-Kosten","Wer, wann, wie viel",null,'href="#/mehr?p=ki"')+'</div>':"");
 }
 
 /* ---- KI-Kosten (nur Admins; Protokoll schreibt die Edge Function) ---- */
@@ -4195,9 +4431,9 @@ async function loadAiCalls(){
   if(route().name==="mehr")render();
 }
 function mehrKI(){
-  if(!IAM_ADMIN)return subHead("KI-Kosten")+'<div class="note"><span class="ni">'+ic("info")+'</span><div>Nur für Admins.</div></div>';
-  if(!MH.ki||MH.ki.hh!==activeHousehold){loadAiCalls();return subHead("KI-Kosten")+'<div class="sk" style="height:220px"></div>';}
-  if(!MH.ki.rows)return subHead("KI-Kosten")+'<div class="sk" style="height:220px"></div>';
+  if(!IAM_ADMIN)return subHead("KI-Kosten","info","Über AllTrack")+'<div class="note"><span class="ni">'+ic("info")+'</span><div>Nur für Admins.</div></div>';
+  if(!MH.ki||MH.ki.hh!==activeHousehold){loadAiCalls();return subHead("KI-Kosten","info","Über AllTrack")+'<div class="sk" style="height:220px"></div>';}
+  if(!MH.ki.rows)return subHead("KI-Kosten","info","Über AllTrack")+'<div class="sk" style="height:220px"></div>';
   var rows=MH.ki.rows,mk=todayISO().slice(0,7);
   var sum=function(list){return list.reduce(function(s,r){return s+(Number(r.cost_usd)||0);},0);};
   var month=rows.filter(function(r){return String(r.created_at).slice(0,7)===mk;});
@@ -4211,10 +4447,9 @@ function mehrKI(){
     return '<div class="kirow"><div class="kl"><span class="kt"><b>'+esc(AI_MODE_LABEL[r.mode]||r.mode||"KI")+'</b>'+(r.env==="test"?'<span class="pill mut">Test</span>':"")+(r.ok===false?'<span class="pill neg">Fehler</span>':"")+'</span>'+
       '<small>'+deDateTime(r.created_at)+' · '+esc(r.user_email||"ehemaliges Mitglied")+'</small><small>'+esc(aiModelName(r.model))+' · '+(Number(r.input_tokens)||0).toLocaleString("de-DE")+' / '+(Number(r.output_tokens)||0).toLocaleString("de-DE")+' Tokens</small></div>'+
       '<span class="num kc">'+eurCost(r.cost_usd,true)+'</span></div>';}).join("");
-  return subHead("KI-Kosten")+ladefehler(MH.ki.err)+head+
+  return subHead("KI-Kosten","info","Über AllTrack")+ladefehler(MH.ki.err)+head+
     (rows.length?'<div class="mgrp">Nach Person</div><div class="mlist">'+people+'</div><div class="mgrp">Einzelne Auswertungen</div><div class="mlist">'+list+'</div>'
       :'<div class="card empty" style="margin-top:14px"><div class="ei">'+ic("wallet",28)+'</div><h3>Noch keine KI-Auswertungen</h3></div>')+
-    '<p class="mut-t" style="font-weight:var(--fw-meta);font-size:var(--fs2);margin:12px 4px 0">Genauigkeit: '+Object.keys(AI_LEVELS).map(function(k){return AI_LEVELS[k].name+" = "+AI_LEVELS[k].model.replace("Claude ","");}).join(" · ")+'</p>'+
     '<p class="mut-t" style="font-weight:var(--fw-meta);font-size:var(--fs2);margin:12px 4px">Umgerechnet aus US-Dollar (1 $ ≈ '+String(USD_EUR).replace(".",",")+' €). Erfasst seit Version 7.0.0.</p>';
 }
 
@@ -4243,8 +4478,12 @@ function geraetName(ua){
     /Firefox\//.test(ua)?"Firefox":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"";
   return [prog,sys].filter(Boolean).join(" · ")||"Unbekanntes Gerät";
 }
+function mehrKonto(){
+  return subHead("Konto")+'<div class="mlist"><div class="mrow2"><span class="mi">'+ic("user")+'</span><span class="mt2"><b class="ell">'+esc(currentUser&&currentUser.email||"")+'</b></span></div>'+
+    mrow("logout","Abmelden","nur auf diesem Gerät",'<span></span>','data-a="logout"')+'</div>'+mehrGeraete();
+}
 function mehrGeraete(){
-  var kopf=subHead("Angemeldete Geräte");
+  var kopf='<div class="mgrp">Angemeldete Geräte</div>';
   if(!MH.ger||(!MH.ger.laedt&&Date.now()-(MH.ger.am||0)>10000))loadGeraete();
   if(!MH.ger.rows)return kopf+'<div class="sk" style="height:220px"></div>';
   var rows=MH.ger.rows,andere=rows.filter(function(s){return !s.dieses;}).length;
@@ -4259,7 +4498,7 @@ function mehrGeraete(){
     '</div></div>';
   }).join("");
   return kopf+ladefehler(MH.ger.err)+
-    '<div class="mlist">'+list+'</div>'+
+    '<div class="grid">'+list+'</div>'+
     (andere>1?(MH.gerAlleAsk
       ?'<button class="btn full" style="margin-top:12px;background:var(--neg);color:var(--ink-fg)" data-a="ger-alle-yes">Wirklich '+andere+' Geräte abmelden</button>'
       :'<button class="btn soft full" style="margin-top:12px" data-a="ger-alle">'+ic("logout",18)+' Alle anderen abmelden</button>'):"");
@@ -4476,13 +4715,6 @@ async function applyUpdate(){
   try{if("serviceWorker" in navigator){var regs=await navigator.serviceWorker.getRegistrations();for(var i=0;i<regs.length;i++){try{await regs[i].update();}catch(e){}}}}catch(e){}
   location.reload();
 }
-/* Genauigkeit (7.12.0, wie All-Home 1.29.0): der Standard der Person, ohne Modellnamen und Preise */
-function aiLevelSheet(){
-  var lv=aiLevel();
-  openSheet('<h3>Genauigkeit</h3>'+Object.keys(AI_LEVELS).map(function(k){var L=AI_LEVELS[k],on=lv===k;
-    return '<button class="opt" type="button" data-a="ai-set" data-v="'+k+'" aria-pressed="'+on+'">'+ic("sparkles")+'<span><b>'+L.name+'</b><br><small class="mut-t">'+L.sub+'</small></span>'+(on?'<span class="ck">'+ic("check")+'</span>':"")+'</button>';}).join("")+
-    '<p class="mut-t kih" style="margin-top:12px">Dokumente und Abrechnungen: mindestens Gründlich</p>');
-}
 
 /* ---- Geführte Einrichtung für neue Haushalte ---- */
 var SETUP={step:1};
@@ -4614,7 +4846,8 @@ function render(){
 
 /* ================= Haus-Design (8.0.0) =================
    Zweite Oberfläche in haus.js/haus.css: das Haus als Bühne, Zimmer statt Seiten, Zählwerk beim Ablesen. Geladen wird sie nur,
-   wenn der Haushalt sie eingeschaltet hat (households.design) und ich nicht abgewählt habe (user_prefs.design = klassisch).
+   wenn sie an ist: seit 8.1.0 ab Werk, außer ein Verwalter hat sie für den Haushalt abgeschaltet (households.design = klassisch)
+   oder ich nur für mich (user_prefs.design = klassisch).
    Gerechnet und gespeichert wird weiter nur hier. Klappt Laden oder Zeichnen nicht, kommt sofort das bisherige Design. */
 var HAUS=null,HAUS_LAEDT=false,HAUS_AUS=false,HAUS_T=null;
 function hausMerk(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
@@ -4624,7 +4857,7 @@ function hausGewuenscht(){
   if(HAUS_AUS||hausMerk("vt_haus_fehler")===APP_VERSION)return false;
   var h=hausHaushalt(),an;
   if(!h)return hausMerk("vt_haus")==="1";
-  an=h.design==="haus"&&!(USER_PREFS&&USER_PREFS.design==="klassisch");
+  an=h.design!=="klassisch"&&!(USER_PREFS&&USER_PREFS.design==="klassisch");
   hausMerk("vt_haus",an?"1":null);
   return an;
 }
@@ -4648,6 +4881,7 @@ function hausRender(){
 }
 function hausFehler(e){
   try{console.error("Haus-Design:",e);}catch(x){}
+  fehlerMelden("Haus-Design",e);
   hausMerk("vt_haus_fehler",APP_VERSION);
   try{if(HAUS)HAUS.weg();}catch(x){}
   applyTheme(themeWahl()==="auto"?systemDunkel():themeWahl()==="dark");
@@ -4655,11 +4889,11 @@ function hausFehler(e){
 }
 async function hausSchalten(){
   var h=hausHaushalt();if(!h||!IAM_ADMIN)return;
-  var an=h.design!=="haus";
+  var an=h.design==="klassisch";
   try{
-    var r=await sbPub.from("households").update({design:an?"haus":null}).eq("id",h.id).select("id");
+    var r=await sbPub.from("households").update({design:an?"haus":"klassisch"}).eq("id",h.id).select("id");
     if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("Nur ein Verwalter kann umschalten.");
-    h.design=an?"haus":null;HAUS_AUS=false;if(an)hausMerk("vt_haus_fehler",null);
+    h.design=an?"haus":"klassisch";HAUS_AUS=false;if(an)hausMerk("vt_haus_fehler",null);
     if(an&&USER_PREFS&&USER_PREFS.design==="klassisch")await saveUserPref({design:null});
     closeSheet();go("#/start");toastOk(an?"Haus-Design ist an":"Bisheriges Design ist an");
   }catch(e){toast("Umschalten fehlgeschlagen: "+errMsg(e),true);}
@@ -4675,7 +4909,7 @@ function hausBruecke(){return {
   todayISO:todayISO,addDays:addDays,billKey:billKey,billISO:billISO,billIndex:billIndex,keyAdd:keyAdd,rowsByKey:rowsByKey,catRows:catRows,chartData:chartData,forecastRows:forecastRows,nextBillForecast:nextBillForecast,prognoseGesamt:prognoseGesamt,
   saldoInfo:saldoInfo,alteSalden:alteSalden,totalSaldo:totalSaldo,compute:compute,expectedMeter:expectedMeter,lastReadingBefore:lastReadingBefore,parseMeterVal:parseMeterVal,abschlagForDate:abschlagForDate,tariffForDate:tariffForDate,
   householdCats:householdCats,householdZiel:householdZiel,householdMeter:householdMeter,hasData:hasData,readingsDue:readingsDue,dueOrFresh:dueOrFresh,naechsteAblesung:naechsteAblesung,smartOn:smartOn,activeHouseholdName:activeHouseholdName,
-  dataChecks:dataChecks,buildSuggestions:buildSuggestions,sugCard:sugCard,monthList:monthList,yearCompare:yearCompare,yearsOf:yearsOf,settlementsFor:settlementsFor,settlementErgebnisText:settlementErgebnisText,abrVonHand:abrVonHand,
+  dataChecks:dataChecks,wichtigeHinweise:wichtigeHinweise,sugCard:sugCard,vorjahr:vorjahr,vorjahrJahr:vorjahrJahr,heizen:heizen,rundEur:rundEur,prognoseSpanne:prognoseSpanne,monthList:monthList,yearCompare:yearCompare,yearsOf:yearsOf,settlementsFor:settlementsFor,settlementErgebnisText:settlementErgebnisText,abrVonHand:abrVonHand,
   docsFor:docsFor,docChip:docChip,vertragTeile:vertragTeile,ensureDocs:ensureDocs,dokumente:function(f){if(VT.docsHH!==activeHousehold)ensureDocs(false).then(f);},
   screenMehr:screenMehr,screenAbrechnung:screenAbrechnung,screenTarif:screenTarif,screenEinrichtung:screenEinrichtung,screenAblesen:screenAblesen,tarifBereit:tarifBereit,
   startFlow:startFlow,flowKey:flowKey,flowHead:flowHead,flowSummary:flowSummary,hintEl:hintEl,refreshHint:refreshHint,dateLine:dateLine,
@@ -4722,11 +4956,10 @@ function onActionRun(e,b){
   if(!b)return;
   var a=b.getAttribute("data-a"),cat=b.getAttribute("data-cat"),id=b.getAttribute("data-id"),wert=b.getAttribute("data-v");
   if(a==="hero-toggle"){HERO_OPEN=!HERO_OPEN;render();}
-  else if(a==="dismiss"){e.preventDefault();dismissSug(b.getAttribute("data-key"),b.getAttribute("data-text"));if(sheetEl)closeSheet();}
+  else if(a==="dismiss"){e.preventDefault();var dk=b.getAttribute("data-key"),dt=b.getAttribute("data-text"),df=b.getAttribute("data-datum");
+    if(df&&!b.hasAttribute("data-ja"))fristBlatt(dk,dt,df);else{dismissSug(dk,dt);if(sheetEl)closeSheet();}}
   else if(a==="sp-blatt"){spaeterBlatt(b.getAttribute("data-key"),b.getAttribute("data-text"),b.getAttribute("data-datum")||null);}
   else if(a==="sp-ok"){return spaeterSetzen(b.getAttribute("data-key"),b.getAttribute("data-text"),b.getAttribute("data-d"));}
-  else if(a==="sugs-all"){openSheet('<h3>Für dich</h3><div class="sugs">'+buildSuggestions().map(sugCard).join("")+'</div>');}
-  else if(a==="chk-all"){openSheet('<h3>Bitte prüfen</h3><div class="sugs pruef">'+dataChecks().map(sugCard).join("")+'</div>');}
   else if(a==="hh-pick"){
     openSheet('<h3>Haushalt wählen</h3>'+HOUSEHOLDS.map(function(h){return '<button class="opt" data-a="hh-set" data-id="'+esc(h.id)+'">'+ic("house")+esc(h.name||"Haushalt")+(h.id===activeHousehold?'<span class="ck">'+ic("check")+'</span>':"")+'</button>';}).join(""));
   }
@@ -4742,8 +4975,6 @@ function onActionRun(e,b){
   else if(a==="zu-allhome"){if(istApp()){e.preventDefault();zuAllHome();}}
   else if(a==="logout"){(b.querySelector("b")||b).textContent="Wird abgemeldet …";return authLogout();}
   else if(a==="sheet-close"){closeSheet();}
-  else if(a==="ai-level"){aiLevelSheet();}
-  else if(a==="ai-set"){var lv=wert;if(eigen(AI_LEVELS,lv)){try{localStorage.setItem("vt_ai_level",lv);}catch(x){}saveUserPref({ai_level:lv});closeSheet();render();toastOk("Genauigkeit: "+AI_LEVELS[lv].name);}}
   else if(a==="install"){if(MH.installEvt){MH.installEvt.prompt();MH.installEvt=null;render();}}
   else if(a==="mem-admin"){return memAdmin(id,wert==="1");}
   else if(a==="mem-remove"){MH.memAsk=id;render();}
@@ -4822,9 +5053,12 @@ function onActionRun(e,b){
   else if(a==="doc-del"){VT.docDel=id;var fu=b.closest(".dfuss");if(fu){fu.innerHTML=docLoeschKnopf(VT.docDel,true);var nk=fu.querySelector("button");if(nk)try{nk.focus();}catch(x){}}else docBlatt(VT.docDel);}
   else if(a==="doc-del-yes"){return docDelete(id);}
   else if(a==="vt-beleg"){pickFile(cat,"beleg");}
+  else if(a==="vc-start"){vcStart(cat);}
+  else if(a==="vc-wahl"){return vcWahl(b.getAttribute("data-f"),wert);}
+  else if(a==="vc-foto"){if(VC&&!VC.busy)pickFile(VC.cat,"check");}
+  else if(a==="vc-neu"){if(VC&&!VC.busy){VC.schritt="laufzeit";vcDraw();}}
+  else if(a==="vc-ok"){return vcSpeichern();}
   else if(a==="da-start"){daStart(cat);}
-  else if(a==="ki-einmal"){var kz=b.getAttribute("data-z");if(kz==="da"&&DA&&!DA.busy){DA.kiAuf=!DA.kiAuf;daDraw();}else if(kz==="abr"&&ABR&&!ABR.busy){ABR.kiAuf=!ABR.kiAuf;render();}}
-  else if(a==="ki-einmal-set"){var kz2=b.getAttribute("data-z"),kv=wert==="max"?"max":"advanced";if(kz2==="da"&&DA&&!DA.busy){DA.level=kv;daDraw();}else if(kz2==="abr"&&ABR&&!ABR.busy){ABR.level=kv;render();}}
   else if(a==="da-genauer"){if(DA&&!DA.busy&&DA.file){DA.level="max";daRun();}}
   else if(a==="abr-genauer"){if(ABR&&ABR.docId&&!ABR.busy&&!ABR.saved){ABR.level="max";abrRun();}}
   else if(a==="da-run"){daRun();}
@@ -4926,6 +5160,7 @@ function onSubmitRun(e){
     try{await saveAbschlagData(cat,bt,iso);closeSheet();render();toastOk("Abschlag ab "+deDate(iso)+": "+eur(bt));}catch(x){abschlagSheet(cat,errMsg(x));}})();}
   else if(e.target.id==="handForm"){e.preventDefault();return handSpeichern();}
   else if(e.target.id==="preisForm"){e.preventDefault();return preisUebernehmen();}
+  else if(e.target.id==="vcForm"){e.preventDefault();return vcWahl("start",($("#vc_start")||{}).value);}
   else if(e.target.id==="abrForm"){e.preventDefault();abrReadForm();ABR.editOpen=true;render();}
   else if(e.target.id==="wxForm"){e.preventDefault();}
   else if(e.target.id==="appZeitForm"){e.preventDefault();return appAblesenZeitSpeichern();}
